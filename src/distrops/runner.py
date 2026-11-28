@@ -39,13 +39,10 @@ def train_hyperparameter_search(config_path: str):
     hpo_config = raw_config.get("hpo_bounds", {})
     
     callbacks = [TBXLoggerCallback()]
-    
-    
+        
     load_plugins(raw_config.get("plugins", []))
-    #sample_config = _extract_sample_config_for_validation(copy.deepcopy(raw_config))
     validate_pipeline_dag(raw_config)
     
-    #param_search_space = resolve_search_spaces(copy.deepcopy(raw_config))
     param_search_space = extract_flat_search_space(copy.deepcopy(raw_config))
     if not param_search_space:
         raise ValueError("No '_search_space_: true' blocks found in configuration for HPO sweep."
@@ -124,11 +121,6 @@ def train_hyperparameter_search(config_path: str):
     if best_result.checkpoint:
         print(f"Best Checkpoint Path: {best_result.checkpoint.path}")
     return results, best_result
-    
-    
-    
-    
-    
     
     
 def _parse_tune_search_space(node: Any):
