@@ -1,13 +1,16 @@
-from .registry import registry
-import torch
-import ray
-from typing import Any, Callable, TypedDict, Dict, Optional
-import os
 import math
-import ray.data
-import torch.nn as nn
-import pyarrow as pa
+import os
 import uuid
+from collections.abc import Callable
+from typing import Any, TypedDict
+
+import ray
+import ray.data
+import torch
+from torch import nn
+
+from .registry import registry
+
 
 class DeepLearningTrainTask:
     def __init__(self, engine, *args, **kwargs):
@@ -97,14 +100,14 @@ class GradientDescentTask:
              test_data_path: str,
              model: nn.Module,
              optimizer: Callable,
-             loss: Optional[nn.Module] = None,
-             scheduler: Optional[Callable] = None,
+             loss: nn.Module | None = None,
+             scheduler: Callable | None = None,
              checkpoint_dir: str = "./checkpoints",
              epochs: int = 3,
              batch_size: int = 16,
              drop_last: bool = False,
              local_shuffle_buffer_size=1000,
-             metrics_queue: Optional[Any] = None,
+             metrics_queue: Any | None = None,
              *args, **kwargs
              ) -> GradientDescentOutput:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -227,10 +230,6 @@ class GradientDescentTask:
                 "eval_loss": best_eval_loss,
                 "eval_accuracy": best_eval_acc
                 }
-
-
-
-
 
 
 class TabularTrainTask:
