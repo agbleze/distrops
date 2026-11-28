@@ -1,19 +1,20 @@
-from typing import Dict, Any, List, Callable, TypedDict, get_type_hints
 import abc
-import torch
-import ray
-from distrops.utils import get_expected_arguments, resolve_config_targets
+import hashlib
+import inspect
 import os
+import uuid
+from typing import Any, TypedDict
+
+import ray
+import torch
 from datasets import load_dataset
 from transformers import AutoTokenizer
-import inspect
-from .plugin import load_plugins
-import math
-from distrops.validator import validate_pipeline_dag
+
 from distrops.registry import registry
-import time
-import uuid
-import hashlib
+from distrops.utils import get_expected_arguments, resolve_config_targets
+from distrops.validator import validate_pipeline_dag
+
+from .plugin import load_plugins
 
 
 class DistropsWorkflow(abc.ABC):
@@ -41,7 +42,7 @@ class ExecutionEngine:
 
 
 @ray.remote
-def _execute_isolated_stage(workflow_name: str, execution_context: dict, registry_name="workflows") -> Dict[str, Any]:
+def _execute_isolated_stage(workflow_name: str, execution_context: dict, registry_name="workflows") -> dict[str, Any]:
     """
     Executes a single workflow stage inside a dynamically sized ray worker process.
     Loads external plugins and recursively instantiates '_target_' configuration.
@@ -71,15 +72,6 @@ def _execute_isolated_stage(workflow_name: str, execution_context: dict, registr
     return output
 
 
-WORKFLOW_REGISTRY = {}
-
-def register_workflow(name: str):
-    def decorator(cls):
-        WORKFLOW_REGISTRY[name] = cls
-        return cls
-    return decorator
-
-
 class DataPrepOutput(TypedDict):
     train_data_path: str
     test_data_path: str
@@ -97,7 +89,6 @@ class _DatasetPrepCoordinator:
         os.makedirs(output_dir, exist_ok=True)
         train_path = os.path.join(output_dir, "train.parquet")
         test_path = os.path.join(output_dir, "test.parquet")
-        #lock_path = os.path.join(output_dir, ".prep.lock")
         
         if os.path.exists(train_path) and os.path.exists(test_path):
             print(f"ALREADY EXIST - HuggingFaceDataWorkflow: train_path: {train_path} and test_path: {test_path}")
