@@ -4,6 +4,8 @@
 [![Package Version](https://shields.io)](https://github.com)
 [![License](https://shields.io)](LICENSE)
 
+<img src="./distrops-logo.svg" alt="Distrops" width="480" />
+
 **distrops** (Distributed Training Operations) is a model-agnostic framework engineered to unify, scale, and automate distributed model training and asynchronous hyperparameter optimization sweeps. The framework provides a programmatic guardrail interface for machine learning workflow.
 
 `distrops` provides a declarative, configuration-driven workflow spanning data access, model definition, hyperparameter configuration and the necessary orchestration logic for complete model training in a distributed manner. Whether you are fine-tuning a language transformer, training a computer vision backbone, or sweeping parameters across an ensemble of tabular gradient boosters, `distrops` assembles the building blocks, handles resource orchestration and trial lifecycle management uniformly as appropriate.
@@ -155,3 +157,74 @@ Interested in contributing? Check out the contributing guidelines. Please note t
 ## Credits
 
 `distrops` was created with [`cookiecutter`](https://cookiecutter.readthedocs.io/en/latest/) and the `py-pkgs-cookiecutter` [template](https://github.com/py-pkgs/py-pkgs-cookiecutter).
+
+
+
+
+
+
+## Distributed Execution & Process Isolation Architecture
+
+`distrops` separates **lightweight orchestration** from **compute-heavy stage execution** using Ray's Placement Groups, Named Actors, and Stateless Task Worker Pools. This eliminates GPU deadlocks, prevents CUDA memory leaks between stages, and avoids redundant dataset downloads across parallel HPO trials.
+
+```mermaid
+flowchart TB
+    subgraph Driver["Driver Node (CLI: distrops train / hpo)"]
+        YAML["config.yml<br/>(_target_, _partial_, _search_space_)"]
+        VAL["Dry-Run Validator<br/>(TypedDict & Signature Checks)"]
+        TUNE["Ray Tune Controller<br/>(Optuna / HyperOpt / ASHA)"]
+        YAML --> VAL --> TUNE
+    end
+
+    subgraph Singleton["Cluster-Wide Detached Singleton"]
+        PREP["_DatasetPrepCoordinator<br/>(Named Detached Actor)<br/>Deterministic MD5 Lock + Atomic Parquet"]
+    end
+
+    subgraph PG1["Trial 1 Placement Group (0.5 GPU, 5 CPU)"]
+        direction TB
+        T1_COORD["Trial 1 Coordinator Actor<br/>(_run_hpo_trial | 1 CPU, 0 GPU)"]
+        T1_S1["Stage 1: Data Prep Task<br/>(Stateless Worker | 4 CPU, 0 GPU)"]
+        T1_S2["Stage 2: Gradient Descent Task<br/>(GPU Worker | 2 CPU, 0.5 GPU)"]
+        
+        T1_COORD -- "1. Dispatch" --> T1_S1
+        T1_S1 -- "2. Ensure Cached" --> PREP
+        PREP -- "3. Parquet Paths" --> T1_S1
+        T1_S1 -- "4. TypedDict Output" --> T1_COORD
+        T1_COORD -- "5. Dispatch + Pipe State" --> T1_S2
+        T1_S2 -- "6. eval_loss / metrics" --> T1_COORD
+    end
+
+    subgraph PG2["Trial 2 Placement Group (0.5 GPU, 5 CPU — Concurrent)"]
+        direction TB
+        T2_COORD["Trial 2 Coordinator Actor<br/>(_run_hpo_trial | 1 CPU, 0 GPU)"]
+        T2_S1["Stage 1: Data Prep Task<br/>(Stateless Worker | 4 CPU, 0 GPU)"]
+        T2_S2["Stage 2: Gradient Descent Task<br/>(GPU Worker | 2 CPU, 0.5 GPU)"]
+
+        T2_COORD -- "1. Dispatch" --> T2_S1
+        T2_S1 -- "2. Fast-Path Cache Hit" --> PREP
+        T2_S1 -- "3. Parquet Paths" --> T2_COORD
+        T2_COORD -- "4. Dispatch + Pipe State" --> T2_S2
+    end
+
+    TUNE -- "Spawn Trial PG" --> T1_COORD
+    TUNE -- "Spawn Trial PG" --> T2_COORD
+    T1_COORD -- "tune.report(metrics)" --> TUNE
+    T2_COORD -- "tune.report(metrics)" --> TUNE
+
+    classDef driver fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;
+    classDef singleton fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#f8fafc;
+    classDef coord fill:#0f172a,stroke:#94a3b8,stroke-width:1.5px,color:#f8fafc;
+    classDef worker fill:#064e3b,stroke:#34d399,stroke-width:1.5px,color:#f8fafc;
+
+    class YAML,VAL,TUNE driver;
+    class PREP singleton;
+    class T1_COORD,T2_COORD coord;
+    class T1_S1,T1_S2,T2_S1,T2_S2 worker;
+```
+
+### How Process Isolation & Worker Reuse Work
+
+1. **Driver & Dry-Run Gatekeeper:** Before allocating cluster resources, `validate_pipeline_dag()` audits all `_target_` callables, `_partial_` bindings, and `TypedDict` stage contracts on the driver.
+2. **Trial Coordinator Actors (`0.0 GPU`):** Each active HPO trial runs inside a dedicated Placement Group with a lightweight `0.0 GPU` coordinator actor (`_run_hpo_trial`) that pipes outputs sequentially from stage to stage.
+3. **Cluster-Wide Detached Singleton (`_DatasetPrepCoordinator`):** Named deterministically via `MD5(output_dir)` with `lifetime="detached"`, this actor serializes dataset tokenization across all nodes so parallel trials share pre-built Parquet files without race conditions.
+4. **Stateless Task Worker Pool (Warm Reuse):** Compute stages execute inside isolated `@ray.remote` worker processes (`_execute_isolated_stage`) with strict CPU/GPU fractional bounds (e.g., `0.5 GPU` per trial). Once a stage completes, its worker returns to Ray's warm pool for reuse by subsequent trials while freeing VRAM cleanly.
