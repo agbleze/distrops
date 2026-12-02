@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260" font-family="'Titillium Web',Titillium,'Segoe UI',-apple-system,system-ui,sans-serif">
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0b0c"/><stop offset="0.55" stop-color="#111214"/><stop offset="1" stop-color="#17181b"/>
+    </linearGradient>
+    <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="48" y1="0" x2="832" y2="0">
+      <stop offset="0" stop-color="#5fd3bc"/><stop offset="0.09" stop-color="#5fd3bc"/><stop offset="0.16" stop-color="#3a3c42"/><stop offset="1" stop-color="#33353b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="260" fill="url(#ink)" rx="10"/>
+
+  <text x="836" y="168" text-anchor="end" font-size="150" font-weight="200" fill="#ffffff" opacity="0.05" letter-spacing="-6">cs
+    <animate attributeName="opacity" values="0.04;0.07;0.04" dur="9s" repeatCount="indefinite"/>
+  </text>
+
+  <text x="48" y="78" fill="#f7f5f1" font-size="34" font-weight="600" letter-spacing="0.3">Christian Staudt</text>
+  <text x="49" y="104" fill="#d4d5da" font-size="13" font-weight="400" letter-spacing="2.2">freelance<tspan fill="#5fd3bc" opacity="0.85"> | </tspan>AI engineering<tspan fill="#5fd3bc" opacity="0.85"> | </tspan>machine learning<tspan fill="#5fd3bc" opacity="0.85"> | </tspan>data science</text>
+
+  <line x1="48" y1="128" x2="832" y2="128" stroke="url(#rule)" stroke-width="1.2" stroke-dasharray="784" stroke-dashoffset="0">
+    <animate attributeName="stroke-dashoffset" values="784;0;0;784" keyTimes="0;0.09;0.98;1" dur="13.799999999999999s" repeatCount="indefinite"/>
+  </line>
+
+  <text x="48" y="162" fill="#5fd3bc" font-size="14" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">&#8250;</text>
+  <g font-size="14" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+    <g opacity="1">
+      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0.0000;0.3152;0.3182;1.0000" dur="13.799999999999999s" repeatCount="indefinite"/>
+      <clipPath id="cA0"><rect x="74" y="146" height="22" width="134.4">
+        <animate attributeName="width" values="0;134.4;134.4;0;0" keyTimes="0.0000;0.0580;0.3152;0.3182;1.0000" dur="13.799999999999999s" repeatCount="indefinite"/>
+      </rect></clipPath>
+      <clipPath id="cB0"><rect x="74" y="170" height="22" width="235.2">
+        <animate attributeName="width" values="0;0;235.2;235.2;0;0" keyTimes="0.0000;0.0833;0.1594;0.3152;0.3182;1.0000" dur="13.799999999999999s" repeatCount="indefinite"/>
+      </rect></clipPath>
+      <text y="162" clip-path="url(#cA0)"><tspan x="74" textLength="134.4" lengthAdjust="spacing" fill="#fbfaf8" font-weight="600">machine learning</tspan></text>
+      <text y="186" clip-path="url(#cB0)"><tspan x="74" textLength="235.2" lengthAdjust="spacing" fill="#c9cad0">from prototype to production</tspan></text>
+      <rect x="309.2" y="174" width="9" height="16" fill="#5fd3bc">
+        <animate attributeName="x" values="74;208.4;208.4;74;309.2;309.2;74;74" keyTimes="0.0000;0.0580;0.0833;0.0838;0.1594;0.3152;0.3182;1.0000" dur="13.799999999999999s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="150;150;174;174;150;150" keyTimes="0.0000;0.0833;0.0838;0.3152;0.3182;1.0000" dur="13.799999999999999s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.05s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3303;0.3333;0.6486;0.6516;1.0000" dur="13.799999999999999s" repeatCount="indefinite"/>
+      <clipPath id="cA1"><rect x="74" y="146" height="22" width="0">
+        <animate attributeName="width" values="0;0;84.0;84.0;0;0" keyTimes="0.0000;0.3333;0.3913;0.6486;0.6516;1.0000" dur="13.799999999999999s" repeatCount="indefinite"/>
+      </rect></clipPath>
+      <clipPath id="cB1"><rect x="74" y="170" height="22" width="0">
+        <animate attributeName="width" values="0;0;168.0;168.0;0;0" keyTimes="0.0000;0.4167;0.4928;0.6486;0.6516;1.0000" dur="13.799999999999999s" repeatCount="indefinite"/>
+      </rect></clipPath>
+      <text y="162" clip-path="url(#cA1)"><tspan x="74" textLength="84.0" lengthAdjust="spacing" fill="#fbfaf8" font-weight="600">applied AI</tspan></text>
+      <text y="186" clip-path="url(#cB1)"><tspan x="74" textLength="168.0" lengthAdjust="spacing" fill="#c9cad0">pragmatic, not hyped</tspan></text>
+      <rect x="74" y="150" width="9" height="16" fill="#5fd3bc">
+        <animate attributeName="x" values="74;74;158.0;158.0;74;242.0;242.0;74;74" keyTimes="0.0000;0.3333;0.3913;0.4167;0.4172;0.4928;0.6486;0.6516;1.0000" dur="13.799999999999999s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="150;150;150;174;174;150;150" keyTimes="0.0000;0.3333;0.4167;0.4172;0.6486;0.6516;1.0000" dur="13.799999999999999s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.05s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.6637;0.6667;0.9819;0.9849;1.0000" dur="13.799999999999999s" repeatCount="indefinite"/>
+      <clipPath id="cA2"><rect x="74" y="146" height="22" width="0">
+        <animate attributeName="width" values="0;0;92.4;92.4;0;0" keyTimes="0.0000;0.6667;0.7246;0.9819;0.9849;1.0000" dur="13.799999999999999s" repeatCount="indefinite"/>
+      </rect></clipPath>
+      <clipPath id="cB2"><rect x="74" y="170" height="22" width="0">
+        <animate attributeName="width" values="0;0;201.6;201.6;0;0" keyTimes="0.0000;0.7500;0.8261;0.9819;0.9849;1.0000" dur="13.799999999999999s" repeatCount="indefinite"/>
+      </rect></clipPath>
+      <text y="162" clip-path="url(#cA2)"><tspan x="74" textLength="92.4" lengthAdjust="spacing" fill="#fbfaf8" font-weight="600">data mining</tspan></text>
+      <text y="186" clip-path="url(#cB2)"><tspan x="74" textLength="201.6" lengthAdjust="spacing" fill="#c9cad0">patterns worth acting on</tspan></text>
+      <rect x="74" y="150" width="9" height="16" fill="#5fd3bc">
+        <animate attributeName="x" values="74;74;166.4;166.4;74;275.6;275.6;74;74" keyTimes="0.0000;0.6667;0.7246;0.7500;0.7505;0.8261;0.9819;0.9849;1.0000" dur="13.799999999999999s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="150;150;150;174;174;150;150" keyTimes="0.0000;0.6667;0.7500;0.7505;0.9819;0.9849;1.0000" dur="13.799999999999999s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.05s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+  </g>
+
+  <line x1="48" y1="210" x2="832" y2="210" stroke="#33353b" stroke-width="1"/>
+
+  <g font-size="12.5" letter-spacing="1">
+    <text x="48" y="234" fill="#f1efea" font-weight="600">consulting<tspan fill="#5fd3bc" font-weight="400"> · </tspan><tspan fill="#bcbdc3" font-weight="400">building ideas</tspan></text>
+    <text x="440" y="234" text-anchor="middle" fill="#f1efea" font-weight="600">development<tspan fill="#5fd3bc" font-weight="400"> · </tspan><tspan fill="#bcbdc3" font-weight="400">building software</tspan></text>
+    <text x="832" y="234" text-anchor="end" fill="#f1efea" font-weight="600">training<tspan fill="#5fd3bc" font-weight="400"> · </tspan><tspan fill="#bcbdc3" font-weight="400">building competence</tspan></text>
+  </g>
+</svg>
