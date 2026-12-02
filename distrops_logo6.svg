@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0b0c"/>
+      <stop offset="0.55" stop-color="#111214"/>
+      <stop offset="1" stop-color="#17181b"/>
+    </linearGradient>
+    <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="310" y1="0" x2="832" y2="0">
+      <stop offset="0" stop-color="#5fd3bc"/>
+      <stop offset="0.18" stop-color="#5fd3bc"/>
+      <stop offset="0.32" stop-color="#3a3c42"/>
+      <stop offset="1" stop-color="#33353b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark Card Container (renders identically on GitHub Light & Dark themes) -->
+  <rect width="880" height="260" fill="url(#ink)" rx="12"/>
+
+  <!-- Subtle Watermark Monogram -->
+  <text x="842" y="176" text-anchor="end" font-size="148" font-weight="200" fill="#ffffff" opacity="0.04" letter-spacing="-6">LES
+    <animate attributeName="opacity" values="0.03;0.06;0.03" dur="8s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- LEFT: ISOMETRIC CLUSTER ICON (Centered at 155, 130) -->
+  <g transform="translate(155, 130)">
+
+    <!-- Outward Distributed Execution Rays & Arrows -->
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- Base guide rays -->
+      <line x1="0" y1="-40" x2="0" y2="-98" stroke="#334155" stroke-width="2.2"/>
+      <line x1="0" y1="40" x2="0" y2="98" stroke="#334155" stroke-width="2.2"/>
+      <line x1="35" y1="-20" x2="85" y2="-49" stroke="#78350f" stroke-width="2.4"/>
+      <line x1="35" y1="20" x2="85" y2="49" stroke="#334155" stroke-width="2.2"/>
+      <line x1="-35" y1="-20" x2="-85" y2="-49" stroke="#334155" stroke-width="2.2"/>
+      <line x1="-35" y1="20" x2="-85" y2="49" stroke="#334155" stroke-width="2.2"/>
+
+      <!-- Secondary diagonal rays -->
+      <line x1="18" y1="-31" x2="42" y2="-72" stroke="#78350f" stroke-width="1.8" opacity="0.7"/>
+      <line x1="-18" y1="-31" x2="-42" y2="-72" stroke="#334155" stroke-width="1.8" opacity="0.6"/>
+      <line x1="18" y1="31" x2="42" y2="72" stroke="#334155" stroke-width="1.8" opacity="0.6"/>
+      <line x1="-18" y1="31" x2="-42" y2="72" stroke="#334155" stroke-width="1.8" opacity="0.6"/>
+      <line x1="-40" y1="0" x2="-90" y2="0" stroke="#334155" stroke-width="1.8" opacity="0.6"/>
+
+      <!-- Animated Scale Energy Pulse along rays -->
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.26;0.36;0.72;0.84;1" dur="5.6s" repeatCount="indefinite"/>
+        <line x1="0" y1="-40" x2="0" y2="-98" stroke="#5fd3bc" stroke-width="2.8"/>
+        <line x1="0" y1="40" x2="0" y2="98" stroke="#5fd3bc" stroke-width="2.8"/>
+        <line x1="35" y1="-20" x2="85" y2="-49" stroke="#f59e0b" stroke-width="3"/>
+        <line x1="35" y1="20" x2="85" y2="49" stroke="#5fd3bc" stroke-width="2.8"/>
+        <line x1="-35" y1="-20" x2="-85" y2="-49" stroke="#5fd3bc" stroke-width="2.8"/>
+        <line x1="-35" y1="20" x2="-85" y2="49" stroke="#5fd3bc" stroke-width="2.8"/>
+      </g>
+
+      <!-- Arrowheads -->
+      <polyline points="-6,-90 0,-99 6,-90" stroke="#94a3b8" stroke-width="2.4"/>
+      <polyline points="-6,90 0,99 6,90" stroke="#94a3b8" stroke-width="2.4"/>
+      <polyline points="75,-50 86,-49.5 81,-40" stroke="#f59e0b" stroke-width="2.4"/>
+      <polyline points="81,40 86,49.5 75,50" stroke="#94a3b8" stroke-width="2.4"/>
+      <polyline points="-81,-40 -86,-49.5 -75,-50" stroke="#94a3b8" stroke-width="2.4"/>
+      <polyline points="-75,50 -86,49.5 -81,40" stroke="#94a3b8" stroke-width="2.4"/>
+    </g>
+
+    <!-- 1. Top Cube (Slate Ecosystem - glides downward into yellow core) -->
+    <g transform="translate(0, -42)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,-20;0,9;0,9;0,-20;0,-20" keyTimes="0;0.28;0.74;0.90;1" dur="5.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.45;1;1;0.45;0.45" keyTimes="0;0.28;0.74;0.90;1" dur="5.6s" repeatCount="indefinite"/>
+        <polygon points="0,-21 18.2,-10.5 0,0 -18.2,-10.5" fill="#cbd5e1" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="-18.2,-10.5 0,0 0,21 -18.2,10.5" fill="#475569" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="0,0 18.2,-10.5 18.2,10.5 0,21" fill="#334155" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- 2. Top-Left Cube (Slate Ecosystem - glides inward SE) -->
+    <g transform="translate(-36.4, -21)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="-18,-10.4;8,4.6;8,4.6;-18,-10.4;-18,-10.4" keyTimes="0;0.30;0.74;0.90;1" dur="5.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.45;1;1;0.45;0.45" keyTimes="0;0.30;0.74;0.90;1" dur="5.6s" repeatCount="indefinite"/>
+        <polygon points="0,-21 18.2,-10.5 0,0 -18.2,-10.5" fill="#cbd5e1" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="-18.2,-10.5 0,0 0,21 -18.2,10.5" fill="#475569" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="0,0 18.2,-10.5 18.2,10.5 0,21" fill="#334155" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- 3. Top-Right Cube (Teal Ecosystem - glides inward SW) -->
+    <g transform="translate(36.4, -21)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="18,-10.4;-8,4.6;-8,4.6;18,-10.4;18,-10.4" keyTimes="0;0.32;0.74;0.90;1" dur="5.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.45;1;1;0.45;0.45" keyTimes="0;0.32;0.74;0.90;1" dur="5.6s" repeatCount="indefinite"/>
+        <polygon points="0,-21 18.2,-10.5 0,0 -18.2,-10.5" fill="#99f6e4" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="-18.2,-10.5 0,0 0,21 -18.2,10.5" fill="#2dd4bf" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="0,0 18.2,-10.5 18.2,10.5 0,21" fill="#0d9488" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- 4. CENTER CUBE: Yellow/Amber Bespoke Core -->
+    <g transform="translate(0, 0)">
+      <polygon points="0,-21 18.2,-10.5 0,0 -18.2,-10.5" fill="#f59e0b" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round">
+        <animate attributeName="fill" values="#f59e0b;#f59e0b;#fde047;#fde047;#f59e0b;#f59e0b" keyTimes="0;0.28;0.38;0.72;0.86;1" dur="5.6s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="-18.2,-10.5 0,0 0,21 -18.2,10.5" fill="#d97706" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+      <polygon points="0,0 18.2,-10.5 18.2,10.5 0,21" fill="#b45309" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+    </g>
+
+    <!-- 5. Bottom-Left Cube (Teal Ecosystem - glides inward NE) -->
+    <g transform="translate(-36.4, 21)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="-18,10.4;8,-4.6;8,-4.6;-18,10.4;-18,10.4" keyTimes="0;0.34;0.74;0.90;1" dur="5.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.45;1;1;0.45;0.45" keyTimes="0;0.34;0.74;0.90;1" dur="5.6s" repeatCount="indefinite"/>
+        <polygon points="0,-21 18.2,-10.5 0,0 -18.2,-10.5" fill="#99f6e4" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="-18.2,-10.5 0,0 0,21 -18.2,10.5" fill="#2dd4bf" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="0,0 18.2,-10.5 18.2,10.5 0,21" fill="#0d9488" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- 6. Bottom-Right Cube (Teal Ecosystem - glides inward NW) -->
+    <g transform="translate(36.4, 21)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="18,10.4;-8,-4.6;-8,-4.6;18,10.4;18,10.4" keyTimes="0;0.36;0.74;0.90;1" dur="5.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.45;1;1;0.45;0.45" keyTimes="0;0.36;0.74;0.90;1" dur="5.6s" repeatCount="indefinite"/>
+        <polygon points="0,-21 18.2,-10.5 0,0 -18.2,-10.5" fill="#99f6e4" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="-18.2,-10.5 0,0 0,21 -18.2,10.5" fill="#2dd4bf" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="0,0 18.2,-10.5 18.2,10.5 0,21" fill="#0d9488" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- 7. Bottom Cube (Teal Ecosystem - glides upward into yellow core) -->
+    <g transform="translate(0, 42)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,20;0,-9;0,-9;0,20;0,20" keyTimes="0;0.38;0.74;0.90;1" dur="5.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.45;1;1;0.45;0.45" keyTimes="0;0.38;0.74;0.90;1" dur="5.6s" repeatCount="indefinite"/>
+        <polygon points="0,-21 18.2,-10.5 0,0 -18.2,-10.5" fill="#99f6e4" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="-18.2,-10.5 0,0 0,21 -18.2,10.5" fill="#2dd4bf" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="0,0 18.2,-10.5 18.2,10.5 0,21" fill="#0d9488" stroke="#0b0b0c" stroke-width="2.2" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- RIGHT: WORDMARK, TAGLINE, ANIMATED RULE & PHILOSOPHY FOOTER -->
+  <text x="310" y="96" fill="#f7f5f1" font-size="64" font-weight="700" letter-spacing="-1.5">distrops</text>
+  <!-- Signature diagonal slash across the 'd' -->
+  <line x1="306" y1="88" x2="352" y2="61" stroke="#5fd3bc" stroke-width="3" stroke-linecap="round"/>
