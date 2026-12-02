@@ -5,7 +5,7 @@
 [![License](https://shields.io)](LICENSE)
 
 <p align="center">
-  <img src="./assets/logo/logo.svg" alt="Distrops" width="480" />
+  <img src="./docs/assets/logo/logo.svg" alt="Distrops" width="480" />
 </p>
 
 **distrops** (Distributed Training Operations) is a model-agnostic framework engineered to unify, scale, and automate distributed model training and asynchronous hyperparameter optimization sweeps. The framework provides a programmatic guardrail interface for machine learning workflow.
