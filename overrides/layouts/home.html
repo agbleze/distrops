@@ -1,0 +1,879 @@
+
+{% extends "main.html" %}
+
+<!-- Render hero under tabs -->
+{% block tabs %}
+  {{ super() }}
+
+  <!-- Additional styles for landing page -->
+<style>
+
+/* Apply box shadow on smaller screens that don't display tabs */
+@media only screen and (max-width: 1220px) {
+  .md-header {
+    box-shadow: 0 0 .2rem rgba(0,0,0,.1),0 .2rem .4rem rgba(0,0,0,.2);
+    transition: color 250ms,background-color 250ms,box-shadow 250ms;
+  }
+}
+
+/* Hide main content for now */
+.md-content {
+  display: none;
+}
+
+/* Hide table of contents */
+@media screen and (min-width: 60em) {
+  .md-sidebar--secondary {
+    display: none;
+  }
+}
+
+/* Hide navigation */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary {
+    display: none;
+  }
+}
+
+/* Get started button */
+.md-typeset .md-button--primary {
+    color: var(--md-primary-fg-color);
+    background-color: var(--md-primary-bg-color);
+    border-color: var(--md-primary-bg-color);
+}
+.md-typeset .md-button--primary:hover {
+  color: var(--md-primary-bg-color);
+  background-color: var(--md-primary-fg-color);
+  border-color: var(--md-primary-bg-color);
+}
+
+.tx-hero {
+  max-width: 700px;
+  display: flex;
+  padding: .4rem;
+  margin: 0 auto;
+  text-align: center;
+}
+.tx-hero h1 {
+  font-weight: 700;
+  font-size: 38px;
+  line-height: 46px;
+  color: rgb(38, 38, 38);
+}
+.tx-hero p {
+  color: rgb(92, 92, 92);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 32px;
+}
+.tx-hero__image {
+  max-width: 1000px;
+  min-width: 600px;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+}
+
+.tx-hero__image img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+/* Secondary content styles */
+.secondary-section {
+  background: rgb(245, 245, 245) none repeat scroll 0% 0%;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+@media screen and (max-width: 1012px) {
+  .secondary-section {
+    display: block;
+  }
+}
+
+.secondary-section .g {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0px 40px;
+  max-width: 1280px;
+}
+
+.secondary-section .g .section {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30px;
+  letter-spacing: normal;
+  padding: 88px 0px 116px;
+}
+
+.secondary-section .g .section.follow {
+  padding-top: 0px;
+}
+
+
+.secondary-section .g .section .component-wrapper {
+  display: flex;
+  -moz-box-align: center;
+  align-items: center;
+}
+
+@media screen and (max-width: 1012px) {
+  .secondary-section .g .section .component-wrapper {
+    display: block;
+  }
+}
+
+.secondary-section .g .section .component-wrapper h3 {
+  color: rgb(38, 38, 38);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 46px;
+  letter-spacing: normal;
+  margin-bottom: 12px;
+}
+
+.secondary-section .g .section .component-wrapper h4 {
+  color: rgb(38, 38, 38);
+}
+
+.secondary-section .g .section .component-wrapper p {
+  color: rgb(92, 92, 92);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30px;
+  letter-spacing: normal;
+  margin-bottom: 16px;
+}
+
+.secondary-section .g .section .component-wrapper .image-wrapper {
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-top: 48px;
+  border: 1px solid rgb(222, 222, 222);
+  box-shadow: rgba(202, 202, 202, 0.15) 0px 0px 0px 6px;
+  max-width: 600px;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+.secondary-section .g .section .component-wrapper .first-column {
+  padding-right: 100px;
+  flex: 0 1 auto;
+  height: auto;
+  width: 50%;
+}
+
+@media screen and (max-width: 1012px) {
+  .secondary-section .g .section .component-wrapper .first-column {
+    padding-right: 0px;
+    width: 100%;
+    margin-bottom: 32px;
+  }
+}
+
+.secondary-section .g .section .component-wrapper .second-column {
+  flex: 0 1 auto;
+  height: auto;
+  width: 50%;
+}
+@media screen and (max-width: 1012px) {
+  .secondary-section .g .section .component-wrapper .second-column {
+    width: 100%;
+    margin-bottom: 32px;
+  }
+}
+
+.secondary-section .g .section .component-wrapper .responsive-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 2rem;
+}
+@media screen and (min-width: 64rem) {
+  .secondary-section .g .section .component-wrapper .responsive-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.secondary-section .g .section .component-wrapper .responsive-grid a.card-wrapper {
+  text-decoration: none;
+  transition: none;
+  background: none;
+  padding: 0;
+}
+
+.secondary-section .g .section .component-wrapper .responsive-grid .card {
+  position: relative;
+  background-color:  #fff none repeat scroll 0% 0%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: row;
+  -moz-box-align: center;
+  align-items: center;
+  height: 100%;
+  -moz-box-pack: start;
+  justify-content: flex-start;
+  box-shadow: rgba(0, 0, 0, 0.09) 0.3125rem 0.3125rem 0px -0.0625rem, rgba(0, 0, 0, 0.15) 0px 0.25rem 0.5rem 0px;
+  transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) 0s;
+}
+.secondary-section .g .section .component-wrapper .responsive-grid .card:hover {
+  box-shadow: rgba(0, 0, 0, 0.2) 0.3125rem 0.3125rem 0px -0.0625rem, rgba(0, 0, 0, 0.26) 0px 0.25rem 0.5rem 0px;
+}
+
+@media screen and (min-width: 75rem) {
+  .secondary-section .g .section .component-wrapper .responsive-grid .card {
+    padding: 2rem 2.5rem;
+  }
+}
+@media screen and (min-width: 36rem) {
+  .secondary-section .g .section .component-wrapper .responsive-grid .card {
+    padding: 1rem 1.5rem;
+  }
+}
+
+.secondary-section .g .section .component-wrapper .responsive-grid .card .logo {
+  margin-right: 0.75rem;
+  width: 1.2rem;
+  min-width: 1.2rem;
+}
+
+.secondary-section .g .section .component-wrapper .responsive-grid .card .card-content {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  width: 100%;
+}
+
+.secondary-section .g .section .component-wrapper .responsive-grid .card .card-content h5 {
+  color: rgb(61, 61, 61);
+  margin: 0;
+}
+
+.secondary-section .g .section .component-wrapper .responsive-grid .card .card-content p {
+  margin-top: 0.25em;
+  margin-bottom: 0;
+  color: rgb(92, 92, 92);
+  font-size: 0.65rem;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.secondary-section .g .section .component-wrapper .responsive-grid .card .card-content code {
+  background: rgba(0, 0, 0, 0.05) none repeat scroll 0% 0%;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+
+.component-wrapper span.em {
+  color: rgb(61, 61, 61);
+}
+
+.component-wrapper a {
+  transition: color 125ms;
+  color: rgb(61, 61, 61);
+  background: rgba(0, 0, 0, 0.05) none repeat scroll 0% 0%;
+  padding: 2px 6px;
+  margin: 0px 1px;
+  border-radius: 4px;
+  display: inline;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.component-wrapper a:hover {
+  color: var(--md-typeset-a-color);
+  background: var(--md-accent-fg-color--transparent);
+}
+
+
+/* Hide Material's default footer on the custom homepage */
+.md-footer {
+  display: none;
+}
+
+</style>
+  <section class="distrops-cta-wrapper">
+    <div class="distrops-cta-card">
+
+      <div class="distrops-hero-brand">
+        <img
+          src="{{ 'assets/logo/logo.svg' | url }}"
+          alt="distrops logo"
+          class="distrops-hero-logo"
+          draggable="false"
+        />
+        <!-- <span class="distrops-hero-wordmark">distrops</span> -->
+      </div>
+
+
+      <h1 class="distrops-hero-title">
+        Plug your bespoke modules into your favorite ecosystem on scale
+      </h1>
+
+      <p class="distrops-hero-lead">
+        Distrops gives you a turnkey way to <span class="em">leverage the Python ecosystem</span>, 
+        bring your own ideas, and compose them into scalable executable workflows. 
+        Reuse existing components, <span class="em">plug in bespoke modules</span>, 
+        and <span class="em">scale your experiments through distributed execution</span> 
+        <span class="distrops-declare-pill">✦ Just Declare.</span>
+       <!--  &mdash; <span class="em">Just Declare.</span> -->
+      </p>
+
+      <p class="distrops-hero-tagline">
+        Leverage the ecosystem. Bring your own modules. Compose workflows and execute them at scale.
+      </p>
+
+      <div class="distrops-cta-actions">
+        <a href="{{ 'concepts/why_distrops/' | url }}" class="distrops-pill distrops-pill--primary">
+          Get started
+        </a>
+        <a href="{{ 'how_to/how_to_register_plugin/' | url }}" class="distrops-pill distrops-pill--secondary">
+          Build your first plugin
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Distrop's Philosophy Section -->
+<section class="distrops-philosophy-wrapper">
+  <div class="distrops-philosophy-layout">
+    <!-- Left Column: Section Heading -->
+    <div class="distrops-philosophy-header">
+      <h2>Distrop's Philosophy</h2>
+      <p>
+        Three core principles that bridge raw distributed primitives and rigid no-code engines.
+      </p>
+    </div>
+
+    <!-- Right Column: Stacked Pillar Cards -->
+    <div class="distrops-philosophy-list">
+      <div class="distrops-pillar-card">
+        <div class="distrops-pillar-badge">L</div>
+        <div class="distrops-pillar-content">
+          <h3>Leverage</h3>
+          <p class="distrops-pillar-subtitle">Build on the existing ecosystem.</p>
+          <p class="distrops-pillar-desc">
+            Use existing classes, functions, methods, models, optimizers, and other Python components
+            through configuration and registry resolution.
+          </p>
+        </div>
+      </div>
+
+      <div class="distrops-pillar-card">
+        <div class="distrops-pillar-badge">E</div>
+        <div class="distrops-pillar-content">
+          <h3>Experiment</h3>
+          <p class="distrops-pillar-subtitle">Bring your own ideas.</p>
+          <p class="distrops-pillar-desc">
+            Introduce custom Python modules, adapt interfaces, and combine bespoke research components
+            with existing ecosystem implementations.
+          </p>
+        </div>
+      </div>
+
+      <div class="distrops-pillar-card">
+        <div class="distrops-pillar-badge">S</div>
+        <div class="distrops-pillar-content">
+          <h3>Scale</h3>
+          <p class="distrops-pillar-subtitle">Execute composed workflows at distributed scale.</p>
+          <p class="distrops-pillar-desc">
+            Leverage Ray and the framework's execution infrastructure without having to build distributed
+            orchestration for every experiment.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- See distrops in action (Tutorials Showcase) -->
+<section class="distrops-tutorials-section">
+  <div class="distrops-tutorials-header">
+    <h2>See distrops in action</h2>
+    <p>
+      Go from configuration to a complete experiment with practical, end-to-end tutorials.
+    </p>
+  </div>
+
+  <div class="distrops-tasks-grid">
+    <!-- Tutorial Card 1: Train DeBERTa with distrops -->
+    <a class="distrops-task-card" href="{{ 'tutorials/train_hf_model/' | url }}">
+      <div class="distrops-task-media">
+        <img
+          src="{{ 'assets/deberta_tutorial_card.png' | url }}"
+          alt="Train DeBERTa with distrops"
+          draggable="false"
+        />
+      </div>
+      <div class="distrops-task-body">
+        <h4>Train DeBERTa with distrops</h4>
+        <p>
+          Configure data preprocessing, model training, and execution for a complete Hugging Face workflow.
+        </p>
+        <span class="distrops-card-cta">
+          Read tutorial <span class="distrops-arrow" aria-hidden="true">&rarr;</span>
+        </span>
+      </div>
+    </a>
+
+    <!-- Tutorial Card 2: Build a multi-stage HPO workflow -->
+    <a class="distrops-task-card" href="{{ 'tutorials/train_tree_model/' | url }}">
+      <div class="distrops-task-media">
+        <img
+          src="{{ 'assets/hpo_workflow_card.png' | url }}"
+          alt="Build a multi-stage HPO workflow"
+          draggable="false"
+        />
+      </div>
+      <div class="distrops-task-body">
+        <h4>Build Distributed HPO execution</h4>
+        <p>
+          Hyperparameter Optimization with multiple experiment trials in distributed execution and
+          live pruning of disk usage
+        </p>
+        <span class="distrops-card-cta">
+          Read tutorial <span class="distrops-arrow" aria-hidden="true">&rarr;</span>
+        </span>
+      </div>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- Explore Tasks Section -->
+<section class="distrops-tasks-section">
+  <div class="distrops-tasks-header">
+    <h2>Start with tasks. Compose complete workflows.</h2>
+    <p>
+      Distrops provides a growing collection of tasks that are commonly used together,
+      with compatible interfaces for composing complete workflows out of the box.
+    </p>
+  </div>
+
+  <h3 class="distrops-tasks-subhead">Explore tasks</h3>
+
+  <div class="distrops-tasks-grid">
+    <!-- Task Card 1: Hugging Face data preprocessing -->
+    <a class="distrops-task-card" href="{{ 'tutorials/train_hf_model/' | url }}">
+      <div class="distrops-task-media">
+        <img
+          src="{{ 'assets/hf_preprocessing_card.png' | url }}"
+          alt="Hugging Face data preprocessing workflow"
+          draggable="false"
+        />
+      </div>
+      <div class="distrops-task-body">
+        <h4>Hugging Face data preprocessing</h4>
+        <p>Access datasets and configure preprocessing and tokenization through YAML.</p>
+      </div>
+    </a>
+
+    <!-- Task Card 2: Gradient descent -->
+    <a class="distrops-task-card" href="{{ 'tutorials/train_tree_model/' | url }}">
+      <div class="distrops-task-media">
+        <img
+          src="{{ 'assets/gradient_descent_card.png' | url }}"
+          alt="Gradient descent optimization landscape"
+          draggable="false"
+        />
+      </div>
+      <div class="distrops-task-body">
+        <h4>Gradient Descent Task</h4>
+        <p>Compose model training and optimization using configurable components.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+  <div class="md-container secondary-section">
+    <div class="g">
+      <!-- Compose with the ecosystem -->
+      <div class="section">
+        <div class="component-wrapper">
+          <div class="first-column">
+            <h3>Compose with the ecosystem</h3>
+
+            <p>
+              <span class="em">Compose workflows from the Python ecosystem</span> 
+            </p>
+            <p>
+              Don't rebuild what already exists. Distrops lets you reference existing Python objects 
+              through configuration and compose them into workflows using a registry-driven interface.
+            </p>
+          </div>
+          <div class="second-column">
+            <div class="image-wrapper">
+              <img
+                src="{{ 'assets/compose_with_ecosystem.png' | url }}"
+                alt=""
+                draggable="false"
+              >
+            </div>
+          </div>
+        </div>
+        <div class="component-wrapper" style="display: block;">
+          <h4>Explore features</h4>
+
+          <!-- Ecosystem objects -->
+          <div class="responsive-grid">
+            <a class="card-wrapper" href="{{ 'configuration/dynamic_resource/' | url }}">
+              <div class="card">
+                <div class="logo">
+                  <span class="twemoji">
+                    {% include ".icons/octicons/file-code-24.svg" %}
+                  </span>
+                </div>
+                <div class="card-content">
+                  <h5>Ecosystem objects</h5>
+                  <p>
+                    Reference classes, functions, and methods from existing libraries
+                  </p>
+                </div>
+              </div>
+            </a>
+
+            <!-- Configuration-driven -->
+            <a class="card-wrapper" href="{{ 'configuration/configuration/' | url }}">
+              <div class="card">
+                <div class="logo">
+                  <span class="twemoji">
+                    {% include ".icons/fontawesome/solid/network-wired.svg" %}
+                  </span>
+                </div>
+                <div class="card-content">
+                  <h5>Configuration-driven</h5>
+                  <p>
+                    Declare how components are resolved, configured, and composed.
+                  </p>
+                </div>
+              </div>
+            </a>
+
+            <!-- Registry interface -->
+            <a class="card-wrapper" href="{{ 'how_to/how_to_register_plugin/' | url }}">
+              <div class="card">
+                <div class="logo">
+                  <span class="twemoji">
+                    {% include ".icons/fontawesome/solid/puzzle-piece.svg" %}
+                  </span>
+                </div>
+                <div class="card-content">
+                  <h5>Registry interface</h5>
+                  <p>
+                    Connect declarative names to executable Python objects.
+                  </p>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bring your own ideas -->
+      <div class="section follow">
+        <div class="component-wrapper">
+          <div class="first-column">
+            <h3>Bring your own ideas</h3>
+
+            <p>
+              <span class="em">Hands-off the framework - Your research. Your components. Your workflow.</span> 
+            </p>
+
+            <p>
+              Distrops is designed to be extended, even without sticking your hands into the framework glue. 
+              Write your own Python modules, register them, and declare them in configuration. 
+              Combine your bespoke components with existing ecosystem 
+              implementations without waiting for the framework to add official support.
+            </p>
+          </div>
+          <div class="second-column">
+            <div class="image-wrapper">
+              <img
+                src="{{ 'assets/plugin_ideas.png' | url }}"
+                alt=""
+                draggable="false"
+              >
+            </div>
+          </div>
+        </div>
+        <div class="component-wrapper" style="display: block;">
+          <h4>Explore features</h4>
+
+          <!-- Custom Python modules -->
+          <div class="responsive-grid">
+            <a class="card-wrapper" href="{{ 'how_to/how_to_register_plugin/' | url }}">
+              <div class="card">
+                <div class="logo">
+                  <span class="twemoji">
+                    {% include ".icons/octicons/square-24.svg" %}
+                  </span>
+                </div>
+                <div class="card-content">
+                  <h5>Custom Python modules</h5>
+                  <p>
+                    Bring your own loss functions, data strategies, models, and research logic.
+                  </p>
+                </div>
+              </div>
+            </a>
+
+            <!-- Interface contracts -->
+            <a class="card-wrapper" href="{{ 'how_to/define_interface_contracts/' | url }}">
+              <div class="card">
+                <div class="logo">
+                  <span class="twemoji">
+                    {% include ".icons/octicons/pencil-24.svg" %}
+                  </span>
+                </div>
+                <div class="card-content">
+                  <h5>Interface contracts</h5>
+                  <p>
+                    Define compatible inputs and outputs so components can work together.
+                  </p>
+                </div>
+              </div>
+            </a>
+
+            <!-- Composable research -->
+            <a class="card-wrapper" href="{{ 'how_to/compose_workflow_from_tasks/' | url }}">
+              <div class="card">
+                <div class="logo">
+                  <span class="twemoji">
+                    {% include ".icons/octicons/git-merge-24.svg" %}
+                  </span>
+                </div>
+                <div class="card-content">
+                  <h5>Composable research</h5>
+                  <p>
+                    Combine custom implementations with tools you already trust.
+                  </p>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Execute at scale -->
+      <div class="section follow">
+        <div class="component-wrapper">
+          <div class="first-column">
+            <h3>Execute at scale with a clear mind</h3>
+            <p><span class="em">From bespoke components to distributed execution</span></p>
+            <p>
+              Your workflow should not stop at composition. 
+              Distrops tames the storm ahead - validates the workflow before provisioning a single resource 
+              to run, respects the needs of each stage as unique with stage level resource management, 
+              monitors and manage your disks on live experiments. 
+              Distrops connects compatible components into executable workflows and 
+              leverages distributed execution infrastructure to run experiments at scale.
+            </p>
+          </div>
+          <div class="second-column">
+            <div class="image-wrapper">
+              <img
+                src="{{ 'assets/execute_at_scale.png' | url }}"
+                alt=""
+                draggable="false"
+              >
+            </div>
+          </div>
+        </div>
+        <div class="component-wrapper" style="display: block;">
+          <h4>Explore features</h4>
+
+          <!-- Preflight DAG validation -->
+          <div class="responsive-grid">
+            <a class="card-wrapper" href="{{ 'concepts/preflight_validation/' | url }}">
+              <div class="card">
+                <div class="logo">
+                  <span class="twemoji">
+                    {% include ".icons/octicons/shield-check-24.svg" %}
+                  </span>
+                </div>
+                <div class="card-content">
+                  <h5>Preflight DAG validation</h5>
+                  <p>
+                    Validate workflow structure and supported interfaces before execution.
+
+                  </p>
+                </div>
+              </div>
+            </a>
+
+            <a class="card-wrapper" href="{{ 'how_to/prune_disk_space_during_experiments/' | url }}">
+              <div class="card">
+                <div class="logo">
+                  <span class="twemoji">
+                    {% include ".icons/octicons/terminal-24.svg" %}
+                  </span>
+                </div>
+                <div class="card-content">
+                  <h5>Resource management for distributed execution</h5>
+                  <p>
+                    Prune globally to save only a single best checkpoint across all live trials during 
+                    distributed hyperparameter tuning and execution.
+                    
+                    Specify resource requirements for individual workflow stages
+                  </p>
+                </div>
+              </div>
+            </a>
+
+            <a class="card-wrapper" href="{{ 'concepts/idempotent_distributed_workflow/' | url }}">
+              <div class="card">
+                <div class="logo">
+                  <span class="twemoji">
+                    {% include ".icons/octicons/shield-check-24.svg" %}
+                  </span>
+                </div>
+                <div class="card-content">
+                  <h5>Distributed workflows: Idempotency of dependent distributed workflows</h5>
+                  <p>
+                    Attain efficiency and effectiveness by enforcing zero duplicate runs 
+                    from distributed trials that depend on same prior task.
+                    Leverage Ray-backed execution for composed research workloads.
+                  </p>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Closing Bottom CTA Banner -->
+<section class="distrops-bottom-cta-wrapper">
+  <div class="distrops-bottom-cta-card">
+    <div class="distrops-bottom-cta-content">
+      <h2>Ready to declare and scale your next experiment?</h2>
+      <p>
+        Install distrops in seconds, plug in your Python modules, and run distributed workflows with zero orchestration boilerplate.
+      </p>
+
+
+      <button
+        type="button"
+        class="distrops-install-bar"
+        onclick="copyInstallCmd(this)"
+        aria-label="Copy pip install distrops"
+      >
+        <span class="distrops-install-prompt">$</span>
+        <code>pip install distrops</code>
+        <span class="distrops-copy-icon" aria-hidden="true">
+          {% include ".icons/material/content-copy.svg" %}
+        </span>
+        <span class="distrops-copy-status">Copied!</span>
+      </button>
+
+
+      <div class="distrops-cta-actions">
+        <a href="{{ 'concepts/why_distrops/' | url }}" class="distrops-pill distrops-pill--primary">
+          Get started
+        </a>
+        <a href="{{ 'tutorials/train_hf_model/' | url }}" class="distrops-pill distrops-pill--secondary">
+          Explore tutorials
+        </a>
+        <a href="https://github.com/agbleze/distrops" target="_blank" rel="noopener" class="distrops-pill distrops-pill--secondary">
+          View on GitHub &nearr;
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Custom Landing Page Footer -->
+<footer class="distrops-footer">
+  <div class="distrops-footer-inner">
+    <div class="distrops-footer-grid">
+      <!-- Brand Column -->
+      <div class="distrops-footer-brand">
+        <div class="distrops-footer-title">distrops</div>
+        <p>
+          Distributed, paradigm-agnostic ML pipeline and asynchronous hyperparameter optimization framework.
+        </p>
+      </div>
+
+      <!-- Learn Column -->
+      <div class="distrops-footer-col">
+        <h4>Documentation</h4>
+        <ul>
+          <li><a href="{{ 'concepts/why_distrops/' | url }}">Why distrops</a></li>
+          <li><a href="{{ 'concepts/registry/' | url }}">Registry</a></li>
+          <li><a href="{{ 'configuration/' | url }}">Configuration</a></li>
+          <li><a href="{{ 'architecture/' | url }}">Architecture</a></li>
+        </ul>
+      </div>
+
+      <!-- Guides Column -->
+      <div class="distrops-footer-col">
+        <h4>Guides &amp; API</h4>
+        <ul>
+          <li><a href="{{ 'tutorials/train_hf_model/' | url }}">Train HF Model</a></li>
+          <li><a href="{{ 'tutorials/train_tree_model/' | url }}">Train Classical ML</a></li>
+          <li><a href="{{ 'how_to/how_to_register_plugin/' | url }}">Register a Plugin</a></li>
+          <li><a href="{{ 'api/' | url }}">API Reference</a></li>
+        </ul>
+      </div>
+
+      <!-- Community Column -->
+      <div class="distrops-footer-col">
+        <h4>Project</h4>
+        <ul>
+          <li><a href="https://github.com/agbleze/distrops" target="_blank" rel="noopener">GitHub Repository</a></li>
+          <li><a href="https://github.com/agbleze/distrops/issues" target="_blank" rel="noopener">Issues &amp; Roadmap</a></li>
+          <li><a href="https://github.com/agbleze/distrops/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a></li>
+          <li><a href="https://github.com/agbleze/distrops/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="distrops-footer-bottom">
+      <span>Copyright &copy; 2026 Linus Agbleze &middot; MIT License</span>
+      <span>Built with Material for MkDocs</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function copyInstallCmd(btn) {
+    navigator.clipboard.writeText("pip install distrops").then(() => {
+      btn.classList.add("is-copied");
+      setTimeout(() => btn.classList.remove("is-copied"), 1800);
+    });
+  }
+</script>
+
+
+{% endblock %}
+
+<!-- Content -->
+{% block content %}{% endblock %}
+
+<!-- Application footer -->
+{% block footer %}
+  {{ super() }}
+{% endblock %}
