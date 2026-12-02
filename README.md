@@ -8,6 +8,7 @@
   <img src="./distrops_logo5.svg" alt="Distrops" width="480" />
 </p>
 
+![Animated Banner](./distrops_logo5.svg)
 
 **distrops** (Distributed Training Operations) is a model-agnostic framework engineered to unify, scale, and automate distributed model training and asynchronous hyperparameter optimization sweeps. The framework provides a programmatic guardrail interface for machine learning workflow.
 
