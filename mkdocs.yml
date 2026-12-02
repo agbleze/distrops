@@ -1,15 +1,17 @@
 site_name: distrops
+site_url: https://github.io/agbleze/distrops
 site_description: Distributed, Paradigm-Agnostic ML Pipeline & Hyperparameter Optimization Framework
 repo_url: https://github.com/agbleze/distrops
 repo_name: distrops
+docs_dir: "docs"
 watch:
   - overrides
 
 theme:
   name: material
   custom_dir: overrides
-  logo: assets/logo.png
-  favicon: assets/logo.png
+  logo: assets/logo/logo.svg
+  favicon: assets/logo/logo.svg
   palette:
     - scheme: slate
       primary: indigo
@@ -30,13 +32,14 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
-    - tabs
 
 extra_css:
   - stylesheets/extra.css
 
 plugins:
   - search
+  - markdown-exec:
+      ansi: required
   - mkdocstrings:
       handlers:
         python:
@@ -50,10 +53,6 @@ plugins:
             merge_init_into_class: true
             separate_signature: true
             show_signature_annotations: true
-  
-#  - typeset
-#  - optimize
-
 
 markdown_extensions:
   - admonition
@@ -63,6 +62,10 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+        - name: python
+          class: python
+          validator: !!python/name:markdown_exec.validator
+          format: !!python/name:markdown_exec.formatter
   - pymdownx.tabbed:
       alternate_style: true
   - toc:
@@ -71,14 +74,19 @@ markdown_extensions:
 nav:
   - Overview: index.md
   - "User Guide":
+    - Concepts:
+      - Why distrops: concepts/why_distrops.md
+      - Registry: concepts/registry.md
     - Configuration: 
-      - Structure: configuration.md
+      - Structure: configuration/configuration.md
     - Tutorials:
       - "Train model": tutorials/train_hf_model.md
       - "Train Classical ML - SKLearn": tutorials/train_tree_model.md
-
+    - How to: 
+      - register custom objects: how_to/how_to_register_plugin.md
+      - Prune live experiment disk space: how_to/prune_disk_space_during_experiments.md
+      - Define Partial Objects: how_to/define_partial_objects_in_configuration.md
     - Custom Plugins: plugins.md
     - API Reference: api.md
-
   - Developer Notes:
     - "Architecture": architecture.md
