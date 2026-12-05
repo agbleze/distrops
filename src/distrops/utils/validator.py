@@ -2,7 +2,7 @@ import inspect
 from typing import Any, get_type_hints
 
 from distrops.registry.registry import registry
-
+from distrops.utils.utils import PipelineValidationError
 
 
 
