@@ -13,16 +13,25 @@ import yaml
 from ray import cloudpickle, tune
 from ray.util.queue import Queue as RayQueue
 
-from distrops.engine import PipelineOrchestrator, _DatasetPrepCoordinator
-from distrops.registry import registry
-from distrops.runner import (
-    _sample_resolved_search_spaces,
-    main,
-    resolve_search_spaces,
-    train_hyperparameter_search,
-)
-from distrops.utils import get_expected_arguments, resolve_config_targets
-from distrops.validator import PipelineValidationError, validate_pipeline_dag
+from distrops.orchestrator.engine import PipelineOrchestrator
+from distrops.task.hugging_face_llm_data_preprocess import _DatasetPrepCoordinator
+from distrops.registry.registry import registry
+from distrops.utils.utils import (get_expected_arguments, 
+                                  resolve_config_targets,
+                                  PipelineValidationError
+                                  )
+from distrops.utils.validator import validate_pipeline_dag
+from distrops.orchestrator.train_orchestrator import run_single_train
+from distrops.orchestrator.hpo_orchestrator import train_hyperparameter_search
+from distrops.driver.cli import main
+from distrops.utils.config_utils import (_sample_resolved_search_spaces,
+                                         resolve_search_spaces,
+                                        )
+
+
+
+
+
 
 cloudpickle.register_pickle_by_value(sys.modules[__name__])
 
@@ -243,7 +252,7 @@ def test_dynamic_plugin_file_with_unified_registry_end_to_end(tmp_path):
     plugin_file = tmp_path / "custom_research_plugin.py"
     plugin_code = textwrap.dedent("""
                                   from typing import TypedDict, Any
-                                  from distrops.registry import registry
+                                  from distrops.registry.registry import registry
                                   
                                   @registry.register(registry_name="loss", name="custom_focal_loss")
                                   class CustomFocalLoss:
@@ -499,7 +508,7 @@ def test_runner_train_hyperparameter_search_end_to_end(tmp_path):
     plugin_file = tmp_path / "custom_dist_plugin.py"
     plugin_file.write_text(textwrap.dedent("""
                         from ray import tune
-                        from distrops.registry import registry
+                        from distrops.registry.registry import registry
                         from typing import TypedDict, Callable
                         import functools
                         import torch
@@ -834,7 +843,7 @@ def test_cli_hpo_subcommand_end_to_end(tmp_path, monkeypatch):
     plugin_file = tmp_path / "streaming_plugin.py"
     plugin_file.write_text(
         textwrap.dedent("""
-            from distrops.registry import registry
+            from distrops.registry.registry import registry
 
             @registry.register(registry_name="tasks", name="cli_streaming_task")
             class CliStreamingTask:
@@ -901,7 +910,7 @@ def test_best_trial_only_checkpoint_callback_prunes_suboptimal_trials(tmp_path):
             """
             import os
             import uuid
-            from distrops.registry import registry
+            from distrops.registry.registry import registry
             
             @registry.register(registry_name="tasks", name="dummy_ckpt_task")
             class DummyCkptTask:
@@ -988,7 +997,7 @@ def test_keep_all_trials_best_checkpoints_when_pruning_disabled(tmp_path):
            """
             import os
             import uuid
-            from distrops.registry import registry
+            from distrops.registry.registry import registry
 
             @registry.register(registry_name="tasks", name="dummy_keep_all_task")
             class DummyKeepAllTask:
@@ -1053,4 +1062,46 @@ def test_keep_all_trials_best_checkpoints_when_pruning_disabled(tmp_path):
     finally:
         ray.shutdown()
         
+
+
+def test_single_train_rejects_search_space_config(tmp_path):
+    """
+    Verifies that `distrops train` (run_single_train) fails fast with
+    PipelineValidationError when given a config containing `_search_space_: true`.
+    """
+    config_file = tmp_path / "invalid_train_with_hpo_space.yml"
+    config_file.write_text(
+        yaml.safe_dump(
+            {
+                "workflows": [
+                    {
+                        "name": "gradient_descent",
+                        "_registry_": "tasks",
+                        "resources": {"cpu": 1, "gpu": 0.0},
+                        "params": {
+                            "train_data_path": "train.parquet",
+                            "test_data_path": "test.parquet",
+                            "model": {"_target_": "torch.nn.Linear",
+                                      "in_features": 4,
+                                      "out_features": 2,
+                                      },
+                            "optimizer": {"_target_": "torch.optim.AdamW",
+                                          "_partial_": True,
+                                          "lr": {
+                                              "_target_": "torch.optim.AdamW",
+                                              "_search_space_": True,
+                                              "lower": 1.0e-5,
+                                              "upper": 5.0e-4,
+                                          }
+                                          }
+                        }
+                    }
+                ]
+            }
+        )
+    )
     
+    with pytest.raises(PipelineValidationError, match="workflows\\.0\\.params\\.optimizer\\.lr"):
+        run_single_train(config_path=str(config_file))
+    
+        
