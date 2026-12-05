@@ -38,6 +38,11 @@ extra_css:
 
 plugins:
   - search
+  - gen-files:
+      scripts:
+        - docs/gen_ref_pages.py
+  - literate-nav:
+      nav_file: SUMMARY.md
   - markdown-exec:
       ansi: required
   - mkdocstrings:
@@ -45,6 +50,7 @@ plugins:
         python:
           paths: [src]
           options:
+            preload_modules: [distrops]
             show_source: true
             show_root_heading: true
             docstring_style: google
@@ -53,6 +59,9 @@ plugins:
             merge_init_into_class: true
             separate_signature: true
             show_signature_annotations: true
+            show_root_full_path: false
+            show_if_no_docstring: true
+            members_order: source
 
 markdown_extensions:
   - admonition
@@ -87,6 +96,6 @@ nav:
       - Prune live experiment disk space: how_to/prune_disk_space_during_experiments.md
       - Define Partial Objects: how_to/define_partial_objects_in_configuration.md
     - Custom Plugins: plugins.md
-    - API Reference: api.md
+    - API Reference: reference/ #api.md
   - Developer Notes:
     - "Architecture": architecture.md
