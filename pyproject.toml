@@ -56,17 +56,17 @@ match = "(main|master)"
 changelog_file = "CHANGELOG.md"                      # changelog file
 build_command = "pip install poetry && poetry build" # build dists 
 
-[tool.semantic_release.branch.alpha*]
+[tool.semantic_release.branch."alpha*"]
 match = "alpha*"
 prerelease_token = "alpha"
 prerelease = true
 
-[tool.semantic_release.branch.beta*]
+[tool.semantic_release.branch."beta*"]
 match = "beta*"
 prerelease_token = "beta"
 prerelease = true
 
-[tool.semantic_release.branch.rc*]
+[tool.semantic_release.branch."rc*"]
 match = "rc*"
 prerelease_token = "rc"
 prerelease = true
