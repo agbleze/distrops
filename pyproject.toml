@@ -52,8 +52,25 @@ version_variable = ["src/distrops/__init__.py:__version__"]
 allow_zero_version = true
 
 [tool.semantic_release.branch.main]
+match = "(main|master)"
 changelog_file = "CHANGELOG.md"                      # changelog file
 build_command = "pip install poetry && poetry build" # build dists 
+
+[tool.semantic_release.branch.alpha*]
+match = "alpha*"
+prerelease_token = "alpha"
+prerelease = true
+
+[tool.semantic_release.branch.beta*]
+match = "beta*"
+prerelease_token = "beta"
+prerelease = true
+
+[tool.semantic_release.branch.rc*]
+match = "rc*"
+prerelease_token = "rc"
+prerelease = true
+
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]
