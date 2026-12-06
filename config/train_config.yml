@@ -1,0 +1,86 @@
+# config/search_space.yaml
+
+# 1. External Researcher Plugins (Optional)
+# List dot-separated Python modules or relative .py file paths containing custom
+# @registry.register(...) models, losses, distributions, or workflows.
+plugins:
+  #- "researcher_workspace.custom_losses"
+  #- "./experiments/custom_cnn.py"
+
+
+infrastructure:
+  experiment_name: "distrops_banking77_dag"
+  storage_path: "/mnt/d/distributed_work/cluster_storage/ray-results"
+  temp_dir: "/tmp/ray" #"/mnt/d/distributed_work/cluster_storage/tmp"
+  directory_path: "/mnt/d/distributed_work/cluster_storage/spill" #"/mnt/d/ray_spill"
+  working_dir: "."
+  device: "cuda"
+  trial_cpu: 2  # Lightweight coordinator slot per HPO trial
+  trial_gpu: 0 # GPUs are claimed dynamically per stage inside PlacementGroupFactory
+  working_dir: "."
+
+  # Swap seamlessly to HyperOptSearch, BayesOptSearch, or omit for Random/Grid search
+  search_alg:
+    _target_: "ray.tune.search.optuna.OptunaSearch"
+    metric: "eval_loss"
+    mode: "min"
+
+# 4. Multi-Stage Execution DAG
+# Stages execute sequentially. Any TypedDict outputs from Stage N are automatically
+# piped into Stage N+1 and bound via signature reflection.
+
+workflows:
+# --- STAGE 1: CPU-Bound Data Preparation & Parquet Streaming ---
+
+  - name: "prepare_huggingface_data"
+    resources:
+      cpu: 4
+      gpu: 0.0
+    params:
+      #input_path: "/mnt/d/distributed_work/cluster_storage/ray-results"
+      dataset_name: "legacy-datasets/banking77"
+      pretrained_model_name_or_path: "microsoft/deberta-v3-small"
+      max_length: 128
+      output_dir: "/mnt/d/distributed_work/cluster_storage/processed_data"
+      max_samples: 10
+
+  - name: "gradient_descent"
+    _registry_: tasks
+    resources:
+      cpu: 2
+      gpu: 0.5
+    params:       
+      pretrained_model_name_or_path: "microsoft/deberta-v3-small"
+      num_labels: 77
+      epochs: 5
+      checkpoint_dir: "/mnt/d/distributed_work/cluster_storage/checkpoints"
+      model:
+        _target_: "transformers.AutoModelForSequenceClassification.from_pretrained"
+        pretrained_model_name_or_path: "microsoft/deberta-v3-small"
+        num_labels: 77
+        use_safetensors: true
+      loss:
+        _target_: "torch.nn.CrossEntropyLoss"
+        label_smoothing: 0.1
+      batch_size: 8
+      
+    # optimizer is _partial_ entity that is partially created initially
+    # and later fully instantiated when model parameters becomes available at runtime and 
+    # is injected by workflow at runtime
+      optimizer:
+        _target_: "torch.optim.AdamW"
+        _partial_: true
+        lr: 1.0e-5
+        weight_decay: 0.01
+
+
+  # - name: "onnx_quantization"
+  #   resources:
+  #     cpu: 2
+  #     gpu: 0.0
+  #   params:
+  #     quantization_mode: "int8"
+  #     opset_version: 17
+
+
+
