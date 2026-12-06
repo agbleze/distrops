@@ -48,7 +48,7 @@ python-semantic-release = "^10.7.0"
 
 [tool.semantic_release]
 version_toml = ["pyproject.toml:tool.poetry.version"]      
-version_variable = ["src/distrops/__init__.py:__version__"]
+version_variables = ["src/distrops/__init__.py:__version__"]
 allow_zero_version = true
 
 [tool.semantic_release.branch.main]
