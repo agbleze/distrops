@@ -96,6 +96,6 @@ nav:
       - Prune live experiment disk space: how_to/prune_disk_space_during_experiments.md
       - Define Partial Objects: how_to/define_partial_objects_in_configuration.md
     - Custom Plugins: plugins.md
-    - API Reference: reference/ #api.md
+    - API Reference: reference/
   - Developer Notes:
     - "Architecture": architecture.md
