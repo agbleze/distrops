@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - main
+      - master
+      - "alpha*"
+      - "beta*"
+      - "rc*"
+    tags:
+      - "v*"
     paths:
       - "docs/**"
       - "overrides/**"
@@ -12,10 +18,21 @@ on:
       - "pyproject.toml"
       - "poetry.lock"
       - ".github/workflows/docs.yml"
+  release:
+    types: [published, prereleased]
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Version label (e.g. dev, 0.1.0)"
+        required: true
+        default: "dev"
+      alias:
+        description: "Optional alias (e.g. latest, dev)"
+        required: false
+        default: ""
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -29,6 +46,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python 3.10
         uses: actions/setup-python@v5
@@ -52,8 +71,43 @@ jobs:
         if: steps.cache-poetry.outputs.cache-hit != 'true'
         run: poetry install --with docs --no-interaction
 
-      - name: Build MkDocs site
-        run: poetry run mkdocs build --clean --site-dir _site
+      - name: Configure Git for mike
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git fetch origin gh-pages:gh-pages || true
+
+      - name: Build versioned docs with mike
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            poetry run mike deploy --push --update-aliases "${{ github.event.inputs.version }}" ${{ github.event.inputs.alias }}
+
+          elif [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF_NAME#v}"
+            if [[ "$TAG" == *-* || "$TAG" == *alpha* || "$TAG" == *beta* || "$TAG" == *rc* ]]; then
+              poetry run mike deploy --push --update-aliases "$TAG" dev
+            else
+              poetry run mike deploy --push --update-aliases "$TAG" latest
+              poetry run mike set-default --push latest
+            fi
+
+          elif [ "${{ github.event_name }}" = "release" ]; then
+            TAG="${GITHUB_REF_NAME#v}"
+            if [ "${{ github.event.release.prerelease }}" = "true" ]; then
+              poetry run mike deploy --push --update-aliases "$TAG" dev
+            else
+              poetry run mike deploy --push --update-aliases "$TAG" latest
+              poetry run mike set-default --push latest
+            fi
+
+          else
+            poetry run mike deploy --push --update-aliases dev
+          fi
+
+      - name: Export gh-pages tree for Pages artifact
+        run: |
+          git worktree add _site gh-pages
+          rm -rf _site/.git
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
