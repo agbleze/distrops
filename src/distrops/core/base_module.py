@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
-from typing import List, Literal
-from distrops.registry.registry import registry
+from typing import ClassVar
 
+from distrops.registry.registry import registry
 
 
 class BaseTrainer:
@@ -18,26 +18,28 @@ class BaseTrainer:
         raise NotImplementedError("Evaluate method not implemented.")
 
 
-class DistropsWorkflow(abc.ABC):
-    @abc.abstractmethod
+class DistropsWorkflow(ABC):
+    @abstractmethod
     def execute_training_pipeline(self, *args, **kwargs):
         pass
-
-
 
 
 class BaseModule(ABC):
     name = "base_module"
     registry_name: str = "DEFAULT"
-    required = ["name", "registry_name"]
-    valid_registry_names = ["stable", "experimental"]
+    required: ClassVar[list[str]] = ["name", "registry_name"]
+    valid_registry_names: ClassVar[list[str]] = ["stable", "experimental"]
 
     def __init_subclass__(cls):
         super().__init_subclass__()
         for attr in cls.required:
             if not hasattr(cls, attr):
-                raise NotImplementedError(f"{cls.__name__} requires definining a '{attr}' class attribute because it is a Subclass of BaseModule.")
+                raise NotImplementedError(
+                    f"{cls.__name__} requires definining a '{attr}' class attribute because it is a Subclass of BaseModule."
+                )
 
         if not hasattr(cls, "name"):
-            raise NotImplementedError(f"Subclassing {cls.__name__} requires definining a 'name' class attribute.")
+            raise NotImplementedError(
+                f"Subclassing {cls.__name__} requires definining a 'name' class attribute."
+            )
         registry.register_component(cls.name, cls, cls.registry_name)
