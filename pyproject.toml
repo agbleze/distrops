@@ -28,9 +28,10 @@ torch = "2.4.1"
 evaluate = "0.4.6"
 torchvision = "0.19.1"
 scikit-learn = "1.7.2"
+pytest-timeout = {version = "*", optional = true}
 
 [tool.poetry.extras]
-dev = ["pytest", "pytest-cov", "ruff"]
+dev = ["pytest", "pytest-cov", "ruff", "pytest-timeout"]
 dashboard = ["tensorboard"]
 all = ["pytest", "ruff", "tensorboard"]
 

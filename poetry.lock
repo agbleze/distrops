@@ -4055,6 +4055,20 @@ pytest = ">=7"
 testing = ["process-tests", "pytest-xdist", "virtualenv"]
 
 [[package]]
+name = "pytest-timeout"
+version = "2.4.0"
+description = "pytest plugin to abort hanging tests"
+optional = true
+python-versions = ">=3.7"
+files = [
+    {file = "pytest_timeout-2.4.0-py3-none-any.whl", hash = "sha256:c42667e5cdadb151aeb5b26d114aff6bdf5a907f176a007a30b940d3d865b5c2"},
+    {file = "pytest_timeout-2.4.0.tar.gz", hash = "sha256:7e68e90b01f9eff71332b25001f85c75495fc4e3a836701876183c4bcfd0540a"},
+]
+
+[package.dependencies]
+pytest = ">=7.0.0"
+
+[[package]]
 name = "python-dateutil"
 version = "3.0.0"
 description = "Extensions to the standard Python datetime module"
@@ -6141,9 +6155,9 @@ propcache = ">=0.2.1"
 [extras]
 all = ["pytest", "ruff", "tensorboard"]
 dashboard = ["tensorboard"]
-dev = ["pytest", "pytest-cov", "ruff"]
+dev = ["pytest", "pytest-cov", "pytest-timeout", "ruff"]
 
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.10"
-content-hash = "d3b0cf2bd3f93a15ae07db789d052de70e20768eb02972e3fba936657687564c"
+content-hash = "703df13efd7de141d5b7207e7d358cad46d4f70908e4994f3e50ce6fd9a97a44"
