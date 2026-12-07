@@ -80,6 +80,12 @@ markdown_extensions:
   - toc:
       permalink: true
 
+extra:
+  version:
+    provider: mike
+    default: latest
+    warning: true
+
 nav:
   - Overview: index.md
   - "User Guide":
