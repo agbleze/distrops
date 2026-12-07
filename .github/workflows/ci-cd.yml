@@ -28,8 +28,8 @@ jobs:
       - name: Install poetry
         uses: snok/install-poetry@v1
 
-      - name: Install package and docs dependencies
-        run: poetry install --with docs
+      - name: Install package, dev extras, and docs dependencies
+        run: poetry install --extras "dev" --with docs --no-interaction
 
       - name: Test with pytest
         run: poetry run pytest tests/ --cov=distrops --cov-report=xml
@@ -82,8 +82,13 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         if: steps.release.outputs.released == 'true'
         with:
-          repository-url: https://pypi.org
+          repository-url: https://test.pypi.org/legacy/
           password: ${{ secrets.TEST_PYPI_API_TOKEN }}
+
+      - name: Test install from TestPYPI
+        run: |
+          pip install --index-url https://test.pypi.org/simple/ \
+          --extra-index-url https://pypi.org/simple distrops
 
       - name: Publish to PyPI (main only)
         uses: pypa/gh-action-pypi-publish@release/v1
