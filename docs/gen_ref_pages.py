@@ -1,6 +1,7 @@
 """Generate virtual API reference pages and navigation automatically from src/distrops/."""
 
 from pathlib import Path
+
 import mkdocs_gen_files
 
 nav = mkdocs_gen_files.Nav()
