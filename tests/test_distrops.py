@@ -13,27 +13,26 @@ import yaml
 from ray import cloudpickle, tune
 from ray.util.queue import Queue as RayQueue
 
-from distrops.orchestrator.engine import PipelineOrchestrator
-from distrops.task.hugging_face_llm_data_preprocess import _DatasetPrepCoordinator
-from distrops.registry.registry import registry
-from distrops.utils.utils import (get_expected_arguments, 
-                                  resolve_config_targets,
-                                  PipelineValidationError
-                                  )
-from distrops.utils.validator import validate_pipeline_dag
-from distrops.orchestrator.train_orchestrator import run_single_train
-from distrops.orchestrator.hpo_orchestrator import train_hyperparameter_search
 from distrops.driver.cli import main
-from distrops.utils.config_utils import (_sample_resolved_search_spaces,
-                                         resolve_search_spaces,
-                                        )
-
-
-
-
-
+from distrops.orchestrator.engine import PipelineOrchestrator
+from distrops.orchestrator.hpo_orchestrator import train_hyperparameter_search
+from distrops.orchestrator.train_orchestrator import run_single_train
+from distrops.registry.registry import registry
+from distrops.task.gradient_descent_task import GradientDescentTask
+from distrops.task.hugging_face_llm_data_preprocess import _DatasetPrepCoordinator
+from distrops.utils.config_utils import (
+    _sample_resolved_search_spaces,
+    resolve_search_spaces,
+)
+from distrops.utils.utils import (
+    PipelineValidationError,
+    get_expected_arguments,
+    resolve_config_targets,
+)
+from distrops.utils.validator import validate_pipeline_dag
 
 cloudpickle.register_pickle_by_value(sys.modules[__name__])
+
 
 class MockPrepOutput(TypedDict):
     processed_uri: str
@@ -78,9 +77,10 @@ class MultiEpochStreamingTask:
     def __call__(self, epochs: int = 3, metrics_queue=None) -> dict:
         for ep in range(epochs):
             if metrics_queue is not None:
-                metrics_queue.put({"eval_loss": 1.0 / (ep + 1), "eval_accuracy": 0.5 + 0.1 * ep})
+                metrics_queue.put(
+                    {"eval_loss": 1.0 / (ep + 1), "eval_accuracy": 0.5 + 0.1 * ep}
+                )
         return {"eval_loss": 1.0 / epochs, "eval_accuracy": 0.5 + 0.1 * (epochs - 1)}
-    
 
 
 @registry.register(name="adam", registry_name="optimizer")
@@ -347,16 +347,6 @@ def test_signature_get_expected_arguments():
     assert target_fn(*args, **kwargs) == (10, "hello", 1.5, False)
 
 
-# def test_dag_validation_passes_with_valid_typed_dict_flow():
-#     valid_config = {
-#         "workflows": [
-#             {"name": "mock_prep", "params": {"raw_uri": "s3://bucket/data"}},
-#             {"name": "mock_train", "params": {"epochs": 5}},
-#         ]
-#     }
-#     assert validate_pipeline_dag(valid_config) is True
-
-
 def test_dag_validation_fails_on_missing_upstream_key():
     broken_config = {
         "workflows": [
@@ -506,7 +496,8 @@ def test_runner_train_hyperparameter_search_end_to_end(tmp_path):
     train_hyperparameter_search(config_path) end-to-end.
     """
     plugin_file = tmp_path / "custom_dist_plugin.py"
-    plugin_file.write_text(textwrap.dedent("""
+    plugin_file.write_text(
+        textwrap.dedent("""
                         from ray import tune
                         from distrops.registry.registry import registry
                         from typing import TypedDict, Callable
@@ -558,7 +549,8 @@ def test_runner_train_hyperparameter_search_end_to_end(tmp_path):
                                     "final_loss": float(loss_val.item()),
                                     "optimizer_lr": float(opt.param_groups[0]["lr"]),
                                 }
-                        """))
+                        """)
+    )
 
     config_file = tmp_path / "hpo_unified_config.yml"
     yaml_payload = {
@@ -696,7 +688,6 @@ def test_workflow_non_dict_return_raises_type_error():
         ray.shutdown()
 
 
-
 def test_workflow_custom_registry_override_end_to_end():
     """
     Verifies that a step registered under a non-default namespace (e.g., 'custom_tasks')
@@ -713,7 +704,7 @@ def test_workflow_custom_registry_override_end_to_end():
         ]
     }
     assert validate_pipeline_dag(config) is True
-    
+
     ray.init(ignore_reinit_error=True, num_cpus=2)
     try:
         orchestrator = PipelineOrchestrator(config)
@@ -723,19 +714,16 @@ def test_workflow_custom_registry_override_end_to_end():
         ray.shutdown()
 
 
-
-    
-    
 def test_live_per_epoch_metrics_streaming():
     """Verifies PipelineOrchestrator drains metrics_queue live via ray.wait across multiple epochs."""
     cfg = {
-        #"plugins": [__file__],  
+        # "plugins": [__file__],
         "workflows": [
             {
                 "name": "multi_epoch_streaming_task",
-                #"_registry_": "tasks",
+                # "_registry_": "tasks",
                 "resources": {"cpu": 1, "gpu": 0.0},
-                "params": {"epochs": 3}
+                "params": {"epochs": 3},
             }
         ]
     }
@@ -744,7 +732,7 @@ def test_live_per_epoch_metrics_streaming():
         orch = PipelineOrchestrator(cfg)
         q = RayQueue()
         streamed_reports = []
-        
+
         final_out = orch.run(metrics_queue=q, report_fn=streamed_reports.append)
         assert len(streamed_reports) == 3
         assert streamed_reports[0]["eval_loss"] == pytest.approx(1.0)
@@ -752,26 +740,27 @@ def test_live_per_epoch_metrics_streaming():
         assert final_out["eval_accuracy"] == pytest.approx(0.7)
     finally:
         ray.shutdown()
-        
-        
+
+
 def test_gradient_descent_task_with_parquet_and_isolated_checkpoints(tmp_path):
     """Tests GradientDescentTask end-to-end on real Parquet files with _partial_ optimizer and custom loss."""
     train_parquet = tmp_path / "train.parquet"
     test_parquet = tmp_path / "test.parquet"
     ckpt_dir = tmp_path / "checkpoints"
-    
-    train_df = pd.DataFrame({"x": [[0.1, 0.2, 0.3, 0.4], [0.9, 0.8, 0.7, 0.6]] * 4,
-                             "y": [0, 1] * 4
-                             }
-                            )
-    
-    test_df = pd.DataFrame({"x": [[0.1, 0.2, 0.3, 0.4], [0.9, 0.8, 0.7, 0.6]],
-                            "y": [0, 1],
-                            }
-                           )
+
+    train_df = pd.DataFrame(
+        {"x": [[0.1, 0.2, 0.3, 0.4], [0.9, 0.8, 0.7, 0.6]] * 4, "y": [0, 1] * 4}
+    )
+
+    test_df = pd.DataFrame(
+        {
+            "x": [[0.1, 0.2, 0.3, 0.4], [0.9, 0.8, 0.7, 0.6]],
+            "y": [0, 1],
+        }
+    )
     train_df.to_parquet(train_parquet)
     test_df.to_parquet(test_parquet)
-    
+
     cfg = {
         "workflows": [
             {
@@ -784,14 +773,22 @@ def test_gradient_descent_task_with_parquet_and_isolated_checkpoints(tmp_path):
                     "checkpoint_dir": str(ckpt_dir),
                     "epochs": 2,
                     "batch_size": 4,
-                    "model": {"_target_": "torch.nn.Linear", "in_features": 4, "out_features": 2},
+                    "model": {
+                        "_target_": "torch.nn.Linear",
+                        "in_features": 4,
+                        "out_features": 2,
+                    },
                     "loss": {"_target_": "torch.nn.CrossEntropyLoss"},
-                    "optimizer": {"_target_": "torch.optim.AdamW", "_partial_": True, "lr": 0.01},
-                }
+                    "optimizer": {
+                        "_target_": "torch.optim.AdamW",
+                        "_partial_": True,
+                        "lr": 0.01,
+                    },
+                },
             }
         ]
     }
-    
+
     assert validate_pipeline_dag(cfg) is True
     ray.init(ignore_reinit_error=True, num_cpus=2)
     try:
@@ -799,7 +796,7 @@ def test_gradient_descent_task_with_parquet_and_isolated_checkpoints(tmp_path):
         q = RayQueue()
         reports = []
         result = orch.run(metrics_queue=q, report_fn=reports.append)
-        
+
         assert len(reports) == 2
         assert "eval_loss" in result and "eval_accuracy" in result
         assert result["checkpoint_point"].endswith("best_model.pt")
@@ -808,8 +805,8 @@ def test_gradient_descent_task_with_parquet_and_isolated_checkpoints(tmp_path):
         assert os.path.exists(result["checkpoint_point"])
     finally:
         ray.shutdown()
-        
-        
+
+
 def test_detached_dataset_prep_coordinator_deduplication(tmp_path, monkeypatch):
     """Verifies _DatasetPrepCoordinator builds Parquet files once and hits cache on concurrent calls."""
     out_dir = str(tmp_path / "shared_prep")
@@ -820,26 +817,28 @@ def test_detached_dataset_prep_coordinator_deduplication(tmp_path, monkeypatch):
         test_p = os.path.join(out_dir, "test.parquet")
         pd.DataFrame({"input_ids": [[1, 2]], "labels": [0]}).to_parquet(train_p)
         pd.DataFrame({"input_ids": [[1, 2]], "labels": [0]}).to_parquet(test_p)
-        
+
         actor = _DatasetPrepCoordinator.options(
             name="test_prep_coord_singleton",
             namespace="distrops_test",
             lifetime="detached",
-            get_if_exists=True
+            get_if_exists=True,
         ).remote()
-        
-        res1, res2 = ray.get([
-            actor.ensure_prepared.remote("unused_ds", "unused_tok", out_dir, 16),
-            actor.ensure_prepared.remote("unused_ds", "unused_tok", out_dir, 16),
-        ])
+
+        res1, res2 = ray.get(
+            [
+                actor.ensure_prepared.remote("unused_ds", "unused_tok", out_dir, 16),
+                actor.ensure_prepared.remote("unused_ds", "unused_tok", out_dir, 16),
+            ]
+        )
         assert res1 == res2 == {"train_data_path": train_p, "test_data_path": test_p}
     finally:
         ray.shutdown()
-        
-        
+
+
 def test_cli_hpo_subcommand_end_to_end(tmp_path, monkeypatch):
     """Tests `distrops hpo --config_path ...` CLI subcommand end-to-end with multi-epoch streaming."""
-    
+
     plugin_file = tmp_path / "streaming_plugin.py"
     plugin_file.write_text(
         textwrap.dedent("""
@@ -854,45 +853,49 @@ def test_cli_hpo_subcommand_end_to_end(tmp_path, monkeypatch):
                     return {"eval_loss": 1.0 / epochs}
         """)
     )
-    
+
     config_file = tmp_path / "cli_hpo.yml"
     config_file.write_text(
-        yaml.safe_dump({
-            "plugins": [str(plugin_file)],  
-            "infrastructure": {
-                "storage_path": str(tmp_path / "cli_hpo_out"),
-                "experiment_name": "cli_hpo_smoke",
-                "trial_cpu": 1,
-                "trial_gpu": 0.0,
-            },
-            "hpo_bounds": {
-                "metric": "eval_loss",
-                "mode": "min",
-                "num_samples": 2,
-                "scheduler": {
-                    "_target_": "ray.tune.schedulers.ASHAScheduler",
-                    "time_attr": "training_iteration",
-                    "max_t": 2,
-                    "grace_period": 1,
+        yaml.safe_dump(
+            {
+                "plugins": [str(plugin_file)],
+                "infrastructure": {
+                    "storage_path": str(tmp_path / "cli_hpo_out"),
+                    "experiment_name": "cli_hpo_smoke",
+                    "trial_cpu": 1,
+                    "trial_gpu": 0.0,
                 },
-            },
-            "workflows": [
-                {
-                    "name": "cli_streaming_task",
-                    "_registry_": "tasks",
-                    "resources": {"cpu": 1, "gpu": 0.0},
-                    "params": {
-                        "epochs": {
-                            "_target_": "ray.tune.choice",
-                            "_search_space_": True,
-                            "categories": [1,2]
-                        }
+                "hpo_bounds": {
+                    "metric": "eval_loss",
+                    "mode": "min",
+                    "num_samples": 2,
+                    "scheduler": {
+                        "_target_": "ray.tune.schedulers.ASHAScheduler",
+                        "time_attr": "training_iteration",
+                        "max_t": 2,
+                        "grace_period": 1,
+                    },
+                },
+                "workflows": [
+                    {
+                        "name": "cli_streaming_task",
+                        "_registry_": "tasks",
+                        "resources": {"cpu": 1, "gpu": 0.0},
+                        "params": {
+                            "epochs": {
+                                "_target_": "ray.tune.choice",
+                                "_search_space_": True,
+                                "categories": [1, 2],
+                            }
+                        },
                     }
-                }
-            ]
-        })
+                ],
+            }
+        )
     )
-    monkeypatch.setattr("sys.argv", ["distrops", "hpo", "--config_path", str(config_file)])
+    monkeypatch.setattr(
+        "sys.argv", ["distrops", "hpo", "--config_path", str(config_file)]
+    )
     try:
         main()
     finally:
@@ -928,41 +931,41 @@ def test_best_trial_only_checkpoint_callback_prunes_suboptimal_trials(tmp_path):
             """
         )
     )
-    
+
     staging_dir = tmp_path / "staging"
     storage_dir = tmp_path / "ray_ckpt_results"
     config_file = tmp_path / "ckpt_prune_config.yml"
-    
+
     config_file.write_text(
         yaml.safe_dump(
             {
                 "plugins": [str(plugin_file)],
                 "infrastructure": {
-                                    "storage_path": str(storage_dir),
-                                    "experiment_name": "ckpt_prune_test",
-                                    "trial_cpu": 1,
-                                    "trial_gpu": 0.0,
-                                },
+                    "storage_path": str(storage_dir),
+                    "experiment_name": "ckpt_prune_test",
+                    "trial_cpu": 1,
+                    "trial_gpu": 0.0,
+                },
                 "hpo_bounds": {
-                                "metric": "eval_loss",
-                                "mode": "min",
-                                "num_samples": 3,
-                            },
+                    "metric": "eval_loss",
+                    "mode": "min",
+                    "num_samples": 3,
+                },
                 "workflows": [
                     {
                         "name": "dummy_ckpt_task",
                         "_registry_": "tasks",
                         "resources": {"cpu": 1, "gpu": 0.0},
                         "params": {
-                                    "staging_dir": str(staging_dir),
-                                    "loss_val": {
-                                                "_target_": "ray.tune.grid_search",
-                                                "_search_space_": True,
-                                                "values": [0.9, 0.2, 0.6]
-                                            }
-                                }
+                            "staging_dir": str(staging_dir),
+                            "loss_val": {
+                                "_target_": "ray.tune.grid_search",
+                                "_search_space_": True,
+                                "values": [0.9, 0.2, 0.6],
+                            },
+                        },
                     }
-                ]
+                ],
             }
         )
     )
@@ -970,16 +973,18 @@ def test_best_trial_only_checkpoint_callback_prunes_suboptimal_trials(tmp_path):
         results, best_result = train_hyperparameter_search(config_path=str(config_file))
         assert len(results) == 9
         assert best_result.metrics["eval_loss"] == pytest.approx(0.2)
-        
+
         assert best_result.checkpoint is not None
         assert os.path.exists(best_result.checkpoint.path)
-        assert os.path.exists(os.path.join(best_result.checkpoint.path, "best_model.pt"))
-        
+        assert os.path.exists(
+            os.path.join(best_result.checkpoint.path, "best_model.pt")
+        )
+
         surviving_ckpts = [
-                            r.checkpoint.path
-                            for r in results
-                            if r.checkpoint is not None and os.path.exists(r.checkpoint.path)
-                        ]
+            r.checkpoint.path
+            for r in results
+            if r.checkpoint is not None and os.path.exists(r.checkpoint.path)
+        ]
         assert len(surviving_ckpts) == 1
         assert surviving_ckpts[0] == best_result.checkpoint.path
     finally:
@@ -994,7 +999,7 @@ def test_keep_all_trials_best_checkpoints_when_pruning_disabled(tmp_path):
     plugin_file = tmp_path / "ckpt_keep_all_plugin.py"
     plugin_file.write_text(
         textwrap.dedent(
-           """
+            """
             import os
             import uuid
             from distrops.registry.registry import registry
@@ -1012,7 +1017,7 @@ def test_keep_all_trials_best_checkpoints_when_pruning_disabled(tmp_path):
                     if metrics_queue is not None:
                         metrics_queue.put(payload)
                     return payload
-            """ 
+            """
         )
     )
     config_file = tmp_path / "ckpt_keep_all_config.yml"
@@ -1021,32 +1026,32 @@ def test_keep_all_trials_best_checkpoints_when_pruning_disabled(tmp_path):
             {
                 "plugins": [str(plugin_file)],
                 "infrastructure": {
-                                    "storage_path": str(tmp_path / "ray_keep_all_results"),
-                                    "experiment_name": "ckpt_keep_all_test",
-                                    "trial_cpu": 1,
-                                    "trial_gpu": 0.0,
-                                },
+                    "storage_path": str(tmp_path / "ray_keep_all_results"),
+                    "experiment_name": "ckpt_keep_all_test",
+                    "trial_cpu": 1,
+                    "trial_gpu": 0.0,
+                },
                 "hpo_bounds": {
-                                "metric": "eval_loss",
-                                "mode": "min",
-                                "num_samples": 1,
-                                "keep_best_trial_only": False,
-                            },
+                    "metric": "eval_loss",
+                    "mode": "min",
+                    "num_samples": 1,
+                    "keep_best_trial_only": False,
+                },
                 "workflows": [
-                                {
-                                    "name": "dummy_keep_all_task",
-                                    "_registry_": "tasks",
-                                    "resources": {"cpu": 1, "gpu": 0.0},
-                                    "params": {
-                                                "staging_dir": str(tmp_path / "staging"),
-                                                "loss_val": {
-                                                            "_target_": "ray.tune.grid_search",
-                                                            "_search_space_": True,
-                                                            "values": [0.9, 0.2, 0.6],
-                                                        },
-                                            },
-                                }
-                    ],
+                    {
+                        "name": "dummy_keep_all_task",
+                        "_registry_": "tasks",
+                        "resources": {"cpu": 1, "gpu": 0.0},
+                        "params": {
+                            "staging_dir": str(tmp_path / "staging"),
+                            "loss_val": {
+                                "_target_": "ray.tune.grid_search",
+                                "_search_space_": True,
+                                "values": [0.9, 0.2, 0.6],
+                            },
+                        },
+                    }
+                ],
             }
         )
     )
@@ -1054,14 +1059,13 @@ def test_keep_all_trials_best_checkpoints_when_pruning_disabled(tmp_path):
         results, best_result = train_hyperparameter_search(config_path=str(config_file))
         assert len(results) == 3
         surviving_ckpts = [
-                            r.checkpoint.path
-                            for r in results
-                            if r.checkpoint is not None and os.path.exists(r.checkpoint.path)
-                        ]
+            r.checkpoint.path
+            for r in results
+            if r.checkpoint is not None and os.path.exists(r.checkpoint.path)
+        ]
         assert len(surviving_ckpts) == 3
     finally:
         ray.shutdown()
-        
 
 
 def test_single_train_rejects_search_space_config(tmp_path):
@@ -1081,27 +1085,88 @@ def test_single_train_rejects_search_space_config(tmp_path):
                         "params": {
                             "train_data_path": "train.parquet",
                             "test_data_path": "test.parquet",
-                            "model": {"_target_": "torch.nn.Linear",
-                                      "in_features": 4,
-                                      "out_features": 2,
-                                      },
-                            "optimizer": {"_target_": "torch.optim.AdamW",
-                                          "_partial_": True,
-                                          "lr": {
-                                              "_target_": "torch.optim.AdamW",
-                                              "_search_space_": True,
-                                              "lower": 1.0e-5,
-                                              "upper": 5.0e-4,
-                                          }
-                                          }
-                        }
+                            "model": {
+                                "_target_": "torch.nn.Linear",
+                                "in_features": 4,
+                                "out_features": 2,
+                            },
+                            "optimizer": {
+                                "_target_": "torch.optim.AdamW",
+                                "_partial_": True,
+                                "lr": {
+                                    "_target_": "torch.optim.AdamW",
+                                    "_search_space_": True,
+                                    "lower": 1.0e-5,
+                                    "upper": 5.0e-4,
+                                },
+                            },
+                        },
                     }
                 ]
             }
         )
     )
-    
-    with pytest.raises(PipelineValidationError, match="workflows\\.0\\.params\\.optimizer\\.lr"):
+
+    with pytest.raises(
+        PipelineValidationError, match="workflows\\.0\\.params\\.optimizer\\.lr"
+    ):
         run_single_train(config_path=str(config_file))
-    
-        
+
+
+def test_gradient_descent_task_scheduler_num_training_steps_injection(tmp_path):
+    """
+    Verifies GradientDescentTask dynamically injects `max_steps` as `num_training_steps`
+    only when omitted from the partial scheduler, and preserves explicit user values.
+    """
+    train_parquet = tmp_path / "train.parquet"
+    test_parquet = tmp_path / "test.parquet"
+
+    # 8 samples with batch_size=4 and epochs=3 => expected max_steps = (8 // 4) * 3 = 6
+    df = pd.DataFrame(
+        {
+            "x": [[0.1, 0.2, 0.3, 0.4], [0.9, 0.8, 0.7, 0.6]] * 4,
+            "y": [0, 1] * 4,
+        }
+    )
+    df.to_parquet(train_parquet)
+    df.head(2).to_parquet(test_parquet)
+
+    received_steps = []
+
+    def spy_warmup_scheduler(optimizer, num_warmup_steps: int, num_training_steps: int):
+        received_steps.append((num_warmup_steps, num_training_steps))
+        return torch.optim.lr_scheduler.StepLR(optimizer, step_size=1)
+
+    task = GradientDescentTask()
+
+    # Case 1: `num_training_steps` omitted -> dynamically computed max_steps (6) is injected
+    omitted_scheduler = functools.partial(spy_warmup_scheduler, num_warmup_steps=1)
+    task(
+        train_data_path=str(train_parquet),
+        test_data_path=str(test_parquet),
+        model=torch.nn.Linear(4, 2),
+        optimizer=functools.partial(torch.optim.AdamW, lr=0.01),
+        loss=torch.nn.CrossEntropyLoss(),
+        scheduler=omitted_scheduler,
+        checkpoint_dir=str(tmp_path / "ckpt_auto"),
+        epochs=3,
+        batch_size=4,
+    )
+    assert received_steps[-1] == (1, 6)
+
+    # Case 2: `num_training_steps=99` explicitly bound -> user value (99) is preserved
+    explicit_scheduler = functools.partial(
+        spy_warmup_scheduler, num_warmup_steps=2, num_training_steps=99
+    )
+    task(
+        train_data_path=str(train_parquet),
+        test_data_path=str(test_parquet),
+        model=torch.nn.Linear(4, 2),
+        optimizer=functools.partial(torch.optim.AdamW, lr=0.01),
+        loss=torch.nn.CrossEntropyLoss(),
+        scheduler=explicit_scheduler,
+        checkpoint_dir=str(tmp_path / "ckpt_explicit"),
+        epochs=3,
+        batch_size=4,
+    )
+    assert received_steps[-1] == (2, 99)
