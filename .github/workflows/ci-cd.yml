@@ -8,6 +8,11 @@ on:
       - "alpha*"
       - "beta*"
       - "rc*"
+    paths-ignore:
+      - "docs/**"
+      - "overrides/**"
+      - "mkdocs.yml"
+      - ".github/workflows/docs.yml"
   pull_request:
     branches:
       - main
@@ -32,7 +37,8 @@ jobs:
         run: poetry install --extras "dev" --with docs --no-interaction
 
       - name: Test with pytest
-        run: poetry run pytest tests/ --cov=distrops --cov-report=xml
+        timeout-minutes: 20
+        run: poetry run pytest -v --timeout=180 --durations=10 tests/ --cov=distrops --cov-report=xml
 
       - name: Use Codecov to track coverage
         uses: codecov/codecov-action@v5
