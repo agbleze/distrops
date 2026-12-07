@@ -23,9 +23,7 @@ class Registry:
             None: _description_
         """
         registry_name = self.registry_name if not registry_name else registry_name
-        if (
-            registry_name in self.list_available_registry()
-        ):
+        if registry_name in self.list_available_registry():
             if name in self._registry[registry_name]:
                 raise ValueError(f"{name} is already in {registry_name} registry")
         else:
