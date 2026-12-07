@@ -1,10 +1,30 @@
-name: MLOPS Pipeline CI
+name: Code Hygiene Pipeline CI
 
 on:
   push:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
+      - "alpha*"
+      - "beta*"
+      - "rc*"
+    paths-ignore:
+      - "docs/**"
+      - "overrides/**"
+      - "mkdocs.yml"
+      - ".github/workflows/docs.yml"
   pull_request:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
+      - "alpha*"
+      - "beta*"
+      - "rc*"
+    paths-ignore:
+      - "docs/**"
+      - "overrides/**"
+      - "mkdocs.yml"
+      - ".github/workflows/docs.yml"
 
 jobs:
   code-quality:
