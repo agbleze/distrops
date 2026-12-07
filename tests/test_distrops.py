@@ -339,7 +339,7 @@ def test_signature_get_expected_arguments():
         "b": "hello",
         "d": False,
         "unused_infra_key": "/tmp/ray",
-        "gpu": 0.5,
+        "gpu": 0.0,
     }
     args, kwargs = get_expected_arguments(target_fn, config)
     assert args == (10,)
@@ -679,7 +679,7 @@ def test_workflow_non_dict_return_raises_type_error():
             }
         ]
     }
-    ray.init(ignore_reinit_error=True, num_cpus=2)
+    ray.init(ignore_reinit_error=True, num_cpus=1)
     try:
         orch = PipelineOrchestrator(cfg)
         with pytest.raises(TypeError, match="must return a dict"):
@@ -766,7 +766,7 @@ def test_gradient_descent_task_with_parquet_and_isolated_checkpoints(tmp_path):
             {
                 "name": "gradient_descent",
                 "_registry_": "tasks",
-                "resources": {"cpu": 1, "gpu": 0.5},
+                "resources": {"cpu": 1, "gpu": 0},
                 "params": {
                     "train_data_path": str(train_parquet),
                     "test_data_path": str(test_parquet),
