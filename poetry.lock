@@ -5076,6 +5076,22 @@ files = [
 ]
 
 [[package]]
+name = "tensorboardx"
+version = "2.6.5"
+description = "TensorBoardX lets you watch Tensors Flow without Tensorflow"
+optional = false
+python-versions = ">=3.9"
+files = [
+    {file = "tensorboardx-2.6.5-py3-none-any.whl", hash = "sha256:c10b891d00af306537cb8b58a039b2ba41571f0da06f433a41c4ca8d6abe1373"},
+    {file = "tensorboardx-2.6.5.tar.gz", hash = "sha256:ca176db3997ee8c07d2eb77381225956a3fd1c10c91beafab1f17069adc47017"},
+]
+
+[package.dependencies]
+numpy = "*"
+packaging = "*"
+protobuf = ">=3.20"
+
+[[package]]
 name = "termcolor"
 version = "3.3.0"
 description = "ANSI color formatting for output in terminal"
@@ -6160,4 +6176,4 @@ dev = ["pytest", "pytest-cov", "pytest-timeout", "ruff"]
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.10"
-content-hash = "703df13efd7de141d5b7207e7d358cad46d4f70908e4994f3e50ce6fd9a97a44"
+content-hash = "f53a04334eb84e546739b93d72018b6a92e1cab645e52f3b977a6ff158bc8fe8"
