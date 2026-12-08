@@ -30,6 +30,7 @@ torchvision = "0.19.1"
 scikit-learn = "1.7.2"
 pytest-timeout = {version = "*", optional = true}
 tensorboardx = "2.6.5"
+optuna = "5.0.0"
 
 [tool.poetry.extras]
 dev = ["pytest", "pytest-cov", "ruff", "pytest-timeout"]
@@ -60,6 +61,7 @@ line-length = 88
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
 "tests/**" = ["B018", "RUF059"]
+
 
 
 
