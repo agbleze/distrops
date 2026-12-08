@@ -34,7 +34,7 @@ tensorboardx = "2.6.5"
 [tool.poetry.extras]
 dev = ["pytest", "pytest-cov", "ruff", "pytest-timeout"]
 dashboard = ["tensorboard", "tensorboardX"]
-all = ["pytest", "ruff", "tensorboard", "tensorboardX"]
+all = ["pytest", "pytest-cov", "pytest-timeout", "ruff", "tensorboard", "tensorboardX"]
 
 
 #dashboard = ["tensorboard>=2.14.0"]

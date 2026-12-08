@@ -6169,11 +6169,11 @@ multidict = ">=4.0"
 propcache = ">=0.2.1"
 
 [extras]
-all = ["pytest", "ruff", "tensorboard", "tensorboardx"]
+all = ["pytest", "pytest-cov", "pytest-timeout", "ruff", "tensorboard", "tensorboardx"]
 dashboard = ["tensorboard", "tensorboardx"]
 dev = ["pytest", "pytest-cov", "pytest-timeout", "ruff"]
 
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.10"
-content-hash = "b7c3cf6a6857a1634c0b079cbd8baec874d5784b74149935acd2a90d9b9f8ef7"
+content-hash = "29b28c8c1f0f01e820801683003acc68780aeba640b4d0d9002028727efabe07"
