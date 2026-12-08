@@ -1,6 +1,15 @@
 name: Deploy Documentation
 
 on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      is_prerelease:
+        required: false
+        type: boolean
+        default: false
   push:
     branches:
       - main
@@ -124,3 +133,5 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  
