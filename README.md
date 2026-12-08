@@ -1,8 +1,8 @@
 # distrops
-
-[![Python Version](https://shields.io)](https://python.org)
-[![Package Version](https://shields.io)](https://github.com)
-[![License](https://shields.io)](LICENSE)
+![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/agbleze/distrops/.github%2Fworkflows%2Fci-cd.yml)
+![GitHub Tag](https://img.shields.io/github/v/tag/agbleze/distrops)
+![GitHub Release](https://img.shields.io/github/v/release/agbleze/distrops)
+![GitHub License](https://img.shields.io/github/license/agbleze/distrops)
 
 <p align="center">
   <img src="./docs/assets/logo/logo.svg" alt="Distrops" width="480" />
