@@ -11,6 +11,7 @@ import torch
 from torch import nn
 
 from distrops.registry.registry import registry
+from distrops.utils.uri_utils import join_uri, save_torch_state_dict
 
 
 class GradientDescentOutput(TypedDict):
@@ -75,8 +76,8 @@ class GradientDescentTask:
             lr_scheduler = None
 
         run_id = uuid.uuid4().hex[:8]
-        run_checkpoint_dir = os.path.join(checkpoint_dir, f"_{run_id}")
-        os.makedirs(run_checkpoint_dir, exist_ok=True)
+        run_checkpoint_dir = join_uri(checkpoint_dir, f"_{run_id}")
+        #os.makedirs(run_checkpoint_dir, exist_ok=True)
         best_eval_loss = float("inf")
         best_eval_acc = 0.0
         best_checkpoint = ""
@@ -178,8 +179,8 @@ class GradientDescentTask:
             if avg_eval_loss < best_eval_loss:
                 best_eval_loss = avg_eval_loss
                 best_eval_acc = eval_accuracy
-                best_checkpoint = os.path.join(run_checkpoint_dir, "best_model.pt")
-                torch.save(model.state_dict(), best_checkpoint)
+                target_ckpt = join_uri(run_checkpoint_dir, "best_model.pt")
+                best_checkpoint = save_torch_state_dict(model.state_dict(), target_ckpt)
                 saved_ckpt_path = best_checkpoint
 
             if metrics_queue is not None:
