@@ -1755,6 +1755,29 @@
   
   
     <li class="md-nav__item">
+      <a href="../../utils/uri_utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    uri_utils
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../utils/utils/" class="md-nav__link">
         
   
@@ -2008,8 +2031,7 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/distrops/orchestrator/hpo_orchestrator.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 68</span>
-<span class="normal"> 69</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 69</span>
 <span class="normal"> 70</span>
 <span class="normal"> 71</span>
 <span class="normal"> 72</span>
@@ -2100,7 +2122,9 @@
 <span class="normal">157</span>
 <span class="normal">158</span>
 <span class="normal">159</span>
-<span class="normal">160</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">train_hyperparameter_search</span><span class="p">(</span><span class="n">config_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">train_hyperparameter_search</span><span class="p">(</span><span class="n">config_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
     <span class="n">raw_config</span> <span class="o">=</span> <span class="n">load_config_file</span><span class="p">(</span><span class="n">config_path</span><span class="o">=</span><span class="n">config_path</span><span class="p">)</span>
     <span class="n">infra_config</span> <span class="o">=</span> <span class="n">raw_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"infrastructure"</span><span class="p">,</span> <span class="p">{})</span>
     <span class="n">hpo_config</span> <span class="o">=</span> <span class="n">raw_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"hpo_bounds"</span><span class="p">,</span> <span class="p">{})</span>
@@ -2123,7 +2147,8 @@
     <span class="n">sampled_config</span> <span class="o">=</span> <span class="n">_apply_sampled_params</span><span class="p">(</span><span class="n">raw_config</span><span class="p">,</span> <span class="n">sampled_values</span><span class="p">)</span>
     <span class="n">validate_pipeline_dag</span><span class="p">(</span><span class="n">sampled_config</span><span class="p">)</span>
 
-    <span class="n">storage_path</span> <span class="o">=</span> <span class="n">infra_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"storage_path"</span><span class="p">,</span> <span class="s2">"./raw-results"</span><span class="p">)</span>
+    <span class="n">raw_storage_path</span> <span class="o">=</span> <span class="n">infra_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"storage_path"</span><span class="p">,</span> <span class="s2">"./ray-results"</span><span class="p">)</span>
+    <span class="n">storage_path</span> <span class="o">=</span> <span class="n">normalize_uri</span><span class="p">(</span><span class="n">raw_storage_path</span><span class="p">)</span>
     <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">storage_path</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">run_config_name</span> <span class="o">=</span> <span class="n">infra_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"experiment_name"</span><span class="p">,</span> <span class="s2">"distrops_dag_hpo"</span><span class="p">)</span>
 

@@ -1770,6 +1770,29 @@
   
   
     <li class="md-nav__item">
+      <a href="../../utils/uri_utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    uri_utils
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../utils/utils/" class="md-nav__link">
         
   
@@ -2073,11 +2096,7 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/distrops/task/hugging_face_llm_data_preprocess.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 81</span>
-<span class="normal"> 82</span>
-<span class="normal"> 83</span>
-<span class="normal"> 84</span>
-<span class="normal"> 85</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 85</span>
 <span class="normal"> 86</span>
 <span class="normal"> 87</span>
 <span class="normal"> 88</span>
@@ -2098,7 +2117,12 @@
 <span class="normal">103</span>
 <span class="normal">104</span>
 <span class="normal">105</span>
-<span class="normal">106</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">dataset_name</span><span class="p">,</span>
     <span class="n">pretrained_model_name_or_path</span><span class="p">,</span>
@@ -2106,7 +2130,8 @@
     <span class="n">max_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">128</span><span class="p">,</span>
     <span class="n">max_samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataPrepOutput</span><span class="p">:</span>
-    <span class="n">cache_key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">max_samples</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">normalized_output_dir</span> <span class="o">=</span> <span class="n">normalize_uri</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
+    <span class="n">cache_key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">normalized_output_dir</span><span class="p">)</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">max_samples</span><span class="si">}</span><span class="s2">"</span>
     <span class="n">dir_hash</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">md5</span><span class="p">(</span><span class="n">cache_key</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()[:</span><span class="mi">12</span><span class="p">]</span>
     <span class="n">actor_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"prep_coordinator_</span><span class="si">{</span><span class="n">dir_hash</span><span class="si">}</span><span class="s2">"</span>
     <span class="n">coordinator</span> <span class="o">=</span> <span class="n">_DatasetPrepCoordinator</span><span class="o">.</span><span class="n">options</span><span class="p">(</span>
@@ -2119,7 +2144,7 @@
         <span class="n">coordinator</span><span class="o">.</span><span class="n">ensure_prepared</span><span class="o">.</span><span class="n">remote</span><span class="p">(</span>
             <span class="n">dataset_name</span><span class="o">=</span><span class="n">dataset_name</span><span class="p">,</span>
             <span class="n">pretrained_model_name_or_path</span><span class="o">=</span><span class="n">pretrained_model_name_or_path</span><span class="p">,</span>
-            <span class="n">output_dir</span><span class="o">=</span><span class="n">output_dir</span><span class="p">,</span>
+            <span class="n">output_dir</span><span class="o">=</span><span class="n">normalized_output_dir</span><span class="p">,</span>
             <span class="n">max_length</span><span class="o">=</span><span class="n">max_length</span><span class="p">,</span>
             <span class="n">max_samples</span><span class="o">=</span><span class="n">max_samples</span><span class="p">,</span>
         <span class="p">)</span>

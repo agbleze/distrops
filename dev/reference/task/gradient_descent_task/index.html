@@ -1812,6 +1812,29 @@
   
   
     <li class="md-nav__item">
+      <a href="../../utils/uri_utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    uri_utils
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../utils/utils/" class="md-nav__link">
         
   
@@ -2269,8 +2292,7 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/distrops/task/gradient_descent_task.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 24</span>
-<span class="normal"> 25</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 25</span>
 <span class="normal"> 26</span>
 <span class="normal"> 27</span>
 <span class="normal"> 28</span>
@@ -2445,7 +2467,8 @@
 <span class="normal">197</span>
 <span class="normal">198</span>
 <span class="normal">199</span>
-<span class="normal">200</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
+<span class="normal">200</span>
+<span class="normal">201</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">train_data_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">test_data_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -2499,8 +2522,8 @@
         <span class="n">lr_scheduler</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="n">run_id</span> <span class="o">=</span> <span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span>
-    <span class="n">run_checkpoint_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">checkpoint_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"_</span><span class="si">{</span><span class="n">run_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">run_checkpoint_dir</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">run_checkpoint_dir</span> <span class="o">=</span> <span class="n">join_uri</span><span class="p">(</span><span class="n">checkpoint_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"_</span><span class="si">{</span><span class="n">run_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="c1">#os.makedirs(run_checkpoint_dir, exist_ok=True)</span>
     <span class="n">best_eval_loss</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)</span>
     <span class="n">best_eval_acc</span> <span class="o">=</span> <span class="mf">0.0</span>
     <span class="n">best_checkpoint</span> <span class="o">=</span> <span class="s2">""</span>
@@ -2602,8 +2625,8 @@
         <span class="k">if</span> <span class="n">avg_eval_loss</span> <span class="o">&lt;</span> <span class="n">best_eval_loss</span><span class="p">:</span>
             <span class="n">best_eval_loss</span> <span class="o">=</span> <span class="n">avg_eval_loss</span>
             <span class="n">best_eval_acc</span> <span class="o">=</span> <span class="n">eval_accuracy</span>
-            <span class="n">best_checkpoint</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">run_checkpoint_dir</span><span class="p">,</span> <span class="s2">"best_model.pt"</span><span class="p">)</span>
-            <span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span> <span class="n">best_checkpoint</span><span class="p">)</span>
+            <span class="n">target_ckpt</span> <span class="o">=</span> <span class="n">join_uri</span><span class="p">(</span><span class="n">run_checkpoint_dir</span><span class="p">,</span> <span class="s2">"best_model.pt"</span><span class="p">)</span>
+            <span class="n">best_checkpoint</span> <span class="o">=</span> <span class="n">save_torch_state_dict</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span> <span class="n">target_ckpt</span><span class="p">)</span>
             <span class="n">saved_ckpt_path</span> <span class="o">=</span> <span class="n">best_checkpoint</span>
 
         <span class="k">if</span> <span class="n">metrics_queue</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>

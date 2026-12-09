@@ -2,178 +2,186 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://github.io/agbleze/distrops/dev/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/architecture/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/changelog/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/conduct/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/contributing/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/plugins/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/concepts/idempotent_distributed_workflow/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/concepts/partials/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/concepts/preflight_validation/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/concepts/registry/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/concepts/value_proposition/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/concepts/why_distrops/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/configuration/configuration/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/configuration/dynamic_resource/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/how_to/compose_workflow_from_tasks/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/how_to/configure_optimization_engine/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/how_to/define_interface_contracts/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/how_to/define_partial_objects_in_configuration/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/how_to/how_to_register_plugin/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/how_to/prune_disk_space_during_experiments/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/SUMMARY/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/callbacks/callback_utils/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/core/base_engine/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/core/base_module/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/core/base_workflow/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/core/output_type/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/driver/cli/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/orchestrator/engine/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/orchestrator/hpo_orchestrator/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/orchestrator/train_orchestrator/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/plugin/plugin/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/registry/data_loader/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/registry/model/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/registry/registry/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/task/dl_task/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/task/gradient_descent_task/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/task/hugging_face_llm_data_preprocess/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/task/tabular_task/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/task/train_worker/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/utils/config_utils/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>https://github.io/agbleze/distrops/dev/reference/utils/uri_utils/</loc>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/utils/utils/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/reference/utils/validator/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>https://github.io/agbleze/distrops/dev/tutorials/getting_started/</loc>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/tutorials/train_hf_model/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://github.io/agbleze/distrops/dev/tutorials/train_tree_model/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
 </urlset>
