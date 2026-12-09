@@ -1,8 +1,10 @@
-# distrops
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/agbleze/distrops/.github%2Fworkflows%2Fci-cd.yml)
 ![GitHub Tag](https://img.shields.io/github/v/tag/agbleze/distrops)
-![GitHub Release](https://img.shields.io/github/v/release/agbleze/distrops)
-![GitHub License](https://img.shields.io/github/license/agbleze/distrops)
+![GitHub Release](https://img.shields.io/github/v/release/agbleze/distrops?color=%2314B8A6)
+[![Docs Deploy](https://img.shields.io/github/actions/workflow/status/agbleze/distrops/.github%2Fworkflows%2Fdocs.yml?label=docs&color=blue)](https://agbleze.github.io/distrops/)
+![Docs Deploy](https://img.shields.io/github/actions/workflow/status/agbleze/distrops/.github%2Fworkflows%2Flinter.yml?label=Linter&color=yellow)
+![GitHub License](https://img.shields.io/github/license/agbleze/distrops?color=%23132238)
+
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/agbleze/distrops/main/docs/assets/logo/logo.svg" alt="Distrops" width="600" />
