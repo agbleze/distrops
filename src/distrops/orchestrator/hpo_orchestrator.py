@@ -18,6 +18,7 @@ from distrops.utils.utils import (
     resolve_config_targets,
 )
 from distrops.utils.validator import validate_pipeline_dag
+from distrops.utils.uri_utils import normalize_uri
 
 
 def _run_hpo_trial(sampled_params: dict[str, Any], base_config: dict[str, Any]) -> None:
@@ -88,11 +89,8 @@ def train_hyperparameter_search(config_path: str):
     sampled_config = _apply_sampled_params(raw_config, sampled_values)
     validate_pipeline_dag(sampled_config)
 
-    raw_storage_path = infra_config.get("storage_path", "./raw-results")
-    storage_path = (raw_storage_path
-                    if "://" in raw_storage_path
-                    else os.path.abspath(raw_storage_path)
-                    )
+    raw_storage_path = infra_config.get("storage_path", "./ray-results")
+    storage_path = normalize_uri(raw_storage_path)
     os.makedirs(storage_path, exist_ok=True)
     run_config_name = infra_config.get("experiment_name", "distrops_dag_hpo")
 
