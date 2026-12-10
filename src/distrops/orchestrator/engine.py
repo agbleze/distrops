@@ -1,5 +1,6 @@
 import inspect
 from typing import Any
+import inspect
 
 import ray
 import torch
@@ -8,6 +9,7 @@ from distrops.plugin.plugin import load_plugins
 from distrops.registry.registry import registry
 from distrops.utils.utils import get_expected_arguments, resolve_config_targets
 from distrops.utils.validator import validate_pipeline_dag
+from distrops.utils.uri_utils import join_uri, normalize_uri
 
 
 class ExecutionEngine:
@@ -76,6 +78,11 @@ class PipelineOrchestrator:
 
     def run(self, metrics_queue=None, report_fn=None):
         validate_pipeline_dag(self.global_config)
+        
+        infra_cfg = self.global_config.get("infrastructure", {})
+        storage_path = normalize_uri(infra_cfg.get("storage_path", "./ray_results"))
+        exp_name = infra_cfg.get("experiment_name", "distrops_experiment")
+        default_ckpt_dir = join_uri(storage_path, exp_name, ".staging_checkpoints")
 
         workflows = self.global_config.get("workflows", [])
         final_output = {}
@@ -91,6 +98,11 @@ class PipelineOrchestrator:
                 **params,
                 "metrics_queue": metrics_queue,
             }
+            
+            workflow_cls = registry.get(name, step_registry)
+            sig_params = inspect.signature(workflow_cls.__call__).parameters
+            if "checkpoint_dir" in sig_params and "checkpoint_dir" not in execution_context:
+                execution_context["checkpoint_dir"] = default_ckpt_dir
 
             print(
                 f"Launching Stage {idx + 1}/{len(workflows)}: '{name}'",
