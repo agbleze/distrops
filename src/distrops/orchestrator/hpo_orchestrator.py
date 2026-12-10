@@ -1,6 +1,6 @@
 import copy
 import os
-import shutil
+import posixpath
 from typing import Any
 
 from ray import tune
@@ -12,14 +12,19 @@ from distrops.callbacks.callback_utils import BestTrialOnlyCheckpointCallback
 from distrops.orchestrator.engine import PipelineOrchestrator
 from distrops.plugin.plugin import load_plugins
 from distrops.utils.config_utils import extract_flat_search_space
-from distrops.utils.uri_utils import normalize_uri
+from distrops.utils.uri_utils import (
+    delete_uri_dir,
+    is_remote_uri,
+    normalize_uri,
+    uri_exists,
+)
 from distrops.utils.utils import (
     init_ray_cluster,
     load_config_file,
     resolve_config_targets,
 )
 from distrops.utils.validator import validate_pipeline_dag
-from distrops.utils.uri_utils import delete_uri_dir, is_remote_uri, normalize_uri, uri_exists
+
 
 def _run_hpo_trial(sampled_params: dict[str, Any], base_config: dict[str, Any]) -> None:
     """
@@ -31,12 +36,16 @@ def _run_hpo_trial(sampled_params: dict[str, Any], base_config: dict[str, Any]) 
     metrics_queue = RayQueue()
     reported_intermediate = False
     seen_ckpt_dirs: set[str] = set()
-    
+
     def _report_live_with_checkpoint(metrics: dict[str, Any]) -> None:
         nonlocal reported_intermediate
         ckpt_path = metrics.get("checkpoint_point")
         if ckpt_path and uri_exists(ckpt_path):
-            ckpt_dir = posixpath.dirname(ckpt_path) if is_remote_uri(ckpt_path) else os.path.dirname(ckpt_path)
+            ckpt_dir = (
+                posixpath.dirname(ckpt_path)
+                if is_remote_uri(ckpt_path)
+                else os.path.dirname(ckpt_path)
+            )
             seen_ckpt_dirs.add(ckpt_dir)
             tune_ckpt = Checkpoint.from_directory(ckpt_dir)
             tune.report(metrics, checkpoint=tune_ckpt)
