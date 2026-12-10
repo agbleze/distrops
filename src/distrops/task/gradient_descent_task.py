@@ -1,6 +1,5 @@
 import inspect
 import math
-import os
 import uuid
 from collections.abc import Callable
 from typing import Any, TypedDict
@@ -77,7 +76,7 @@ class GradientDescentTask:
 
         run_id = uuid.uuid4().hex[:8]
         run_checkpoint_dir = join_uri(checkpoint_dir, f"_{run_id}")
-        #os.makedirs(run_checkpoint_dir, exist_ok=True)
+        # os.makedirs(run_checkpoint_dir, exist_ok=True)
         best_eval_loss = float("inf")
         best_eval_acc = 0.0
         best_checkpoint = ""
