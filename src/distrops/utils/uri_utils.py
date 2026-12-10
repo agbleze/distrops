@@ -7,15 +7,16 @@ from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
 import torch
-from pyarrow.fs import FileSystem, FileType
+from pyarrow.fs import FileSelector, FileSystem, FileType
 
 
 def is_remote_uri(path: str) -> bool:
     """Determines if a given URI is a remote cloud object store (S3/GCS) or a local path."""
     return "://" in path
 
+
 def normalize_uri(path: str) -> str:
-    """Normalizes both local paths and cloud URIs (s3://, gs://) 
+    """Normalizes both local paths and cloud URIs (s3://, gs://)
     without corrupting '://' scheme.
     Resolves relative local paths via `os.path.abspath` and cleans redundant slashes
     or `..` segments inside remote URIs.
@@ -23,18 +24,25 @@ def normalize_uri(path: str) -> str:
     if is_remote_uri(path):
         parsed = urlsplit(path)
         norm_path = posixpath.normpath(parsed.path) if parsed.path else ""
-        if norm_path == ".":
+        if norm_path in (".", "/"):
             norm_path = ""
-        return urlunsplit((parsed.scheme, parsed.netloc, norm_path, parsed.query, parsed.fragment))
+        return urlunsplit(
+            (parsed.scheme, parsed.netloc, norm_path, parsed.query, parsed.fragment)
+        )
     return os.path.abspath(path)
 
 
-def join_uri(base: str, filename: str) -> str:
-    """Joins a base path or URI with a filename, preserving both cloud URI and local paths."""
+def join_uri(base: str, *parts: str) -> str:
+    """Joins path segments for both cloud URIs and local paths."""
     normalized_base = normalize_uri(base)
     if is_remote_uri(normalized_base):
-        return f"{normalized_base}/{filename}"
-    return os.path.join(normalized_base, filename)
+        cleaned_parts = [p.strip("/") for p in parts if p]
+        return (
+            "/".join([normalized_base, *cleaned_parts])
+            if cleaned_parts
+            else normalized_base
+        )
+    return os.path.join(normalized_base, *parts)
 
 
 def uri_exists(uri: str) -> bool:
@@ -56,12 +64,47 @@ def move_uri(src_uri: str, dst_uri: str) -> None:
 def save_torch_state_dict(state_dict: dict[str, Any], target_uri: str) -> str:
     normalized = normalize_uri(target_uri)
     fs, fs_path = FileSystem.from_uri(normalized)
-    parent_dir  = posixpath.dirname(fs_path) if is_remote_uri(normalized) else os.path.dirname(fs_path)
+    parent_dir = (
+        posixpath.dirname(fs_path)
+        if is_remote_uri(normalized)
+        else os.path.dirname(fs_path)
+    )
     if parent_dir:
         fs.create_dir(parent_dir, recursive=True)
-        
+
     buffer = io.BytesIO()
     torch.save(state_dict, buffer)
     with fs.open_output_stream(fs_path) as f:
         f.write(buffer.getvalue())
     return normalized
+
+
+def delete_uri_dir(dir_uri: str, prune_empty_parent: bool = True) -> None:
+    """
+    Deletes a directory (local or cloud URI) via PyArrow FileSystem and
+    removes its immediate parent directory if it becomes completely empty.
+    """
+    normalized = normalize_uri(dir_uri)
+    fs, fs_path = FileSystem.from_uri(normalized)
+    try:
+        fs.delete_dir(fs_path)
+    except OSError:
+        return
+
+    if prune_empty_parent:
+        parent_dir = (
+            posixpath.dirname(fs_path)
+            if is_remote_uri(normalized)
+            else os.path.dirname(fs_path)
+        )
+        if not parent_dir or parent_dir in ("/", "."):
+            return
+        try:
+            info = fs.get_file_info(parent_dir)
+            if (
+                info.type == FileType.Directory
+                and len(fs.get_file_info(FileSelector(parent_dir))) == 0
+            ):
+                fs.delete_dir(parent_dir)
+        except OSError:
+            pass
