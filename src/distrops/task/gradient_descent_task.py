@@ -40,7 +40,6 @@ class GradientDescentTask:
     ) -> GradientDescentOutput:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         model.to(device)
-        print(f"metrics_queue: {metrics_queue}")
         opt = optimizer(model.parameters())
         # lr_scheduler = scheduler(opt) if scheduler is not None else None
 
