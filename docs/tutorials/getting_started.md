@@ -195,6 +195,19 @@ distrops hpo --config_path quickstart_demo/hpo.yml
 
 ---
 
+### Where Your Saved Checkpoints Live (`train` vs. `hpo`)
+
+`distrops` automatically manages checkpoint paths based on whether you are running a single deterministic baseline (`distrops train`) or a distributed sweep (`distrops hpo`):
+
+| Execution Mode | Final Checkpoint Location | Storage & Cleanup Behavior |
+| :--- | :--- | :--- |
+| **`distrops train`** | `<storage_path>/<experiment_name>/checkpoints/_<run_id>/best_model.pt` | **Kept permanently.** Overwrites `best_model.pt` in-place whenever validation loss improves, leaving **1 final model file**. |
+| **`distrops hpo`** | `<storage_path>/<experiment_name>/_run_hpo_trial_.../checkpoint_00000x/best_model.pt` | The temporary `checkpoints/` staging folder is cleaned up automatically. When `keep_best_trial_only: true`, only **1 global best** trial checkpoint is retained in `storage_path`. |
+
+!!! tip "Loading Your Trained Weights"
+    After `distrops hpo` completes, check the **`Best Checkpoint Path`** line printed in your terminal output to load the winning `best_model.pt` directly with `torch.load(...)`.
+
+
 ## 5. Monitor Metrics Live in TensorBoard (Optional)
 
 If you installed `distrops[dashboard]`, launch TensorBoard against your `storage_path` to inspect learning curves across all trials:
