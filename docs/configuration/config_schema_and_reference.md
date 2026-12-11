@@ -162,5 +162,5 @@ workflows:
 
 ## Next Steps
 
-* [**Declaring Entities & Meta-Keys**](declaring_entities.md) — Learn how to declare `_target_` objects, `_partial_` factories, `_search_space_` distributions, and cross-stage `${stages.*}` wiring.
+* [**Declaring Entities & Meta-Keys**](declaring_objects.md) — Learn how to declare `_target_` objects, `_partial_` factories, `_search_space_` distributions, and cross-stage `${stages.*}` wiring.
 * [**Resource & Placement Sizing**](dynamic_resource.md) — Understand how `trial_cpu`/`trial_gpu` budgets interact with per-stage `resources`.
