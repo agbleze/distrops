@@ -92,8 +92,10 @@ nav:
     - Concepts:
       - Why distrops: concepts/why_distrops.md
       - Registry: concepts/registry.md
-    - Configuration: 
-      - Structure: configuration/configuration.md
+      - Configuration: 
+        - Schema and Reference: configuration/config_schema_and_reference.md
+        - Declaring configuration object: configuration/declaring_objects.md
+        - Configure Resource & Placement Sizing: configuration/dynamic_resource.md
     - Tutorials:
       - "Train model": tutorials/train_hf_model.md
       - "Train Classical ML - SKLearn": tutorials/train_tree_model.md
