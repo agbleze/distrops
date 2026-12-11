@@ -72,9 +72,9 @@ even introduce your own search algorithm for selecting hyperparameter optimizati
 interface to several frameworks is used to define search algorithm, early-stopping scheduler and trial budget among others.
 
 !!! note "`hpo_bounds` set optimization guide/boundary"
+    hpo_bounds defines the components that form the building blocks for navigating the hyperparameter search space but the actual sampling of hyperparameter values is 
+    done at the task level creating the benefit of multi-stage hyperparameter optimization
 
-!!! warning "Single-Run `distrops train` Enforcement"
-    `distrops train` requires concrete parameter values and rejects configs containing `_search_space_: true` with a `PipelineValidationError`. Remove `_search_space_` blocks (or maintain separate `train.yml` and `hpo.yml` files) for deterministic single runs.
 
 ```yaml
 hpo_bounds:
@@ -103,16 +103,20 @@ hpo_bounds:
 | `mode` | `"min" \| "max"` | Yes | `"min"` | Optimization direction (`"min"` to minimize loss, `"max"` to maximize accuracy/F1). |
 | `num_samples` | `int` | Yes | `1` | Total number of hyperparameter trials to sample and evaluate. |
 | `max_concurrent_trials` | `int \| None` | No | `None` | Optional cap on concurrent active trials (defaults to cluster resource capacity). |
-| `keep_best_trial_only` | `bool` | No | `true` | When `true`, deletes `checkpoint_*` directories of pruned or suboptimal trials immediately upon completion, retaining only the single global best checkpoint while preserving TensorBoard metrics across all trials. |
-| `search_alg` | `dict` | No | Random/Grid | Recursive `_target_` definition for a Ray Tune `Searcher` (e.g., `OptunaSearch`, `HyperOptSearch`). |
-| `scheduler` | `dict` | No | `FIFOScheduler` | Recursive `_target_` definition for a Ray Tune `TrialScheduler` (e.g., `ASHAScheduler`, `PopulationBasedTraining`). |
+| `keep_best_trial_only` | `bool` | No | `true` | When `true`, deletes model checkpoint of pruned or suboptimal trials immediately upon completion, retaining only the single global best checkpoint while preserving TensorBoard metrics across all trials. |
+| `search_alg` | `dict` | No | None | Algorithm use to evaluate the performance of and suggest better hyperparameters. Reference to the algorithm to run from existing frameworks can specified using `_target_` reserve key. Ray Tune Search provides a unified interface to several search algorithms in existing frameworks such as `OptunaSearch`, `HyperOptSearch`. |
+| `scheduler` | `dict` | No | - | Configures the condition under which pruning progresses. Reference can be made to existing scheduler framework logic using `_target_` reserve key definition. Example `ASHAScheduler` and `PopulationBasedTraining`  from  Ray Tune Schedulers |
 
 ---
 
 ## 4. `workflows`
 
-An ordered list of execution stages. Stages run sequentially within a trial, passing typed output dictionaries (`TypedDict`) downstream via `${stages.<index>.<key>}` references.
+An ordered list of tasks run in execution stages. Stages run sequentially within an experiment, with previous tasks allowed to pass their output as input to the next task as may be required by the specific task.  
 
+!!! warning "Single-Run `distrops train` Enforcement"
+    `distrops train` requires concrete parameter values and rejects configs containing `_search_space_: true` with a `PipelineValidationError`. `_search_space_: true` is for hyperparamter tasks to indicate values are to sampled instead of providing a concrete one. For single deterministic training experiment or workflow, exclude `_search_space_` blocks from yaml.
+
+This is an example workflow 
 ```yaml
 workflows:
   - name: "prepare_huggingface_data"
@@ -123,7 +127,9 @@ workflows:
     params:
       dataset_name: "PolyAI/banking77"
       pretrained_model_name_or_path: "microsoft/deberta-v3-small"
+      max_length: 128
       output_dir: "/mnt/shared/processed_data"
+      max_samples: 10
 
   - name: "gradient_descent"
     _registry_: "tasks"
@@ -131,14 +137,14 @@ workflows:
       cpu: 2
       gpu: 0.5
     params:
-      train_data_path: "\${stages.0.train_data_path}"
-      test_data_path: "\${stages.0.test_data_path}"
-      epochs: 3
-      batch_size: 16
+      pretrained_model_name_or_path: "microsoft/deberta-v3-small"
+      num_labels: 77
+      epochs: 5
       model:
         _target_: "transformers.AutoModelForSequenceClassification.from_pretrained"
         pretrained_model_name_or_path: "microsoft/deberta-v3-small"
         num_labels: 77
+        use_safetensors: true
       optimizer:
         _target_: "torch.optim.AdamW"
         _partial_: true
@@ -147,10 +153,10 @@ workflows:
 
 | Key | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `str` | Yes | — | Registered name of the task/workflow (e.g., `"gradient_descent"`) or a valid Python import dot-path. |
-| `_registry_` | `str` | No | `"workflows"` | Registry namespace to resolve `name` from (typically `"tasks"` or `"workflows"`). |
+| `name` | `str` | Yes | — | Registered name of the task (e.g., `"gradient_descent"`) or a valid Python import dot-path. |
+| `_registry_` | `str` | No | - | Registry namespace to resolve `name` typically `"tasks"`, or other regsitered custom object. |
 | `resources` | `dict` | No | `{"cpu": 1, "gpu": 0.0}` | Ray worker resource allocation (`cpu`, `gpu`) for this isolated stage process. |
-| `params` | `dict` | Yes | `{}` | Keyword arguments passed to the task's `__call__` method. Supports nested `_target_`, `_partial_`, `_search_space_`, and `${stages.*}` references. |
+| `params` | `dict` | Yes | - | Used to specify arguments to pass to the task's `__call__` method. Supports nested `_target_`, `_partial_`, and `_search_space_` references. |
 
 ---
 
