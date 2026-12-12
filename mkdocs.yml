@@ -100,9 +100,10 @@ nav:
       - "Train model": tutorials/train_hf_model.md
       - "Train Classical ML - SKLearn": tutorials/train_tree_model.md
     - How to: 
-      - register custom objects: how_to/how_to_register_plugin.md
+      - Build and distribute Plugins: how_to/how_to_register_plugin.md
       - Prune live experiment disk space: how_to/prune_disk_space_during_experiments.md
       - Define Partial Objects: how_to/define_partial_objects_in_configuration.md
+      - Compose Workflow from Tasks: how_to/compose_workflow_from_tasks.md
     - Custom Plugins: plugins.md
     - API Reference: reference/
   - Developer Notes:
