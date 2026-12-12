@@ -24,7 +24,7 @@
     
     
       
-        <title>register custom objects - distrops</title>
+        <title>Build and distribute Plugins - distrops</title>
       
     
     
@@ -84,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#how-to-register-your-python-objects-to-be-use-in-workflows" class="md-skip">
+        <a href="#building-distributing-plugins" class="md-skip">
           Skip to content
         </a>
       
@@ -121,7 +121,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              register custom objects
+              Build and distribute Plugins
             
           </span>
         </div>
@@ -785,7 +785,7 @@
   
   
   <span class="md-ellipsis">
-    register custom objects
+    Build and distribute Plugins
     
   </span>
   
@@ -798,7 +798,7 @@
   
   
   <span class="md-ellipsis">
-    register custom objects
+    Build and distribute Plugins
     
   </span>
   
@@ -821,18 +821,162 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#introduction" class="md-nav__link">
+  <a href="#architectural-design-distributed-hydration-without-closure-drift" class="md-nav__link">
     <span class="md-ellipsis">
-      Introduction
+      Architectural Design: Distributed Hydration Without Closure Drift
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#decorator-pattern-register-your-python-classes-and-functions" class="md-nav__link">
+  <a href="#choosing-the-right-integration-pattern" class="md-nav__link">
     <span class="md-ellipsis">
-      Decorator pattern: register your python classes and functions
+      Choosing the Right Integration Pattern
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pattern-1-registered-plugins-registryregister" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pattern 1: Registered Plugins (@registry.register)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pattern 1: Registered Plugins (@registry.register)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-define-register-components-pluginscustom_blockspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Define &amp; Register Components (plugins/custom_blocks.py)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-reference-by-short-registry-name-in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Reference by Short Registry Name in YAML
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pattern-2-zero-dependency-standalone-scripts-distrops_plugin_" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pattern 2: Zero-Dependency Standalone Scripts (distrops_plugin_*)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pattern 2: Zero-Dependency Standalone Scripts (distrops_plugin_*)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-dynamic-module-naming-serialization-work-under-the-hood" class="md-nav__link">
+    <span class="md-ellipsis">
+      How Dynamic Module Naming &amp; Serialization Work Under the Hood
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-write-pure-python-pytorch-researchbespoke_netpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Write Pure Python / PyTorch (research/bespoke_net.py)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notice-zero-imports-from-distrops-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      Notice: Zero imports from distrops required!
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-reference-via-distrops_plugin_module_name-in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Reference via distrops_plugin_&lt;module_name&gt;.* in YAML
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pattern-3-installable-python-packages-whl" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pattern 3: Installable Python Packages (.whl)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pattern 3: Installable Python Packages (.whl)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-structure-install-your-extension-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Structure &amp; Install Your Extension Package
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-reference-via-standard-import-dot-path-in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Reference via Standard Import Dot-Path in YAML
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-invariants-for-custom-models-losses" class="md-nav__link">
+    <span class="md-ellipsis">
+      Design Invariants for Custom Models &amp; Losses
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#production-packaging-best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      Production Packaging Best Practices
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      Next Steps
     </span>
   </a>
   
@@ -883,6 +1027,29 @@
   
   <span class="md-ellipsis">
     Define Partial Objects
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compose_workflow_from_tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Compose Workflow from Tasks
     
   </span>
   
@@ -1976,18 +2143,162 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#introduction" class="md-nav__link">
+  <a href="#architectural-design-distributed-hydration-without-closure-drift" class="md-nav__link">
     <span class="md-ellipsis">
-      Introduction
+      Architectural Design: Distributed Hydration Without Closure Drift
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#decorator-pattern-register-your-python-classes-and-functions" class="md-nav__link">
+  <a href="#choosing-the-right-integration-pattern" class="md-nav__link">
     <span class="md-ellipsis">
-      Decorator pattern: register your python classes and functions
+      Choosing the Right Integration Pattern
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pattern-1-registered-plugins-registryregister" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pattern 1: Registered Plugins (@registry.register)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pattern 1: Registered Plugins (@registry.register)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-define-register-components-pluginscustom_blockspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Define &amp; Register Components (plugins/custom_blocks.py)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-reference-by-short-registry-name-in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Reference by Short Registry Name in YAML
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pattern-2-zero-dependency-standalone-scripts-distrops_plugin_" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pattern 2: Zero-Dependency Standalone Scripts (distrops_plugin_*)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pattern 2: Zero-Dependency Standalone Scripts (distrops_plugin_*)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-dynamic-module-naming-serialization-work-under-the-hood" class="md-nav__link">
+    <span class="md-ellipsis">
+      How Dynamic Module Naming &amp; Serialization Work Under the Hood
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-write-pure-python-pytorch-researchbespoke_netpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Write Pure Python / PyTorch (research/bespoke_net.py)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notice-zero-imports-from-distrops-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      Notice: Zero imports from distrops required!
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-reference-via-distrops_plugin_module_name-in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Reference via distrops_plugin_&lt;module_name&gt;.* in YAML
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pattern-3-installable-python-packages-whl" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pattern 3: Installable Python Packages (.whl)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pattern 3: Installable Python Packages (.whl)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-structure-install-your-extension-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Structure &amp; Install Your Extension Package
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-reference-via-standard-import-dot-path-in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Reference via Standard Import Dot-Path in YAML
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-invariants-for-custom-models-losses" class="md-nav__link">
+    <span class="md-ellipsis">
+      Design Invariants for Custom Models &amp; Losses
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#production-packaging-best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      Production Packaging Best Practices
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      Next Steps
     </span>
   </a>
   
@@ -2012,46 +2323,242 @@
   
 
 
-<h1 id="how-to-register-your-python-objects-to-be-use-in-workflows">How to register your python objects to be use in workflows<a class="headerlink" href="#how-to-register-your-python-objects-to-be-use-in-workflows" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
-<p>distrops establishes a registry boundary that interface with declaraed objects in yaml config file. To ensure that self-defined and custom tasks and objects declared in config file are accessible by workflow executuion, they need to be registered in the distrops registry.</p>
-<h2 id="decorator-pattern-register-your-python-classes-and-functions">Decorator pattern: register your python classes and functions<a class="headerlink" href="#decorator-pattern-register-your-python-classes-and-functions" title="Permanent link">&para;</a></h2>
-<p>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.16.0/ace.js"></script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/pyodide/v314.0.2/full/pyodide.js"></script>
-<link title="light" rel="alternate stylesheet" href="https://cdn.jsdelivr.net/npm/highlightjs-themes@1.0.0/tomorrow.min.css" disabled="disabled">
-<link title="dark" rel="alternate stylesheet" href="https://cdn.jsdelivr.net/npm/highlightjs-themes@1.0.0/tomorrow-night-blue.min.css" disabled="disabled">
+<h1 id="building-distributing-plugins">Building &amp; Distributing Plugins<a class="headerlink" href="#building-distributing-plugins" title="Permanent link">&para;</a></h1>
+<p><code>distrops</code> is engineered around an <strong>open-world extension model</strong>. Rather than forcing researchers and ML engineers to subclass rigid framework trainers or modify core orchestration source code, <code>distrops</code> supports <strong>three progressive levels of integration</strong>—ranging from zero-dependency standalone scripts to registered ecosystem plugins and installable Python packages. None of these require modifying <code>distrops</code> codebase but rather working in your own environment. <code>distrops</code> treats user-authored PyTorch modules, loss functions, data loaders, and multi-stage tasks as first-class plugins resolved dynamically at runtime across the Ray cluster.</p>
+<p>In this article, we will demonstrate interfacing plugins with distrops by writing custom models, losses, data loaders, or single tasks across the 3 integration patterns.</p>
+<hr />
+<h2 id="architectural-design-distributed-hydration-without-closure-drift">Architectural Design: Distributed Hydration Without Closure Drift<a class="headerlink" href="#architectural-design-distributed-hydration-without-closure-drift" title="Permanent link">&para;</a></h2>
+<p>In distributed computing frameworks built on Ray, custom user code commonly fails due to <strong>serialization drift</strong> (<code>cloudpickle</code> capturing local closure state) or <strong><code>ModuleNotFoundError</code></strong> when remote worker processes deserialize task definitions on separate nodes.</p>
+<p><code>distrops</code> solves this through a two-phase lifecycle:</p>
+<ol>
+<li><strong>Deterministic Driver Registration (<code>@registry.register</code>):</strong> Components register themselves into isolated namespaces (<code>tasks</code>, <code>workflows</code>, <code>models</code>, <code>data_loaders</code>) with explicit string identifiers.</li>
+<li><strong>Driver Pre-Flight Resolution:</strong> Before allocating cluster resources, <code>PipelineOrchestrator</code> runs <code>load_plugins()</code> and invokes <code>validate_pipeline_dag()</code> to verify all <code>_registry_</code> entries, <code>_target_</code> dot-paths, and task signatures.</li>
+<li><strong>Idempotent Worker Hydration:</strong> Inside every isolated <code>@ray.remote</code> worker process (<code>_execute_isolated_stage</code>), <code>distrops</code> executes <code>load_plugins()</code> prior to symbol resolution. Because every worker hydrates the exact same module paths independently, objects remain stateless, lightweight, and immune to closure-capture bottlenecks.</li>
+</ol>
+<hr />
+<h2 id="choosing-the-right-integration-pattern">Choosing the Right Integration Pattern<a class="headerlink" href="#choosing-the-right-integration-pattern" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Integration Pattern</th>
+<th style="text-align: left;">Framework Coupling</th>
+<th style="text-align: left;">How It Is Referenced in YAML</th>
+<th style="text-align: left;">Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Registered Plugin (<code>@registry.register</code>)</strong></td>
+<td style="text-align: left;">Imports <code>registry</code> from <code>distrops</code></td>
+<td style="text-align: left;">Short alias (<code>name: "focal_loss"</code>, <code>_registry_: "workflows"</code>)</td>
+<td style="text-align: left;">Shared team repositories, standardized internal building blocks, and concise YAML configs.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Zero-Dependency Standalone Script</strong></td>
+<td style="text-align: left;"><strong>Zero <code>distrops</code> imports</strong> (100% pure Python / PyTorch)</td>
+<td style="text-align: left;">Dynamic module dot-path (<code>_target_: "distrops_plugin_&lt;name&gt;.MyClass"</code>)</td>
+<td style="text-align: left;">Rapid prototyping, bringing existing research scripts into <code>distrops</code> without modifying code.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Installable Python Package (<code>.whl</code>)</strong></td>
+<td style="text-align: left;">Optional (or zero) <code>distrops</code> imports</td>
+<td style="text-align: left;">Standard package dot-path (<code>_target_: "my_org_ml.models.ResNetBlock"</code>)</td>
+<td style="text-align: left;">Production multi-node Ray clusters, versioned library distribution, and CI/CD-tested extensions.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="pattern-1-registered-plugins-registryregister">Pattern 1: Registered Plugins (<code>@registry.register</code>)<a class="headerlink" href="#pattern-1-registered-plugins-registryregister" title="Permanent link">&para;</a></h2>
+<p>When you want clean, memorable aliases in your YAML manifests—or want to publish reusable components into <code>distrops</code>'s named registries (<code>tasks</code>, <code>workflows</code>, <code>models</code>, <code>data_loaders</code>)—decorate your classes or functions with <code>@registry.register(...)</code> and list the file path or module name under <code>plugins:</code>.</p>
+<h3 id="1-define-register-components-pluginscustom_blockspy">1. Define &amp; Register Components (<code>plugins/custom_blocks.py</code>)<a class="headerlink" href="#1-define-register-components-pluginscustom_blockspy" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>    <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">distrops.registry.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">registry</span>
 
-<div class="pyodide" data-install="[]" data-session="default" data-minlines="5" data-maxlines="5">
-<div class="pyodide-editor-bar">
-<span class="pyodide-bar-item">Editor (session: default)</span><span id="exec-1--run" title="Run: press Ctrl-Enter" class="pyodide-bar-item pyodide-clickable"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7Z"></path></svg></span> Run</span>
-</div>
-<div><pre id="exec-1--editor" class="pyodide-editor">import distrops
 
-print("Installing distrops...")
-await micropip.install("distrops")
-print("done!")</pre></div>
-<div class="pyodide-editor-bar">
-<span class="pyodide-bar-item">Output</span><span id="exec-1--clear" class="pyodide-bar-item pyodide-clickable"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.14 3c-.51 0-1.02.2-1.41.59L2.59 14.73c-.78.77-.78 2.04 0 2.83L5.03 20h7.66l8.72-8.73c.79-.77.79-2.04 0-2.83l-4.85-4.85c-.39-.39-.91-.59-1.42-.59M17 18l-2 2h7v-2"></path></svg></span> Clear</span>
-</div>
-<pre><code id="exec-1--output" class="pyodide-output"></code></pre>
-</div>
+    <span class="nd">@registry</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"gated_residual_mlp"</span><span class="p">,</span> <span class="n">registry_name</span><span class="o">=</span><span class="s2">"models"</span><span class="p">)</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">GatedResidualMLP</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Two-layer gated residual network for tabular or embedding classification."""</span>
 
-<script>
-document.addEventListener('DOMContentLoaded', (event) => {
-    setupPyodide(
-        'exec-1--',
-        install=[],
-        themeLight='tomorrow',
-        themeDark='tomorrow_night',
-        session='default',
-        minLines=5,
-        maxLines=5,
-    );
-});
-</script>
-</p>
+        <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">in_features</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">dropout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">):</span>
+            <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">input_proj</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">gate</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">hidden_dim</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">dropout</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">hidden_dim</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+            <span class="n">h</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">gelu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">input_proj</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+            <span class="n">h</span> <span class="o">=</span> <span class="n">h</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gate</span><span class="p">(</span><span class="n">h</span><span class="p">))</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dropout</span><span class="p">(</span><span class="n">h</span><span class="p">))</span>
+
+
+    <span class="nd">@registry</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"focal_cross_entropy"</span><span class="p">,</span> <span class="n">registry_name</span><span class="o">=</span><span class="s2">"workflows"</span><span class="p">)</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">FocalCrossEntropyLoss</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Class-imbalance aware focal loss compatible with GradientDescentTask."""</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gamma</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">):</span>
+            <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">gamma</span> <span class="o">=</span> <span class="n">gamma</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">logits</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">targets</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+            <span class="n">ce_loss</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">cross_entropy</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">reduction</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
+            <span class="n">pt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">ce_loss</span><span class="p">)</span>
+            <span class="k">return</span> <span class="p">(((</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">pt</span><span class="p">)</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">gamma</span><span class="p">)</span> <span class="o">*</span> <span class="n">ce_loss</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="2-reference-by-short-registry-name-in-yaml">2. Reference by Short Registry Name in YAML<a class="headerlink" href="#2-reference-by-short-registry-name-in-yaml" title="Permanent link">&para;</a></h3>
+<div class="admonition example">
+<p class="admonition-title">Example</p>
+<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">plugins</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"/mnt/shared/plugins/custom_blocks.py"</span>
+
+<span class="w">    </span><span class="nt">workflows</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"gradient_descent"</span>
+<span class="w">        </span><span class="nt">_registry_</span><span class="p">:</span><span class="w"> </span><span class="s">"tasks"</span>
+<span class="w">        </span><span class="nt">resources</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">          </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">train_data_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/mnt/shared/data/train.parquet"</span>
+<span class="w">          </span><span class="nt">test_data_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/mnt/shared/data/test.parquet"</span>
+<span class="w">          </span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">          </span><span class="nt">batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32</span>
+<span class="w">          </span><span class="nt">model</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">_target_</span><span class="p">:</span><span class="w"> </span><span class="s">"gated_residual_mlp"</span>
+<span class="w">            </span><span class="nt">_registry_</span><span class="p">:</span><span class="w"> </span><span class="s">"models"</span>
+<span class="w">            </span><span class="nt">in_features</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="w">            </span><span class="nt">hidden_dim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">64</span>
+<span class="w">            </span><span class="nt">num_classes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">          </span><span class="nt">optimizer</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">_target_</span><span class="p">:</span><span class="w"> </span><span class="s">"torch.optim.AdamW"</span>
+<span class="w">            </span><span class="nt">_partial_</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">            </span><span class="nt">lr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-3</span>
+<span class="w">          </span><span class="nt">loss</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">_target_</span><span class="p">:</span><span class="w"> </span><span class="s">"focal_cross_entropy"</span>
+<span class="w">            </span><span class="nt">_registry_</span><span class="p">:</span><span class="w"> </span><span class="s">"workflows"</span>
+<span class="w">            </span><span class="nt">gamma</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+</code></pre></div>
+</div>
+<hr />
+<h2 id="pattern-2-zero-dependency-standalone-scripts-distrops_plugin_">Pattern 2: Zero-Dependency Standalone Scripts (<code>distrops_plugin_*</code>)<a class="headerlink" href="#pattern-2-zero-dependency-standalone-scripts-distrops_plugin_" title="Permanent link">&para;</a></h2>
+<p>If you already have standalone PyTorch models, custom loss functions, or task callables—and <strong>do not want to couple them to <code>distrops</code> imports</strong>—you can load the <code>.py</code> file directly via <code>plugins:</code> without decorating anything.</p>
+<h3 id="how-dynamic-module-naming-serialization-work-under-the-hood">How Dynamic Module Naming &amp; Serialization Work Under the Hood<a class="headerlink" href="#how-dynamic-module-naming-serialization-work-under-the-hood" title="Permanent link">&para;</a></h3>
+<p>When <code>load_plugins()</code> loads a local <code>.py</code> file path (for example, <code>/local/research/bespoke_net.py</code>), <code>distrops</code>:
+1. Imports it into <code>sys.modules</code> under a deterministic module namespace prefixed with <strong><code>distrops_plugin_</code></strong> (<code>distrops_plugin_bespoke_net</code>).
+2. Registers the module with <strong><code>ray.cloudpickle.register_pickle_by_value(module)</code></strong>, serializing your classes and functions by value across Ray's object store so remote workers execute them even without shared NFS mounts.</p>
+<h3 id="1-write-pure-python-pytorch-researchbespoke_netpy">1. Write Pure Python / PyTorch (<code>research/bespoke_net.py</code>)<a class="headerlink" href="#1-write-pure-python-pytorch-researchbespoke_netpy" title="Permanent link">&para;</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<h3 id="notice-zero-imports-from-distrops-required">Notice: Zero imports from <code>distrops</code> required!<a class="headerlink" href="#notice-zero-imports-from-distrops-required" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">BespokeClassifier</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">in_features</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fc</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">fc</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<h3 id="2-reference-via-distrops_plugin_module_name-in-yaml">2. Reference via <code>distrops_plugin_&lt;module_name&gt;.*</code> in YAML<a class="headerlink" href="#2-reference-via-distrops_plugin_module_name-in-yaml" title="Permanent link">&para;</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Note how the python file path containing the custom model to be use (BespokeClassifier) 
+is listed in plugins. It is then directly reference for use in the configuration model block by declaring its 
+import path as a discovered plugin in distrops <code>_target_: distrops_plugin_bespoke_net.BespokeClassifier</code>.</p>
+<p>So <code>../bespoke_net.py</code> maps to <code>distrops_plugin_bespoke_net</code> as the module 
+then 
+the python object (class, function) can be access with pythonic dot notation.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Example</p>
+<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">plugins</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"./research/bespoke_net.py"</span>
+
+<span class="w">    </span><span class="nt">workflows</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"gradient_descent"</span>
+<span class="w">        </span><span class="nt">_registry_</span><span class="p">:</span><span class="w"> </span><span class="s">"tasks"</span>
+<span class="w">        </span><span class="nt">resources</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">          </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">train_data_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/mnt/shared/data/train.parquet"</span>
+<span class="w">          </span><span class="nt">test_data_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/mnt/shared/data/test.parquet"</span>
+<span class="w">          </span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">          </span><span class="nt">batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
+<span class="w">          </span><span class="nt">model</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">_target_</span><span class="p">:</span><span class="w"> </span><span class="s">"distrops_plugin_bespoke_net.BespokeClassifier"</span>
+<span class="w">            </span><span class="nt">in_features</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="w">            </span><span class="nt">num_classes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">          </span><span class="nt">optimizer</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">_target_</span><span class="p">:</span><span class="w"> </span><span class="s">"torch.optim.AdamW"</span>
+<span class="w">            </span><span class="nt">_partial_</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">            </span><span class="nt">lr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.005</span>
+</code></pre></div>
+</div>
+<hr />
+<h2 id="pattern-3-installable-python-packages-whl">Pattern 3: Installable Python Packages (<code>.whl</code>)<a class="headerlink" href="#pattern-3-installable-python-packages-whl" title="Permanent link">&para;</a></h2>
+<p>For production multi-node Ray clusters and versioned team libraries, package your custom models, data loaders, and tasks as a standard installable Python wheel (<code>pip install my-org-ml-extensions</code>).</p>
+<h3 id="1-structure-install-your-extension-package">1. Structure &amp; Install Your Extension Package<a class="headerlink" href="#1-structure-install-your-extension-package" title="Permanent link">&para;</a></h3>
+<pre><code>my_org_ml/
+├── pyproject.toml
+└── src/
+    └── my_org_ml/
+        ├── __init__.py
+        ├── architectures.py
+        └── losses.py
+</code></pre>
+<p>Install the package across your cluster environment:</p>
+<pre><code>pip install my-org-ml-extensions
+</code></pre>
+<h3 id="2-reference-via-standard-import-dot-path-in-yaml">2. Reference via Standard Import Dot-Path in YAML<a class="headerlink" href="#2-reference-via-standard-import-dot-path-in-yaml" title="Permanent link">&para;</a></h3>
+<p>Because <code>my_org_ml</code> is installed in the Python environment on every Ray node, <strong>no <code>plugins:</code> entry or <code>_registry_</code> key is required</strong> (unless you also decorate classes with <code>@registry.register</code> and list <code>"my_org_ml.architectures"</code> under <code>plugins:</code> to expose short aliases):</p>
+<div class="admonition example">
+<p class="admonition-title">Example</p>
+<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">workflows</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"gradient_descent"</span>
+<span class="w">        </span><span class="nt">_registry_</span><span class="p">:</span><span class="w"> </span><span class="s">"tasks"</span>
+<span class="w">        </span><span class="nt">resources</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="w">          </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">train_data_path</span><span class="p">:</span><span class="w"> </span><span class="s">"s3://my-org-bucket/datasets/train.parquet"</span>
+<span class="w">          </span><span class="nt">test_data_path</span><span class="p">:</span><span class="w"> </span><span class="s">"s3://my-org-bucket/datasets/test.parquet"</span>
+<span class="w">          </span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">          </span><span class="nt">batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">64</span>
+<span class="w">          </span><span class="nt">model</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">_target_</span><span class="p">:</span><span class="w"> </span><span class="s">"my_org_ml.architectures.HierarchicalTransformer"</span>
+<span class="w">            </span><span class="nt">hidden_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+<span class="w">            </span><span class="nt">num_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="w">          </span><span class="nt">optimizer</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">_target_</span><span class="p">:</span><span class="w"> </span><span class="s">"torch.optim.AdamW"</span>
+<span class="w">            </span><span class="nt">_partial_</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">            </span><span class="nt">lr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.0e-4</span>
+<span class="w">          </span><span class="nt">loss</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">_target_</span><span class="p">:</span><span class="w"> </span><span class="s">"my_org_ml.losses.LabelSmoothedFocalLoss"</span>
+<span class="w">            </span><span class="nt">gamma</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.5</span>
+</code></pre></div>
+</div>
+<hr />
+<h2 id="design-invariants-for-custom-models-losses">Design Invariants for Custom Models &amp; Losses<a class="headerlink" href="#design-invariants-for-custom-models-losses" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Pure Constructor Signatures:</strong> Every parameter declared in <code>__init__</code> (e.g., <code>in_features</code>, <code>gamma</code>) becomes directly configurable—and tunable via <code>_search_space_: true</code>—from YAML without writing glue code.</li>
+<li><strong>Standard Tensor Contracts:</strong> <code>GradientDescentTask</code> automatically passes <code>model(inputs)</code> (or <code>model(**batch)</code> when <code>input_ids</code> is present) and invokes <code>loss(logits, targets)</code> whenever a custom <code>loss</code> <code>_target_</code> is declared.</li>
+</ul>
+<hr />
+<h2 id="production-packaging-best-practices">Production Packaging Best Practices<a class="headerlink" href="#production-packaging-best-practices" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Prefer Installable Packages for Multi-Node Clusters:</strong> While local <code>.py</code> paths work seamlessly on single-node machines and shared NFS mounts, packaging internal plugins as a standard Python wheel (<code>pip install my-org-distrops-plugins</code>) and referencing module dot-paths (<code>"my_org_distrops_plugins.losses"</code>) eliminates shared-mount latency across cloud Ray clusters.</li>
+</ul>
+<h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../compose_workflow_from_tasks/"><strong>Compose Multi-Stage Workflows</strong></a> — Learn how to chain built-in and custom plugin tasks into sequential DAGs with compile-time <code>TypedDict</code> contracts.</li>
+<li><a href="how_to/define_interface_contracts.md"><strong>Define Interface Contracts</strong></a> — Deep dive into <code>TypedDict</code> return annotations and <code>pipeline_state</code> parameter binding.</li>
+</ul>
 
 
 
