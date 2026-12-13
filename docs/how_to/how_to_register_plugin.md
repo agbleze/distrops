@@ -1,6 +1,6 @@
 # Building & Distributing Plugins
 
-`distrops` is engineered around an **open-world extension model**. Rather than forcing researchers and ML engineers to subclass rigid framework trainers or modify core orchestration source code, `distrops` supports **three progressive levels of integration**—ranging from zero-dependency standalone scripts to registered ecosystem plugins and installable Python packages. None of these require modifying `distrops` codebase but rather working in your own environment. `distrops` treats user-authored PyTorch modules, loss functions, data loaders, and multi-stage tasks as first-class plugins resolved dynamically at runtime across the Ray cluster.
+`distrops` is engineered around an **open-world extension model**. Rather than forcing researchers and ML engineers to subclass rigid framework trainers or modify core orchestration source code, `distrops` supports **three progressive levels of integration**—ranging from zero-dependency standalone scripts to registered ecosystem plugins and installable Python packages. None of these require modifying `distrops` codebase but rather working in your own environment. `distrops` treats user-authored PyTorch modules, loss functions, data loaders, general python objects and multi-stage tasks as first-class plugins resolve dynamically at runtime across the Ray cluster.
 
 In this article, we will demonstrate interfacing plugins with distrops by writing custom models, losses, data loaders, or single tasks across the 3 integration patterns.
 
@@ -10,20 +10,20 @@ In this article, we will demonstrate interfacing plugins with distrops by writin
 
 In distributed computing frameworks built on Ray, custom user code commonly fails due to **serialization drift** (`cloudpickle` capturing local closure state) or **`ModuleNotFoundError`** when remote worker processes deserialize task definitions on separate nodes.
 
-`distrops` solves this through a two-phase lifecycle:
+`distrops` solves this through a three-phase lifecycle:
 
-1. **Deterministic Driver Registration (`@registry.register`):** Components register themselves into isolated namespaces (`tasks`, `workflows`, `models`, `data_loaders`) with explicit string identifiers.
+1. **Deterministic Driver Registration (`@registry.register`):** Components register themselves into isolated namespaces (`tasks`, `workflows`, `models`, `data_loaders`) define by user.
 2. **Driver Pre-Flight Resolution:** Before allocating cluster resources, `PipelineOrchestrator` runs `load_plugins()` and invokes `validate_pipeline_dag()` to verify all `_registry_` entries, `_target_` dot-paths, and task signatures.
 3. **Idempotent Worker Hydration:** Inside every isolated `@ray.remote` worker process (`_execute_isolated_stage`), `distrops` executes `load_plugins()` prior to symbol resolution. Because every worker hydrates the exact same module paths independently, objects remain stateless, lightweight, and immune to closure-capture bottlenecks.
 
 ---
 
-## Choosing the Right Integration Pattern
+## Choosing the right integration pattern
 
 | Integration Pattern | Framework Coupling | How It Is Referenced in YAML | Best For |
 | :--- | :--- | :--- | :--- |
-| **1. Registered Plugin (`@registry.register`)** | Imports `registry` from `distrops` | Short alias (`name: "focal_loss"`, `_registry_: "workflows"`) | Shared team repositories, standardized internal building blocks, and concise YAML configs. |
-| **2. Zero-Dependency Standalone Script** | **Zero `distrops` imports** (100% pure Python / PyTorch) | Dynamic module dot-path (`_target_: "distrops_plugin_<name>.MyClass"`) | Rapid prototyping, bringing existing research scripts into `distrops` without modifying code. |
+| **1. Registered Plugin (`@registry.register`)** | Imports `registry` from `distrops` | Use `registry_name` argument passed to @registry.register as value to `_registry_` or can be omited if its same name as parent key. To reference the object, use value passed to `name` argument in `@registry.register` Short alias (`name: "focal_loss"`, `_registry_: "workflows"`) | Shared team repositories, standardized internal building blocks, and concise YAML configs. |
+| **2. Zero-Dependency Standalone Script** | **Zero `distrops` imports** (100% pure Python / PyTorch) | Dynamic module dot-path (`_target_: "distrops_plugin_<name>.MyClass"`) | Rapid prototyping, bringing your own research scripts into `distrops` without modifying framework code. |
 | **3. Installable Python Package (`.whl`)** | Optional (or zero) `distrops` imports | Standard package dot-path (`_target_: "my_org_ml.models.ResNetBlock"`) | Production multi-node Ray clusters, versioned library distribution, and CI/CD-tested extensions. |
 
 ---
@@ -32,7 +32,10 @@ In distributed computing frameworks built on Ray, custom user code commonly fail
 
 When you want clean, memorable aliases in your YAML manifests—or want to publish reusable components into `distrops`'s named registries (`tasks`, `workflows`, `models`, `data_loaders`)—decorate your classes or functions with `@registry.register(...)` and list the file path or module name under `plugins:`.
 
-### 1. Define & Register Components (`plugins/custom_blocks.py`)
+#### 1. Define & Register Components (`plugins/custom_blocks.py`)
+!!! tip 
+    Note that, the name chosen by the user to refer to the custom model architecture `GatedResidualMLP` and the registry to register it in are provided to `@registry.register` decorater as "gated_residual_mlp" and "models" respectively.
+
 ```python
     import torch
     import torch.nn as nn
@@ -71,7 +74,14 @@ When you want clean, memorable aliases in your YAML manifests—or want to publi
             return (((1.0 - pt) ** self.gamma) * ce_loss).mean()
 ```
 
-### 2. Reference by Short Registry Name in YAML
+#### 2. Reference by Short Registry Name in YAML
+!!!tip 
+    Note how the full path to the file containing the custom code ("/mnt/shared/plugins/custom_blocks.py") 
+    defining the objects we want to use is passed to 
+    `plugins`, then the registered object is refered to using `_target_: "gated_residual_mlp"` and the registry to 
+    access it from is define with `_registry_: "models"`. The references made in the configuration file directly corresponds 
+    to what is define in the plugins (python module files).
+
 !!! example
 
     ```yaml
@@ -108,15 +118,17 @@ When you want clean, memorable aliases in your YAML manifests—or want to publi
 
 ## Pattern 2: Zero-Dependency Standalone Scripts (`distrops_plugin_*`)
 
-If you already have standalone PyTorch models, custom loss functions, or task callables—and **do not want to couple them to `distrops` imports**—you can load the `.py` file directly via `plugins:` without decorating anything.
+If you already have standalone python scripts which may contain objects such as PyTorch models, custom loss functions, or task callables—and **do not want to couple them to `distrops` imports**—you can load the `.py` file directly via `plugins:` **without decorating anything**.
 
 ### How Dynamic Module Naming & Serialization Work Under the Hood
 
-When `load_plugins()` loads a local `.py` file path (for example, `/local/research/bespoke_net.py`), `distrops`:
-1. Imports it into `sys.modules` under a deterministic module namespace prefixed with **`distrops_plugin_`** (`distrops_plugin_bespoke_net`).
+When `load_plugins()` loads a local `.py` file path, `distrops`:
+
+1. Imports it into `sys.modules` under a deterministic module namespace prefixed with **`distrops_plugin_`**.
+
 2. Registers the module with **`ray.cloudpickle.register_pickle_by_value(module)`**, serializing your classes and functions by value across Ray's object store so remote workers execute them even without shared NFS mounts.
 
-### 1. Write Pure Python / PyTorch (`research/bespoke_net.py`)
+#### 1. Write Pure Python / PyTorch (`tmp/research/bespoke_net.py`)
 
 !!! tip
     ### Notice: Zero imports from `distrops` required!
@@ -135,21 +147,20 @@ When `load_plugins()` loads a local `.py` file path (for example, `/local/resear
             return self.fc(x)
     ```
 
-### 2. Reference via `distrops_plugin_<module_name>.*` in YAML
+#### 2. Reference via `distrops_plugin_<module_name>.*` in YAML
 !!! tip
 
-    Note how the python file path containing the custom model to be use (BespokeClassifier) 
-    is listed in plugins. It is then directly reference for use in the configuration model block by declaring its 
-    import path as a discovered plugin in distrops `_target_: distrops_plugin_bespoke_net.BespokeClassifier`.
+    Note how the python file full path (tmp/research/bespoke_net.py) containing the custom model to be use (BespokeClassifier) 
+    is listed in `plugins` in the configuration. It is then directly reference for use in the configuration model block by declaring its 
+    import path as a discoverable plugin in distrops `_target_: distrops_plugin_bespoke_net.BespokeClassifier`.
 
-    So `../bespoke_net.py` maps to `distrops_plugin_bespoke_net` as the module 
-    then 
-    the python object (class, function) can be access with pythonic dot notation.
+    So `../bespoke_net.py` maps to `distrops_plugin_bespoke_net` as the module, 
+    then the python object (class, function) which is BespokeClassifier can be access with pythonic dot notation.
 
 !!! example
     ```yaml
         plugins:
-          - "./research/bespoke_net.py"
+          - "/tmp/research/bespoke_net.py"
 
         workflows:
           - name: "gradient_descent"
@@ -175,9 +186,11 @@ When `load_plugins()` loads a local `.py` file path (for example, `/local/resear
 
 ## Pattern 3: Installable Python Packages (`.whl`)
 
-For production multi-node Ray clusters and versioned team libraries, package your custom models, data loaders, and tasks as a standard installable Python wheel (`pip install my-org-ml-extensions`).
+For production multi-node Ray clusters and versioned team libraries, package your custom ypthon codebase (models, data loaders, and tasks) as a standard installable Python wheel (`pip install my-org-ml-extensions`).
 
-### 1. Structure & Install Your Extension Package
+
+#### 1. Structure & Install Your Extension Package
+Any python packaging tools and setup can be use to produce your installable package 
 
     my_org_ml/
     ├── pyproject.toml
@@ -191,9 +204,15 @@ Install the package across your cluster environment:
 
     pip install my-org-ml-extensions
 
-### 2. Reference via Standard Import Dot-Path in YAML
 
-Because `my_org_ml` is installed in the Python environment on every Ray node, **no `plugins:` entry or `_registry_` key is required** (unless you also decorate classes with `@registry.register` and list `"my_org_ml.architectures"` under `plugins:` to expose short aliases):
+#### 2. Reference via Standard Import Dot-Path in YAML
+
+Because `my_org_ml` is installed in the Python environment on every Ray node, **no `plugins:` entry or `_registry_` key is required** (unless you also decorated objects in it with `@registry.register` and list `"my_org_ml.architectures"` under `plugins:` to expose short aliases):
+
+!!!tip
+    Pay close attention to how reference to the object to use in the package is made using 
+    ` _target_: "my_org_ml.architectures.HierarchicalTransformer"` and 
+    `_target_: "my_org_ml.losses.LabelSmoothedFocalLoss"`
 
 !!! example
     ```yaml
@@ -225,7 +244,8 @@ Because `my_org_ml` is installed in the Python environment on every Ray node, **
 
 ## Design Invariants for Custom Models & Losses
 
-* **Pure Constructor Signatures:** Every parameter declared in `__init__` (e.g., `in_features`, `gamma`) becomes directly configurable—and tunable via `_search_space_: true`—from YAML without writing glue code.
+* **Pure Constructor Signatures:** Every parameter declared in `__init__` (e.g., `in_features`, `gamma`) becomes directly configurable and tunable via `_search_space_: true` from YAML without writing glue code.
+
 * **Standard Tensor Contracts:** `GradientDescentTask` automatically passes `model(inputs)` (or `model(**batch)` when `input_ids` is present) and invokes `loss(logits, targets)` whenever a custom `loss` `_target_` is declared.
 
 ---
@@ -237,5 +257,8 @@ Because `my_org_ml` is installed in the Python environment on every Ray node, **
 
 ## Next Steps
 
-* [**Compose Multi-Stage Workflows**](compose_workflow_from_tasks.md) — Learn how to chain built-in and custom plugin tasks into sequential DAGs with compile-time `TypedDict` contracts.
+* [**Compose Multi-Stage Workflows**](compose_workflow_from_tasks.md) — Learn how to chain built-in and custom plugin tasks into sequential workflow DAGs with compile-time `TypedDict` contracts.
+
+
+
 * [**Define Interface Contracts**](how_to/define_interface_contracts.md) — Deep dive into `TypedDict` return annotations and `pipeline_state` parameter binding.
