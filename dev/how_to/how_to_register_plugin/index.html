@@ -832,7 +832,7 @@
         <li class="md-nav__item">
   <a href="#choosing-the-right-integration-pattern" class="md-nav__link">
     <span class="md-ellipsis">
-      Choosing the Right Integration Pattern
+      Choosing the right integration pattern
     </span>
   </a>
   
@@ -888,14 +888,20 @@
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="How Dynamic Module Naming &amp; Serialization Work Under the Hood">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-write-pure-python-pytorch-researchbespoke_netpy" class="md-nav__link">
+  <a href="#1-write-pure-python-pytorch-tmpresearchbespoke_netpy" class="md-nav__link">
     <span class="md-ellipsis">
-      1. Write Pure Python / PyTorch (research/bespoke_net.py)
+      1. Write Pure Python / PyTorch (tmp/research/bespoke_net.py)
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -906,7 +912,8 @@
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="Notice: Zero imports from distrops required!">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#2-reference-via-distrops_plugin_module_name-in-yaml" class="md-nav__link">
@@ -914,6 +921,11 @@
       2. Reference via distrops_plugin_&lt;module_name&gt;.* in YAML
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2154,7 +2166,7 @@
         <li class="md-nav__item">
   <a href="#choosing-the-right-integration-pattern" class="md-nav__link">
     <span class="md-ellipsis">
-      Choosing the Right Integration Pattern
+      Choosing the right integration pattern
     </span>
   </a>
   
@@ -2210,14 +2222,20 @@
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="How Dynamic Module Naming &amp; Serialization Work Under the Hood">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-write-pure-python-pytorch-researchbespoke_netpy" class="md-nav__link">
+  <a href="#1-write-pure-python-pytorch-tmpresearchbespoke_netpy" class="md-nav__link">
     <span class="md-ellipsis">
-      1. Write Pure Python / PyTorch (research/bespoke_net.py)
+      1. Write Pure Python / PyTorch (tmp/research/bespoke_net.py)
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2228,7 +2246,8 @@
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="Notice: Zero imports from distrops required!">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#2-reference-via-distrops_plugin_module_name-in-yaml" class="md-nav__link">
@@ -2236,6 +2255,11 @@
       2. Reference via distrops_plugin_&lt;module_name&gt;.* in YAML
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2324,19 +2348,19 @@
 
 
 <h1 id="building-distributing-plugins">Building &amp; Distributing Plugins<a class="headerlink" href="#building-distributing-plugins" title="Permanent link">&para;</a></h1>
-<p><code>distrops</code> is engineered around an <strong>open-world extension model</strong>. Rather than forcing researchers and ML engineers to subclass rigid framework trainers or modify core orchestration source code, <code>distrops</code> supports <strong>three progressive levels of integration</strong>—ranging from zero-dependency standalone scripts to registered ecosystem plugins and installable Python packages. None of these require modifying <code>distrops</code> codebase but rather working in your own environment. <code>distrops</code> treats user-authored PyTorch modules, loss functions, data loaders, and multi-stage tasks as first-class plugins resolved dynamically at runtime across the Ray cluster.</p>
+<p><code>distrops</code> is engineered around an <strong>open-world extension model</strong>. Rather than forcing researchers and ML engineers to subclass rigid framework trainers or modify core orchestration source code, <code>distrops</code> supports <strong>three progressive levels of integration</strong>—ranging from zero-dependency standalone scripts to registered ecosystem plugins and installable Python packages. None of these require modifying <code>distrops</code> codebase but rather working in your own environment. <code>distrops</code> treats user-authored PyTorch modules, loss functions, data loaders, general python objects and multi-stage tasks as first-class plugins resolve dynamically at runtime across the Ray cluster.</p>
 <p>In this article, we will demonstrate interfacing plugins with distrops by writing custom models, losses, data loaders, or single tasks across the 3 integration patterns.</p>
 <hr />
 <h2 id="architectural-design-distributed-hydration-without-closure-drift">Architectural Design: Distributed Hydration Without Closure Drift<a class="headerlink" href="#architectural-design-distributed-hydration-without-closure-drift" title="Permanent link">&para;</a></h2>
 <p>In distributed computing frameworks built on Ray, custom user code commonly fails due to <strong>serialization drift</strong> (<code>cloudpickle</code> capturing local closure state) or <strong><code>ModuleNotFoundError</code></strong> when remote worker processes deserialize task definitions on separate nodes.</p>
-<p><code>distrops</code> solves this through a two-phase lifecycle:</p>
+<p><code>distrops</code> solves this through a three-phase lifecycle:</p>
 <ol>
-<li><strong>Deterministic Driver Registration (<code>@registry.register</code>):</strong> Components register themselves into isolated namespaces (<code>tasks</code>, <code>workflows</code>, <code>models</code>, <code>data_loaders</code>) with explicit string identifiers.</li>
+<li><strong>Deterministic Driver Registration (<code>@registry.register</code>):</strong> Components register themselves into isolated namespaces (<code>tasks</code>, <code>workflows</code>, <code>models</code>, <code>data_loaders</code>) define by user.</li>
 <li><strong>Driver Pre-Flight Resolution:</strong> Before allocating cluster resources, <code>PipelineOrchestrator</code> runs <code>load_plugins()</code> and invokes <code>validate_pipeline_dag()</code> to verify all <code>_registry_</code> entries, <code>_target_</code> dot-paths, and task signatures.</li>
 <li><strong>Idempotent Worker Hydration:</strong> Inside every isolated <code>@ray.remote</code> worker process (<code>_execute_isolated_stage</code>), <code>distrops</code> executes <code>load_plugins()</code> prior to symbol resolution. Because every worker hydrates the exact same module paths independently, objects remain stateless, lightweight, and immune to closure-capture bottlenecks.</li>
 </ol>
 <hr />
-<h2 id="choosing-the-right-integration-pattern">Choosing the Right Integration Pattern<a class="headerlink" href="#choosing-the-right-integration-pattern" title="Permanent link">&para;</a></h2>
+<h2 id="choosing-the-right-integration-pattern">Choosing the right integration pattern<a class="headerlink" href="#choosing-the-right-integration-pattern" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -2350,14 +2374,14 @@
 <tr>
 <td style="text-align: left;"><strong>1. Registered Plugin (<code>@registry.register</code>)</strong></td>
 <td style="text-align: left;">Imports <code>registry</code> from <code>distrops</code></td>
-<td style="text-align: left;">Short alias (<code>name: "focal_loss"</code>, <code>_registry_: "workflows"</code>)</td>
+<td style="text-align: left;">Use <code>registry_name</code> argument passed to @registry.register as value to <code>_registry_</code> or can be omited if its same name as parent key. To reference the object, use value passed to <code>name</code> argument in <code>@registry.register</code> Short alias (<code>name: "focal_loss"</code>, <code>_registry_: "workflows"</code>)</td>
 <td style="text-align: left;">Shared team repositories, standardized internal building blocks, and concise YAML configs.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>2. Zero-Dependency Standalone Script</strong></td>
 <td style="text-align: left;"><strong>Zero <code>distrops</code> imports</strong> (100% pure Python / PyTorch)</td>
 <td style="text-align: left;">Dynamic module dot-path (<code>_target_: "distrops_plugin_&lt;name&gt;.MyClass"</code>)</td>
-<td style="text-align: left;">Rapid prototyping, bringing existing research scripts into <code>distrops</code> without modifying code.</td>
+<td style="text-align: left;">Rapid prototyping, bringing your own research scripts into <code>distrops</code> without modifying framework code.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>3. Installable Python Package (<code>.whl</code>)</strong></td>
@@ -2370,7 +2394,11 @@
 <hr />
 <h2 id="pattern-1-registered-plugins-registryregister">Pattern 1: Registered Plugins (<code>@registry.register</code>)<a class="headerlink" href="#pattern-1-registered-plugins-registryregister" title="Permanent link">&para;</a></h2>
 <p>When you want clean, memorable aliases in your YAML manifests—or want to publish reusable components into <code>distrops</code>'s named registries (<code>tasks</code>, <code>workflows</code>, <code>models</code>, <code>data_loaders</code>)—decorate your classes or functions with <code>@registry.register(...)</code> and list the file path or module name under <code>plugins:</code>.</p>
-<h3 id="1-define-register-components-pluginscustom_blockspy">1. Define &amp; Register Components (<code>plugins/custom_blocks.py</code>)<a class="headerlink" href="#1-define-register-components-pluginscustom_blockspy" title="Permanent link">&para;</a></h3>
+<h4 id="1-define-register-components-pluginscustom_blockspy">1. Define &amp; Register Components (<code>plugins/custom_blocks.py</code>)<a class="headerlink" href="#1-define-register-components-pluginscustom_blockspy" title="Permanent link">&para;</a></h4>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Note that, the name chosen by the user to refer to the custom model architecture <code>GatedResidualMLP</code> and the registry to register it in are provided to <code>@registry.register</code> decorater as "gated_residual_mlp" and "models" respectively.</p>
+</div>
 <div class="highlight"><pre><span></span><code>    <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
@@ -2407,7 +2435,15 @@
             <span class="n">pt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">ce_loss</span><span class="p">)</span>
             <span class="k">return</span> <span class="p">(((</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">pt</span><span class="p">)</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">gamma</span><span class="p">)</span> <span class="o">*</span> <span class="n">ce_loss</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 </code></pre></div>
-<h3 id="2-reference-by-short-registry-name-in-yaml">2. Reference by Short Registry Name in YAML<a class="headerlink" href="#2-reference-by-short-registry-name-in-yaml" title="Permanent link">&para;</a></h3>
+<h4 id="2-reference-by-short-registry-name-in-yaml">2. Reference by Short Registry Name in YAML<a class="headerlink" href="#2-reference-by-short-registry-name-in-yaml" title="Permanent link">&para;</a></h4>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Note how the full path to the file containing the custom code ("/mnt/shared/plugins/custom_blocks.py") 
+defining the objects we want to use is passed to 
+<code>plugins</code>, then the registered object is refered to using <code>_target_: "gated_residual_mlp"</code> and the registry to 
+access it from is define with <code>_registry_: "models"</code>. The references made in the configuration file directly corresponds 
+to what is define in the plugins (python module files).</p>
+</div>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
 <div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">plugins</span><span class="p">:</span>
@@ -2442,12 +2478,18 @@
 </div>
 <hr />
 <h2 id="pattern-2-zero-dependency-standalone-scripts-distrops_plugin_">Pattern 2: Zero-Dependency Standalone Scripts (<code>distrops_plugin_*</code>)<a class="headerlink" href="#pattern-2-zero-dependency-standalone-scripts-distrops_plugin_" title="Permanent link">&para;</a></h2>
-<p>If you already have standalone PyTorch models, custom loss functions, or task callables—and <strong>do not want to couple them to <code>distrops</code> imports</strong>—you can load the <code>.py</code> file directly via <code>plugins:</code> without decorating anything.</p>
+<p>If you already have standalone python scripts which may contain objects such as PyTorch models, custom loss functions, or task callables—and <strong>do not want to couple them to <code>distrops</code> imports</strong>—you can load the <code>.py</code> file directly via <code>plugins:</code> <strong>without decorating anything</strong>.</p>
 <h3 id="how-dynamic-module-naming-serialization-work-under-the-hood">How Dynamic Module Naming &amp; Serialization Work Under the Hood<a class="headerlink" href="#how-dynamic-module-naming-serialization-work-under-the-hood" title="Permanent link">&para;</a></h3>
-<p>When <code>load_plugins()</code> loads a local <code>.py</code> file path (for example, <code>/local/research/bespoke_net.py</code>), <code>distrops</code>:
-1. Imports it into <code>sys.modules</code> under a deterministic module namespace prefixed with <strong><code>distrops_plugin_</code></strong> (<code>distrops_plugin_bespoke_net</code>).
-2. Registers the module with <strong><code>ray.cloudpickle.register_pickle_by_value(module)</code></strong>, serializing your classes and functions by value across Ray's object store so remote workers execute them even without shared NFS mounts.</p>
-<h3 id="1-write-pure-python-pytorch-researchbespoke_netpy">1. Write Pure Python / PyTorch (<code>research/bespoke_net.py</code>)<a class="headerlink" href="#1-write-pure-python-pytorch-researchbespoke_netpy" title="Permanent link">&para;</a></h3>
+<p>When <code>load_plugins()</code> loads a local <code>.py</code> file path, <code>distrops</code>:</p>
+<ol>
+<li>
+<p>Imports it into <code>sys.modules</code> under a deterministic module namespace prefixed with <strong><code>distrops_plugin_</code></strong>.</p>
+</li>
+<li>
+<p>Registers the module with <strong><code>ray.cloudpickle.register_pickle_by_value(module)</code></strong>, serializing your classes and functions by value across Ray's object store so remote workers execute them even without shared NFS mounts.</p>
+</li>
+</ol>
+<h4 id="1-write-pure-python-pytorch-tmpresearchbespoke_netpy">1. Write Pure Python / PyTorch (<code>tmp/research/bespoke_net.py</code>)<a class="headerlink" href="#1-write-pure-python-pytorch-tmpresearchbespoke_netpy" title="Permanent link">&para;</a></h4>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <h3 id="notice-zero-imports-from-distrops-required">Notice: Zero imports from <code>distrops</code> required!<a class="headerlink" href="#notice-zero-imports-from-distrops-required" title="Permanent link">&para;</a></h3>
@@ -2464,20 +2506,19 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">fc</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 </code></pre></div>
 </div>
-<h3 id="2-reference-via-distrops_plugin_module_name-in-yaml">2. Reference via <code>distrops_plugin_&lt;module_name&gt;.*</code> in YAML<a class="headerlink" href="#2-reference-via-distrops_plugin_module_name-in-yaml" title="Permanent link">&para;</a></h3>
+<h4 id="2-reference-via-distrops_plugin_module_name-in-yaml">2. Reference via <code>distrops_plugin_&lt;module_name&gt;.*</code> in YAML<a class="headerlink" href="#2-reference-via-distrops_plugin_module_name-in-yaml" title="Permanent link">&para;</a></h4>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Note how the python file path containing the custom model to be use (BespokeClassifier) 
-is listed in plugins. It is then directly reference for use in the configuration model block by declaring its 
-import path as a discovered plugin in distrops <code>_target_: distrops_plugin_bespoke_net.BespokeClassifier</code>.</p>
-<p>So <code>../bespoke_net.py</code> maps to <code>distrops_plugin_bespoke_net</code> as the module 
-then 
-the python object (class, function) can be access with pythonic dot notation.</p>
+<p>Note how the python file full path (tmp/research/bespoke_net.py) containing the custom model to be use (BespokeClassifier) 
+is listed in <code>plugins</code> in the configuration. It is then directly reference for use in the configuration model block by declaring its 
+import path as a discoverable plugin in distrops <code>_target_: distrops_plugin_bespoke_net.BespokeClassifier</code>.</p>
+<p>So <code>../bespoke_net.py</code> maps to <code>distrops_plugin_bespoke_net</code> as the module, 
+then the python object (class, function) which is BespokeClassifier can be access with pythonic dot notation.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
 <div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">plugins</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"./research/bespoke_net.py"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"/tmp/research/bespoke_net.py"</span>
 
 <span class="w">    </span><span class="nt">workflows</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"gradient_descent"</span>
@@ -2502,8 +2543,9 @@ the python object (class, function) can be access with pythonic dot notation.</p
 </div>
 <hr />
 <h2 id="pattern-3-installable-python-packages-whl">Pattern 3: Installable Python Packages (<code>.whl</code>)<a class="headerlink" href="#pattern-3-installable-python-packages-whl" title="Permanent link">&para;</a></h2>
-<p>For production multi-node Ray clusters and versioned team libraries, package your custom models, data loaders, and tasks as a standard installable Python wheel (<code>pip install my-org-ml-extensions</code>).</p>
-<h3 id="1-structure-install-your-extension-package">1. Structure &amp; Install Your Extension Package<a class="headerlink" href="#1-structure-install-your-extension-package" title="Permanent link">&para;</a></h3>
+<p>For production multi-node Ray clusters and versioned team libraries, package your custom ypthon codebase (models, data loaders, and tasks) as a standard installable Python wheel (<code>pip install my-org-ml-extensions</code>).</p>
+<h4 id="1-structure-install-your-extension-package">1. Structure &amp; Install Your Extension Package<a class="headerlink" href="#1-structure-install-your-extension-package" title="Permanent link">&para;</a></h4>
+<p>Any python packaging tools and setup can be use to produce your installable package </p>
 <pre><code>my_org_ml/
 ├── pyproject.toml
 └── src/
@@ -2515,8 +2557,14 @@ the python object (class, function) can be access with pythonic dot notation.</p
 <p>Install the package across your cluster environment:</p>
 <pre><code>pip install my-org-ml-extensions
 </code></pre>
-<h3 id="2-reference-via-standard-import-dot-path-in-yaml">2. Reference via Standard Import Dot-Path in YAML<a class="headerlink" href="#2-reference-via-standard-import-dot-path-in-yaml" title="Permanent link">&para;</a></h3>
-<p>Because <code>my_org_ml</code> is installed in the Python environment on every Ray node, <strong>no <code>plugins:</code> entry or <code>_registry_</code> key is required</strong> (unless you also decorate classes with <code>@registry.register</code> and list <code>"my_org_ml.architectures"</code> under <code>plugins:</code> to expose short aliases):</p>
+<h4 id="2-reference-via-standard-import-dot-path-in-yaml">2. Reference via Standard Import Dot-Path in YAML<a class="headerlink" href="#2-reference-via-standard-import-dot-path-in-yaml" title="Permanent link">&para;</a></h4>
+<p>Because <code>my_org_ml</code> is installed in the Python environment on every Ray node, <strong>no <code>plugins:</code> entry or <code>_registry_</code> key is required</strong> (unless you also decorated objects in it with <code>@registry.register</code> and list <code>"my_org_ml.architectures"</code> under <code>plugins:</code> to expose short aliases):</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Pay close attention to how reference to the object to use in the package is made using 
+<code>_target_: "my_org_ml.architectures.HierarchicalTransformer"</code> and 
+<code>_target_: "my_org_ml.losses.LabelSmoothedFocalLoss"</code></p>
+</div>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
 <div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">workflows</span><span class="p">:</span>
@@ -2546,8 +2594,12 @@ the python object (class, function) can be access with pythonic dot notation.</p
 <hr />
 <h2 id="design-invariants-for-custom-models-losses">Design Invariants for Custom Models &amp; Losses<a class="headerlink" href="#design-invariants-for-custom-models-losses" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Pure Constructor Signatures:</strong> Every parameter declared in <code>__init__</code> (e.g., <code>in_features</code>, <code>gamma</code>) becomes directly configurable—and tunable via <code>_search_space_: true</code>—from YAML without writing glue code.</li>
-<li><strong>Standard Tensor Contracts:</strong> <code>GradientDescentTask</code> automatically passes <code>model(inputs)</code> (or <code>model(**batch)</code> when <code>input_ids</code> is present) and invokes <code>loss(logits, targets)</code> whenever a custom <code>loss</code> <code>_target_</code> is declared.</li>
+<li>
+<p><strong>Pure Constructor Signatures:</strong> Every parameter declared in <code>__init__</code> (e.g., <code>in_features</code>, <code>gamma</code>) becomes directly configurable and tunable via <code>_search_space_: true</code> from YAML without writing glue code.</p>
+</li>
+<li>
+<p><strong>Standard Tensor Contracts:</strong> <code>GradientDescentTask</code> automatically passes <code>model(inputs)</code> (or <code>model(**batch)</code> when <code>input_ids</code> is present) and invokes <code>loss(logits, targets)</code> whenever a custom <code>loss</code> <code>_target_</code> is declared.</p>
+</li>
 </ul>
 <hr />
 <h2 id="production-packaging-best-practices">Production Packaging Best Practices<a class="headerlink" href="#production-packaging-best-practices" title="Permanent link">&para;</a></h2>
@@ -2556,8 +2608,12 @@ the python object (class, function) can be access with pythonic dot notation.</p
 </ul>
 <h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../compose_workflow_from_tasks/"><strong>Compose Multi-Stage Workflows</strong></a> — Learn how to chain built-in and custom plugin tasks into sequential DAGs with compile-time <code>TypedDict</code> contracts.</li>
-<li><a href="how_to/define_interface_contracts.md"><strong>Define Interface Contracts</strong></a> — Deep dive into <code>TypedDict</code> return annotations and <code>pipeline_state</code> parameter binding.</li>
+<li>
+<p><a href="../compose_workflow_from_tasks/"><strong>Compose Multi-Stage Workflows</strong></a> — Learn how to chain built-in and custom plugin tasks into sequential workflow DAGs with compile-time <code>TypedDict</code> contracts.</p>
+</li>
+<li>
+<p><a href="how_to/define_interface_contracts.md"><strong>Define Interface Contracts</strong></a> — Deep dive into <code>TypedDict</code> return annotations and <code>pipeline_state</code> parameter binding.</p>
+</li>
 </ul>
 
 
