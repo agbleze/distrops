@@ -257,8 +257,8 @@ Because `my_org_ml` is installed in the Python environment on every Ray node, **
 
 ## Next Steps
 
-* [**Compose Multi-Stage Workflows**](compose_workflow_from_tasks.md) — Learn how to chain built-in and custom plugin tasks into sequential workflow DAGs with compile-time `TypedDict` contracts.
+* [**Compose Multi-Stage Workflows**](../how_to/compose_workflow_from_tasks.md) — Learn how to chain built-in and custom plugin tasks into sequential workflow DAGs with compile-time `TypedDict` contracts.
 
 
 
-* [**Define Interface Contracts**](how_to/define_interface_contracts.md) — Deep dive into `TypedDict` return annotations and `pipeline_state` parameter binding.
+* [**Define Interface Contracts**](../how_to/define_interface_contracts.md) — Deep dive into `TypedDict` return annotations and `pipeline_state` parameter binding.
