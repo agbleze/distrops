@@ -1,6 +1,6 @@
-# Defining Stage Interface Contracts (`TypedDict`)
+# Defining Stage Interface Contracts
 
-`distrops` composes multi-stage workflow without brittle string interpolation templates (`${stages.0.*}`). Instead, stages declare explicit **compile-time interface contracts** using Python's `TypedDict` and standard `__call__` parameter signatures and by this, enables smooth and implicit wiring of independent tasks without requiring explicite declaration on upstream task output as input in downstream tasks `params` in configuration. Because the output of upstream task is feed directly to match input of downstream, the output data format is expected to be one that can be unpack to match it hence Python's `TypedDict` is preferred.
+`distrops` composes multi-stage workflow without brittle string interpolation templates (`${stages.0.*}`). Instead, stages declare explicit **interface contracts** using Python's `TypedDict` and standard `__call__` parameter signatures and by this, enable smooth and implicit wiring of independent tasks without requiring explicite declaration of upstream task output as input in downstream tasks `params` in configuration. Because the output of upstream task is feed directly to match input of downstream, the output data format is expected to be one that can be unpack to match it hence Python's `TypedDict` is preferred.
 
 An upstream task that does not return any output and returns `None` for that matter does not feed downstream task with input. It is also possible for just directly declare the paths that an upstream task persisted its result to in the configuration of the downstream task if the upstream task does not return the values, though this is not encourage.
 
@@ -12,7 +12,7 @@ An upstream task that does not return any output and returns `None` for that mat
 
 2. **State Propagation:** At runtime, `PipelineOrchestrator` merges each stage's output into `pipeline_state` and binds matching keys directly into downstream tasks' `__call__` arguments by parameter name.
 
-3. **Pre-Flight Graph Audit:** Before starting workflow and claiming cluster resources, `distrops` statically walks `workflows:` from Stage `0` to `N` and verifies that every required parameter of every stage is satisfied either by YAML `params:` or by an upstream stage's `TypedDict` output — raising a `PipelineValidationError` immediately if any required key is missing.
+3. **Pre-Flight Graph Audit:** Before starting workflow and claiming cluster resources, `distrops` statically walks `workflows:` from Stage `0` to `N` and verifies that every required parameter of every stage is satisfied either by configuration `params:` or by an upstream stage's output — raising a `PipelineValidationError` immediately if any required key is missing.
 
 ---
 
@@ -27,8 +27,8 @@ An upstream task that does not return any output and returns `None` for that mat
 
 ## Authoring Custom Stage Contracts
 
-The example below is a snippet to show how define a task to return type that be inspected and validated as well as feed to a downstream task. 
-We simply define the output schema and annotate the main callable magic method with it.
+The example below is a snippet to show how to define a task with return type annotation that can be inspected and validated as well as feed to a downstream task. 
+We simply define the output schema and annotate the callable magic method of the task with it.
 
 ```python
     from typing import TypedDict
@@ -47,10 +47,12 @@ We simply define the output schema and annotate the main callable magic method w
             }
 ```
 
-*(See [Composing Multi-Stage Workflow from Tasks](/how_to/compose_workflow_from_tasks.md) for real use case example where FeatureStageOutput is use to annotate StandardizeTabularTask task as an upstream task to gradient_descent task.*) 
+*(See [Composing Multi-Stage Workflow from Tasks](../how_to/compose_workflow_from_tasks.md) for real use case example where FeatureStageOutput is use to annotate StandardizeTabularTask task as an upstream task to gradient_descent downstream task.*) 
 
 ### Validation Rules & Precedence
 
-* **YAML Overrides Upstream State:** Any parameter explicitly declared in a stage's YAML `params:` block takes precedence over keys of the same name in `pipeline_state`.
-* **Default Arguments Are Optional:** Parameters with default values in `__call__` (such as `epochs: int = 3` or `checkpoint_dir`) pass pre-flight validation even when omitted from both YAML and upstream `TypedDict` outputs.
-* **Missing Return Annotation:** If a custom task omits a `TypedDict` return annotation, downstream stages cannot rely on implicit `pipeline_state` keys from it and must declare their inputs explicitly in YAML `params:`.
+* **YAML Overrides Upstream State:** Any parameter explicitly declared in a stage's YAML `params:` block takes precedence over keys of the same name injected from output of upstream task.
+
+* **Default Arguments Are Optional:** Parameters with default values in callable object pass pre-flight validation even when omitted from both YAML and upstream outputs.
+
+* **Missing Return Annotation:** If a custom task omits a return annotation, downstream stages cannot rely on implicit output keys from it and must declare their inputs explicitly in YAML `params:`.
