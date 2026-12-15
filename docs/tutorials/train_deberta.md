@@ -8,7 +8,7 @@ The workflow will be composed using only standard builtin tasks in distrops with
 
 You will configure:
 
-1. **`prepare_huggingface_data` task in Stage 0:** Is a data access and preprocessing task with CPU-bound tokenization that will be use to downloads `PolyAI/banking77`, tokenizes text with `microsoft/deberta-v3-small`, and atomically writes `train.parquet` and `test.parquet` to storage via a deterministic idempotent singleton coordinator. 
+1. **`prepare_huggingface_data` task in Stage 0:** Is a data access and preprocessing task with CPU-bound tokenization that will be use to downloads `legacy-datasets/banking77`, tokenizes text with `microsoft/deberta-v3-small`, and atomically writes `train.parquet` and `test.parquet` to storage via a deterministic idempotent singleton coordinator. 
 
 2. **`gradient_descent` task in Stage 1:** runs a machine learning training based on deep learning gradient descent. It handles the composition of the building blocks to produce the right mechanism for successful training internally. Using GPU-accelerated training, this stage automatically receives `train_data_path` and `test_data_path` from Stage 0 `prepare_huggingface_data` task, streams batches, train, optimize and save best model. We will fine-tune `DeBERTa-v3-small` with `AdamW` and a linear warmup learning rate schedule and persists `best_model.pt`.
 
@@ -57,7 +57,7 @@ Create **`/tmp/deberta_tutorial/deberta_train.yml`**:
           cpu: 4
           gpu: 0.0
         params:
-          dataset_name: "PolyAI/banking77"
+          dataset_name: "legacy-datasets/banking77"
           pretrained_model_name_or_path: "microsoft/deberta-v3-small"
           output_dir: "/tmp/deberta_tutorial/processed_banking77"
           max_length: 128
@@ -113,7 +113,7 @@ Launch the single-run training pipeline from your terminal:
 
 2. **Just-In-Time Resource Allocation:** Only reserves GPU resources after the dependent task is successfully completed and satisfied interface requirement promised to scheduled task.
 
-     **Stage 0 Execution:** Allocates `4 CPU, 0.0 GPU`, tokenizes `PolyAI/banking77` into `train.parquet` and `test.parquet`, and frees the CPU worker.
+     **Stage 0 Execution:** Allocates `4 CPU, 0.0 GPU`, tokenizes `legacy-datasets/banking77` into `train.parquet` and `test.parquet`, and frees the CPU worker.
 
     **Stage 1 Execution:** Allocates `2 CPU, 0.5 GPU` to `gradient_descent` task and undertake **Checkpoint Persistence:** - whenever `eval_loss` improves at the end of an epoch, `GradientDescentTask` writes `best_model.pt` to `/tmp/deberta_tutorial/ray_results/deberta_banking77_baseline/checkpoints/_<run_id>/best_model.pt`. 
 
