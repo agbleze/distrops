@@ -339,7 +339,7 @@
       </p>
 
       <div class="distrops-cta-actions">
-        <a href="{{ 'concepts/why_distrops/' | url }}" class="distrops-pill distrops-pill--primary">
+        <a href="{{ 'tutorials/getting_started/' | url }}" class="distrops-pill distrops-pill--primary">
           Get started
         </a>
         <a href="{{ 'how_to/how_to_register_plugin/' | url }}" class="distrops-pill distrops-pill--secondary">
@@ -415,7 +415,7 @@
 
   <div class="distrops-tasks-grid">
     <!-- Tutorial Card 1: Train DeBERTa with distrops -->
-    <a class="distrops-task-card" href="{{ 'tutorials/train_hf_model/' | url }}">
+    <a class="distrops-task-card" href="{{ 'tutorials/train_deberta/' | url }}">
       <div class="distrops-task-media">
         <img
           src="{{ 'assets/deberta_tutorial_card.png' | url }}"
@@ -435,7 +435,7 @@
     </a>
 
     <!-- Tutorial Card 2: Build a multi-stage HPO workflow -->
-    <a class="distrops-task-card" href="{{ 'tutorials/train_tree_model/' | url }}">
+    <a class="distrops-task-card" href="{{ 'tutorials/hpo_deberta/' | url }}">
       <div class="distrops-task-media">
         <img
           src="{{ 'assets/hpo_workflow_card.png' | url }}"
@@ -483,7 +483,7 @@
         />
       </div>
       <div class="distrops-task-body">
-        <h4>Hugging Face data preprocessing</h4>
+        <h4>Hugging Face LLM data preprocessing</h4>
         <p>Access datasets and configure preprocessing and tokenization through YAML.</p>
       </div>
     </a>
@@ -536,7 +536,7 @@
 
           <!-- Ecosystem objects -->
           <div class="responsive-grid">
-            <a class="card-wrapper" href="{{ 'configuration/dynamic_resource/' | url }}">
+            <a class="card-wrapper" href="{{ 'configuration/declaring_objects/' | url }}">
               <div class="card">
                 <div class="logo">
                   <span class="twemoji">
@@ -553,7 +553,7 @@
             </a>
 
             <!-- Configuration-driven -->
-            <a class="card-wrapper" href="{{ 'configuration/configuration/' | url }}">
+            <a class="card-wrapper" href="{{ 'configuration/config_schema_and_reference/' | url }}">
               <div class="card">
                 <div class="logo">
                   <span class="twemoji">
@@ -823,7 +823,7 @@
         <ul>
           <li><a href="{{ 'concepts/why_distrops/' | url }}">Why distrops</a></li>
           <li><a href="{{ 'concepts/registry/' | url }}">Registry</a></li>
-          <li><a href="{{ 'configuration/' | url }}">Configuration</a></li>
+          <li><a href="{{ 'configuration/config_schema_and_reference/' | url }}">Configuration</a></li>
           <li><a href="{{ 'architecture/' | url }}">Architecture</a></li>
         </ul>
       </div>
@@ -832,8 +832,8 @@
       <div class="distrops-footer-col">
         <h4>Guides &amp; API</h4>
         <ul>
-          <li><a href="{{ 'tutorials/train_hf_model/' | url }}">Train HF Model</a></li>
-          <li><a href="{{ 'tutorials/train_tree_model/' | url }}">Train Classical ML</a></li>
+          <li><a href="{{ 'tutorials/train_deberta/' | url }}">Train HF LLM Model</a></li>
+          <li><a href="{{ 'tutorials/hpo_deberta/' | url }}">Hyperparameter Optimization</a></li>
           <li><a href="{{ 'how_to/how_to_register_plugin/' | url }}">Register a Plugin</a></li>
           <li><a href="{{ 'api/' | url }}">API Reference</a></li>
         </ul>
