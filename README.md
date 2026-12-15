@@ -73,7 +73,7 @@ The distributed machine learning ecosystem often forces engineering teams to cho
 ### Installation
 ```bash
 # Clone the core framework
-git clone https://github.com.git
+git clone https://github.com/agbleze/distrops.git
 cd distrops
 
 # Install standard base package
