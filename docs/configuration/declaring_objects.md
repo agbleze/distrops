@@ -96,7 +96,7 @@ workflows:
   - name: "prepare_huggingface_data"
     _registry_: "tasks"
     params:
-      dataset_name: "PolyAI/banking77"
+      dataset_name: "legacy-datasets/banking77"
       pretrained_model_name_or_path: "microsoft/deberta-v3-small"
       output_dir: "/mnt/shared/processed_data"
       # Stage 0 tunable parameter
@@ -181,7 +181,7 @@ workflows:
   - name: "prepare_huggingface_data"
     _registry_: "tasks"
     params:
-      dataset_name: "PolyAI/banking77"
+      dataset_name: "legacy-datasets/banking77"
       pretrained_model_name_or_path: "microsoft/deberta-v3-small"
       max_length: 128
       output_dir: "/mnt/shared/processed_data"
@@ -224,4 +224,4 @@ Before allocating any cluster resources, `validate_pipeline_dag()` inspects Stag
 ## Next Steps
 
 * [**Resource & Placement Sizing**](dynamic_resource.md) — Learn how `trial_cpu`/`trial_gpu` budgets govern concurrent HPO trials and stage resource allocations.
-* [**Build Your First Plugin**](../custom_plugins.md) — Register your own custom PyTorch models, losses, and tasks with `@registry.register`.
+* [**Build Your First Plugin**](../how_to/how_to_register_plugin.md) — Register your own custom PyTorch models, losses, and tasks with `@registry.register`.

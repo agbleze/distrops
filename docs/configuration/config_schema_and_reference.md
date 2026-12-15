@@ -125,7 +125,7 @@ workflows:
       cpu: 4
       gpu: 0.0
     params:
-      dataset_name: "PolyAI/banking77"
+      dataset_name: "legacy-datasets/banking77"
       pretrained_model_name_or_path: "microsoft/deberta-v3-small"
       max_length: 128
       output_dir: "/mnt/shared/processed_data"

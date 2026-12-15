@@ -28,7 +28,7 @@ workflows:
       cpu: 4       # Uses CPU cores only; leaves GPU free
       gpu: 0.0
     params:
-      dataset_name: "PolyAI/banking77"
+      dataset_name: "legacy-datasets/banking77"
       pretrained_model_name_or_path: "microsoft/deberta-v3-small"
       output_dir: "/mnt/shared/processed_data"
 
@@ -68,5 +68,5 @@ workflows:
 
 ## Next Steps
 
-* [**Build Your First Plugin**](../custom_plugins.md) — Register custom PyTorch models, losses, and multi-stage tasks with `@registry.register`.
+* [**Build Your First Plugin**](../how_to/how_to_register_plugin.md) — Register custom PyTorch models, losses, and multi-stage tasks with `@registry.register`.
 * [**Idempotent Distributed Workflow**](../concepts/idempotent_distributed_workflow.md) — Learn how `_DatasetPrepCoordinator` prevents duplicate dataset preprocessing across concurrent trials.
