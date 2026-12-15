@@ -13,6 +13,10 @@
         <link rel="canonical" href="https://github.io/agbleze/distrops/dev/tutorials/train_deberta/">
       
       
+        <link rel="prev" href="../hf_llm_data_preprocess/">
+      
+      
+        <link rel="next" href="../hpo_deberta/">
       
       
       <link rel="icon" href="../../assets/logo/logo.svg">
@@ -20,7 +24,7 @@
     
     
       
-        <title>Tutorial: Fine-Tuning DeBERTa with distrops - distrops</title>
+        <title>LLM Model training workflow - distrops</title>
       
     
     
@@ -117,7 +121,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Tutorial: Fine-Tuning DeBERTa with distrops
+              LLM Model training workflow
             
           </span>
         </div>
@@ -247,18 +251,13 @@
   
   
   
-  
     
-    
-      
-  
-  
   
   
     
     
-      <li class="md-tabs__item">
-        <a href="../../concepts/why_distrops/" class="md-tabs__link">
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../getting_started/" class="md-tabs__link">
           
   
   
@@ -266,9 +265,6 @@
 
         </a>
       </li>
-    
-  
-
     
   
 
@@ -363,24 +359,29 @@
       
   
   
+    
   
   
+  
     
     
     
     
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
             
   
   
@@ -393,12 +394,35 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             User Guide
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Getting started
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -418,10 +442,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
         
           
-          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
             
   
   
@@ -434,8 +458,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
             <span class="md-nav__icon md-icon"></span>
             Concepts
           </label>
@@ -505,10 +529,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
         
           
-          <label class="md-nav__link" for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
             
   
   
@@ -521,8 +545,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_1_3">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_3">
             <span class="md-nav__icon md-icon"></span>
             Configuration
           </label>
@@ -617,6 +641,8 @@
                 
   
   
+    
+  
   
   
     
@@ -627,14 +653,14 @@
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
         
           
-          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
             
   
   
@@ -647,8 +673,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3">
             <span class="md-nav__icon md-icon"></span>
             Tutorials
           </label>
@@ -661,12 +687,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../train_hf_model/" class="md-nav__link">
+      <a href="../hf_llm_data_preprocess/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Train model
+    How to use LLM Data Preprocess Task
     
   </span>
   
@@ -681,15 +707,158 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../train_tree_model/" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    LLM Model training workflow
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
-    Train Classical ML - SKLearn
+    LLM Model training workflow
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      Prerequisites
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-understand-the-two-stage-pipeline-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1: Understand the Two-Stage Pipeline Architecture
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-declare-the-training-manifest-deberta_trainyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 2: Declare the Training Manifest (deberta_train.yml)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-validate-launch-the-training-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3: Validate &amp; Launch the Training Pipeline
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3: Validate &amp; Launch the Training Pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#execution-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      Execution Lifecycle
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-monitor-scalar-curves-in-tensorboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 4: Monitor Scalar Curves in TensorBoard
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-load-the-fine-tuned-checkpoint-for-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 4: Load the Fine-Tuned Checkpoint for Inference
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      Next Steps
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hpo_deberta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Asynchronouous Hyperparameter Optimization
     
   </span>
   
@@ -726,10 +895,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
         
           
-          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
             
   
   
@@ -742,8 +911,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
             <span class="md-nav__icon md-icon"></span>
             How to
           </label>
@@ -779,58 +948,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/prune_disk_space_during_experiments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Prune live experiment disk space
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/define_partial_objects_in_configuration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Define Partial Objects
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../how_to/compose_workflow_from_tasks/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     Compose Workflow from Tasks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how_to/define_interface_contracts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Define Interface Contracts
     
   </span>
   
@@ -890,10 +1036,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
         
           
-          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
             
   
   
@@ -906,8 +1052,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
             <span class="md-nav__icon md-icon"></span>
             API Reference
           </label>
@@ -931,10 +1077,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6_1" >
         
           
-          <label class="md-nav__link" for="__nav_2_5_1" id="__nav_2_5_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_6_1" id="__nav_2_6_1_label" tabindex="0">
             
   
   
@@ -947,8 +1093,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_5_1">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6_1">
             <span class="md-nav__icon md-icon"></span>
             callbacks
           </label>
@@ -1003,10 +1149,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_2_5_2" id="__nav_2_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_6_2" id="__nav_2_6_2_label" tabindex="0">
             
   
   
@@ -1019,8 +1165,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_5_2">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6_2">
             <span class="md-nav__icon md-icon"></span>
             core
           </label>
@@ -1144,10 +1290,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_2_5_3" id="__nav_2_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_6_3" id="__nav_2_6_3_label" tabindex="0">
             
   
   
@@ -1160,8 +1306,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_5_3">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6_3">
             <span class="md-nav__icon md-icon"></span>
             driver
           </label>
@@ -1216,10 +1362,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6_4" >
         
           
-          <label class="md-nav__link" for="__nav_2_5_4" id="__nav_2_5_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_6_4" id="__nav_2_6_4_label" tabindex="0">
             
   
   
@@ -1232,8 +1378,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_5_4">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6_4">
             <span class="md-nav__icon md-icon"></span>
             orchestrator
           </label>
@@ -1334,10 +1480,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6_5" >
         
           
-          <label class="md-nav__link" for="__nav_2_5_5" id="__nav_2_5_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_6_5" id="__nav_2_6_5_label" tabindex="0">
             
   
   
@@ -1350,8 +1496,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_5_5">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6_5">
             <span class="md-nav__icon md-icon"></span>
             plugin
           </label>
@@ -1406,10 +1552,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6_6" >
         
           
-          <label class="md-nav__link" for="__nav_2_5_6" id="__nav_2_5_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_6_6" id="__nav_2_6_6_label" tabindex="0">
             
   
   
@@ -1422,8 +1568,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_5_6">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6_6">
             <span class="md-nav__icon md-icon"></span>
             registry
           </label>
@@ -1524,10 +1670,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6_7" >
         
           
-          <label class="md-nav__link" for="__nav_2_5_7" id="__nav_2_5_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_6_7" id="__nav_2_6_7_label" tabindex="0">
             
   
   
@@ -1540,8 +1686,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_5_7">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6_7">
             <span class="md-nav__icon md-icon"></span>
             task
           </label>
@@ -1688,10 +1834,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6_8" >
         
           
-          <label class="md-nav__link" for="__nav_2_5_8" id="__nav_2_5_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_6_8" id="__nav_2_6_8_label" tabindex="0">
             
   
   
@@ -1704,8 +1850,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_5_8">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6_8">
             <span class="md-nav__icon md-icon"></span>
             utils
           </label>
@@ -2027,7 +2173,7 @@
 <p>You will configure:</p>
 <ol>
 <li>
-<p><strong><code>prepare_huggingface_data</code> task in Stage 0:</strong> Is a data access and preprocessing task with CPU-bound tokenization that will be use to downloads <code>PolyAI/banking77</code>, tokenizes text with <code>microsoft/deberta-v3-small</code>, and atomically writes <code>train.parquet</code> and <code>test.parquet</code> to storage via a deterministic idempotent singleton coordinator. </p>
+<p><strong><code>prepare_huggingface_data</code> task in Stage 0:</strong> Is a data access and preprocessing task with CPU-bound tokenization that will be use to downloads <code>legacy-datasets/banking77</code>, tokenizes text with <code>microsoft/deberta-v3-small</code>, and atomically writes <code>train.parquet</code> and <code>test.parquet</code> to storage via a deterministic idempotent singleton coordinator. </p>
 </li>
 <li>
 <p><strong><code>gradient_descent</code> task in Stage 1:</strong> runs a machine learning training based on deep learning gradient descent. It handles the composition of the building blocks to produce the right mechanism for successful training internally. Using GPU-accelerated training, this stage automatically receives <code>train_data_path</code> and <code>test_data_path</code> from Stage 0 <code>prepare_huggingface_data</code> task, streams batches, train, optimize and save best model. We will fine-tune <code>DeBERTa-v3-small</code> with <code>AdamW</code> and a linear warmup learning rate schedule and persists <code>best_model.pt</code>.</p>
@@ -2078,7 +2224,7 @@
 <span class="w">          </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
 <span class="w">          </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">        </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">dataset_name</span><span class="p">:</span><span class="w"> </span><span class="s">"PolyAI/banking77"</span>
+<span class="w">          </span><span class="nt">dataset_name</span><span class="p">:</span><span class="w"> </span><span class="s">"legacy-datasets/banking77"</span>
 <span class="w">          </span><span class="nt">pretrained_model_name_or_path</span><span class="p">:</span><span class="w"> </span><span class="s">"microsoft/deberta-v3-small"</span>
 <span class="w">          </span><span class="nt">output_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/tmp/deberta_tutorial/processed_banking77"</span>
 <span class="w">          </span><span class="nt">max_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">128</span>
@@ -2137,7 +2283,7 @@
 </li>
 <li>
 <p><strong>Just-In-Time Resource Allocation:</strong> Only reserves GPU resources after the dependent task is successfully completed and satisfied interface requirement promised to scheduled task.</p>
-<p><strong>Stage 0 Execution:</strong> Allocates <code>4 CPU, 0.0 GPU</code>, tokenizes <code>PolyAI/banking77</code> into <code>train.parquet</code> and <code>test.parquet</code>, and frees the CPU worker.</p>
+<p><strong>Stage 0 Execution:</strong> Allocates <code>4 CPU, 0.0 GPU</code>, tokenizes <code>legacy-datasets/banking77</code> into <code>train.parquet</code> and <code>test.parquet</code>, and frees the CPU worker.</p>
 <p><strong>Stage 1 Execution:</strong> Allocates <code>2 CPU, 0.5 GPU</code> to <code>gradient_descent</code> task and undertake <strong>Checkpoint Persistence:</strong> - whenever <code>eval_loss</code> improves at the end of an epoch, <code>GradientDescentTask</code> writes <code>best_model.pt</code> to <code>/tmp/deberta_tutorial/ray_results/deberta_banking77_baseline/checkpoints/_&lt;run_id&gt;/best_model.pt</code>. </p>
 </li>
 </ol>
@@ -2167,8 +2313,8 @@
 <hr />
 <h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="distributed_hpo.md"><strong>Distributed Hyperparameter Optimization</strong></a> — Promote this exact <code>DeBERTa</code> pipeline into an asynchronous Optuna + ASHA hyperparameter sweep with live checkpoint pruning.</li>
-<li><a href="../../concepts/idempotent_distributed_workflow/"><strong>Idempotent Distributed Workflows</strong></a> — Learn how <code>_DatasetPrepCoordinator</code> prevents concurrent HPO trials from duplicating Stage 0 tokenization.</li>
+<li><a href="../hpo_deberta/"><strong>Distributed Hyperparameter Optimization</strong></a> — Promote this exact <code>DeBERTa</code> pipeline into an asynchronous Optuna + ASHA hyperparameter sweep with live checkpoint pruning.</li>
+<li><a href="../hf_llm_data_preprocess/"><strong>Idempotent Distributed Workflows</strong></a> — Learn how <code>prepare_huggingface_data</code> task prevents concurrent HPO trials from duplicating Stage 0 tokenization.</li>
 </ul>
 
 
