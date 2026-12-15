@@ -89,6 +89,7 @@ extra:
 nav:
   - Overview: index.md
   - "User Guide":
+    - Getting started: tutorials/getting_started.md
     - Concepts:
       - Why distrops: concepts/why_distrops.md
       - Registry: concepts/registry.md
@@ -97,13 +98,15 @@ nav:
         - Declaring configuration object: configuration/declaring_objects.md
         - Configure Resource & Placement Sizing: configuration/dynamic_resource.md
     - Tutorials:
-      - "Train model": tutorials/train_hf_model.md
-      - "Train Classical ML - SKLearn": tutorials/train_tree_model.md
+      - "How to use LLM Data Preprocess Task": tutorials/hf_llm_data_preprocess.md
+      - "LLM Model training workflow": tutorials/train_deberta.md
+      - "Asynchronouous Hyperparameter Optimization": tutorials/hpo_deberta.md
     - How to: 
       - Build and distribute Plugins: how_to/how_to_register_plugin.md
-      - Prune live experiment disk space: how_to/prune_disk_space_during_experiments.md
-      - Define Partial Objects: how_to/define_partial_objects_in_configuration.md
+      #- Prune live experiment disk space: how_to/prune_disk_space_during_experiments.md
+      #- Define Partial Objects: how_to/define_partial_objects_in_configuration.md
       - Compose Workflow from Tasks: how_to/compose_workflow_from_tasks.md
+      - Define Interface Contracts: how_to/define_interface_contracts.md
     - Custom Plugins: plugins.md
     - API Reference: reference/
   - Developer Notes:
