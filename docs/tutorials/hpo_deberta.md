@@ -78,7 +78,7 @@ Create **`/tmp/deberta_tutorial/deberta_hpo.yml`**:
               cpu: 4
               gpu: 0.0
             params:
-              dataset_name: "PolyAI/banking77"
+              dataset_name: "legacy-datasets/banking77"
               pretrained_model_name_or_path: "microsoft/deberta-v3-small"
               output_dir: "/tmp/deberta_tutorial/processed_banking77"
               max_length: 128
