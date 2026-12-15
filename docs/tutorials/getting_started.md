@@ -222,6 +222,6 @@ tensorboard --logdir /tmp/quickstart_demo/ray_results --host 0.0.0.0 --port 6006
 
 Now that your environment is verified, explore the core workflows and extension points:
 
-* [**Build Your First Plugin**](custom_plugins.md) — Register custom PyTorch models, loss functions, and multi-stage tasks with `@registry.register`.
-* [**Configuration Reference**](configuration/index.md) — Deep dive into `_target_`, `_partial_`, `_search_space_`, and fractional GPU placement.
-* [**Train DeBERTa with distrops**](tutorials/train_deberta.md) — Run an end-to-end Hugging Face NLP preprocessing and fine-tuning pipeline.
+* [**Build Your First Plugin**](../how_to/how_to_register_plugin.md) — Register custom PyTorch models, loss functions, and multi-stage tasks with `@registry.register`.
+* [**Configuration Reference**](../configuration/config_schema_and_reference.md) — Deep dive into `_target_`, `_partial_`, `_search_space_`, and fractional GPU placement.
+* [**Train DeBERTa with distrops**](../tutorials/train_deberta.md) — Run an end-to-end Hugging Face NLP preprocessing and fine-tuning pipeline.
