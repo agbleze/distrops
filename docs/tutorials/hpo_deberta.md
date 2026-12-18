@@ -165,9 +165,3 @@ Launch TensorBoard against `storage_path` to inspect parallel coordinate plots, 
 
 Open `http://localhost:6006` and switch to the **HPARAMS** tab to compare `(batch_size, lr, weight_decay)` against `ray/tune/eval_loss` and `ray/tune/eval_accuracy`.
 
----
-
-## Next Steps
-
-* [**Train Classical ML Models**](classical_ml.md) — Apply `distrops` to non-deep-learning tabular workflows (`scikit-learn` / ensemble estimators).
-* [**Idempotent Distributed Workflows**](../concepts/idempotent_distributed_workflow.md) — Explore the internal concurrency design of `_DatasetPrepCoordinator` and Ray Placement Groups.
