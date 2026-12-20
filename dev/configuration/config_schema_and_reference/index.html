@@ -2186,7 +2186,7 @@ registered into distrops registry with <code>@registry.register(...)</code> defi
 <h2 id="2-infrastructure">2. <code>infrastructure</code><a class="headerlink" href="#2-infrastructure" title="Permanent link">&para;</a></h2>
 <p>Defines experiment storage locations (local paths or cloud URIs such as <code>s3://</code> and <code>gs://</code>) and per-trial Ray Placement Group resource budgets.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">infrastructure</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">storage_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/mnt/shared/ray_results"</span>
+<span class="w">  </span><span class="nt">storage_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/tmp/shared/ray_results"</span>
 <span class="w">  </span><span class="nt">experiment_name</span><span class="p">:</span><span class="w"> </span><span class="s">"deberta_banking77_sweep"</span>
 <span class="w">  </span><span class="nt">trial_cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
 <span class="w">  </span><span class="nt">trial_gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
