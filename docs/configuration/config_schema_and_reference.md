@@ -50,7 +50,7 @@ Defines experiment storage locations (local paths or cloud URIs such as `s3://` 
 
 ```yaml
 infrastructure:
-  storage_path: "/mnt/shared/ray_results"
+  storage_path: "/tmp/shared/ray_results"
   experiment_name: "deberta_banking77_sweep"
   trial_cpu: 4
   trial_gpu: 0.5
