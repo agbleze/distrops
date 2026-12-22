@@ -141,4 +141,4 @@ At the end of every epoch, `gradient_descent` task:
 
 ## Next Steps
 
-* [**Declaraing configuration object**](../configuration/declaring_objects.md) — Deep dive into `_target_`, `_partial_`, `_search_space_`.
+* [**Declaring configuration object**](../configuration/declaring_objects.md) — Deep dive into `_target_`, `_partial_`, `_search_space_`.
