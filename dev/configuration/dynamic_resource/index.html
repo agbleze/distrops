@@ -686,6 +686,30 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#global-storage-resource-management-keep_best_trial_only" class="md-nav__link">
+    <span class="md-ellipsis">
+      Global Storage Resource Management (keep_best_trial_only)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Global Storage Resource Management (keep_best_trial_only)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#critical-scheduling-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      Critical Scheduling Rules
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next-steps" class="md-nav__link">
     <span class="md-ellipsis">
       Next Steps
@@ -2057,6 +2081,30 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#global-storage-resource-management-keep_best_trial_only" class="md-nav__link">
+    <span class="md-ellipsis">
+      Global Storage Resource Management (keep_best_trial_only)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Global Storage Resource Management (keep_best_trial_only)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#critical-scheduling-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      Critical Scheduling Rules
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next-steps" class="md-nav__link">
     <span class="md-ellipsis">
       Next Steps
@@ -2087,13 +2135,13 @@
 <h1 id="resource-placement-sizing">Resource &amp; Placement Sizing<a class="headerlink" href="#resource-placement-sizing" title="Permanent link">&para;</a></h1>
 <p>Different tasks may require different resource needs and this is considered in the design of distrops.
 Example a preprocessing tasks may not require GPU but CPU of amounts different from other tasks. </p>
-<p><code>distrops</code> isolates each pipeline stage inside its own Ray worker process with explicit CPU and GPU bounds while grouping all stages of a Hyperparameter Optimization (HPO) trial into a single <strong>Ray Placement Group</strong>. This prevents GPU out-of-memory (OOM) collisions, eliminates VRAM leaks between stages, and enables fractional GPU packing across concurrent trials.</p>
+<p><code>distrops</code> enforces <strong>explicit compute and storage boundaries</strong> and isolates each pipeline stage inside its own Ray worker process with explicit CPU and GPU bounds while grouping all stages of a Hyperparameter Optimization (HPO) trial into a single <strong>Ray Placement Group</strong>. This prevents GPU out-of-memory (OOM) collisions, eliminates VRAM leaks between stages, enables fractional GPU packing across concurrent trials and keeps disk/object storage strictly bounded.</p>
 <hr />
 <h2 id="how-trial-budgets-stage-resources-interact">How Trial Budgets &amp; Stage Resources Interact<a class="headerlink" href="#how-trial-budgets-stage-resources-interact" title="Permanent link">&para;</a></h2>
 <p>In <code>distrops</code>, resource allocation operates at <strong>two levels</strong>:</p>
 <ol>
 <li><strong>Trial Placement Group (<code>infrastructure.trial_cpu</code> / <code>infrastructure.trial_gpu</code>):</strong> Reserves the total resource envelope for an entire trial on a single node (or across a placement bundle) before the trial starts.</li>
-<li><strong>Stage Worker Allocation (<code>workflows[*].resources.cpu</code> / <code>gpu</code>):</strong> Controls how much compute each individual stage claims while executing inside that trial.</li>
+<li><strong>Stage Worker Allocation (<code>workflows[*].resources.cpu</code> / <code>gpu</code>):</strong> Dynamically controls how much compute each individual stage claims while executing inside that trial and release immediately upon completion.</li>
 </ol>
 <div class="highlight"><pre><span></span><code><span class="nt">infrastructure</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">storage_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/mnt/shared/ray_results"</span>
@@ -2168,8 +2216,23 @@ Example a preprocessing tasks may not require GPU but CPU of amounts different f
 <li><strong>Zero VRAM Leakage Between Stages:</strong> Because each stage runs in a stateless <code>@ray.remote</code> worker task (<code>_execute_isolated_stage</code>), CUDA contexts and intermediate tensors are released cleanly when a stage finishes.</li>
 <li><strong>Zero-GPU Trial Coordinator (<code>_run_hpo_trial</code>):</strong> The per-trial coordinator actor requests <code>0.0 GPU</code>, ensuring coordinator orchestration never blocks GPU workers.</li>
 <li><strong>Preventing Placement Group Deadlocks:</strong> Always ensure every stage's <code>resources.cpu</code> and <code>resources.gpu</code> are <strong>less than or equal to</strong> <code>infrastructure.trial_cpu</code> and <code>infrastructure.trial_gpu</code> (and within the physical capacity of a single cluster node).</li>
+<li><strong>Global Storage Bounding</strong> <code>hpo_bounds.keep_best_trial_only</code> Prunes suboptimal and early-stopped trial checkpoints globally across all live trials during distributed HPO, retaining <strong>only a single global best checkpoint</strong> on local or cloud storage (<code>s3://</code>, <code>gs://</code>).</li>
 </ul>
 <hr />
+<h2 id="global-storage-resource-management-keep_best_trial_only">Global Storage Resource Management (<code>keep_best_trial_only</code>)<a class="headerlink" href="#global-storage-resource-management-keep_best_trial_only" title="Permanent link">&para;</a></h2>
+<p>Large neural network checkpoints (<code>best_model.pt</code>) quickly exhaust local NVMe disks or cloud storage quotas during multi-trial sweeps. When <code>hpo_bounds.keep_best_trial_only: true</code> (default):</p>
+<ul>
+<li><strong>Global Best Retention:</strong> Across all live and completed trials in a distributed sweep, <code>distrops</code> tracks the global best <code>metric</code> (<code>min</code> or <code>max</code>) and immediately deletes <code>checkpoint_*</code> directories of suboptimal or early-stopped trials upon completion.</li>
+<li><strong>Ephemeral Staging Cleanup:</strong> Per-trial staging directories (<code>.staging_checkpoints/_&lt;run_id&gt;</code>) are removed immediately after transferring ownership to tuning library (Example, Ray Tune)—leaving <strong>at most one global best checkpoint</strong> persisted at sweep completion while keeping lightweight scalar logs (<code>progress.csv</code>, <code>params.json</code>, TensorBoard <code>events*</code>) intact for every trial.</li>
+<li><strong>Storage-Agnostic Execution:</strong> Pruning operates uniformly across local filesystems and remote object stores (<code>s3://</code>, <code>gs://</code>).</li>
+</ul>
+<hr />
+<h3 id="critical-scheduling-rules">Critical Scheduling Rules<a class="headerlink" href="#critical-scheduling-rules" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Stage Bounds Must Fit Inside Trial Bounds:</strong> Every stage's <code>resources.cpu</code> and <code>resources.gpu</code> must be <strong>less than or equal to</strong> <code>infrastructure.trial_cpu</code> and <code>infrastructure.trial_gpu</code> (and within a single cluster node's physical capacity), or Ray will stall waiting for an unfulfillable resource bundle.</li>
+<li><strong>Isolate CPU Preprocessing from GPU Training:</strong> Always assign <code>gpu: 0.0</code> to data preprocessing stages (<code>prepare_huggingface_data</code>) so tokenization workers never claim GPU slices or initialize CUDA contexts.</li>
+<li><strong>VRAM Budget Margin:</strong> When packing <code>N</code> trials onto a single GPU (<code>trial_gpu: 1 / N</code>), ensure peak per-trial VRAM (<code>model + optimizer states + activations</code>) stays below <code>85%</code> of <code>(total_gpu_vram / N)</code> to account for PyTorch's caching allocator.</li>
+</ol>
 <h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../how_to/how_to_register_plugin/"><strong>Build Your First Plugin</strong></a> — Register custom PyTorch models, losses, and multi-stage tasks with <code>@registry.register</code>.</li>

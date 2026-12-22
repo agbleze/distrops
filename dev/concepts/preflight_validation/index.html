@@ -20,7 +20,7 @@
     
     
       
-        <title>Preflight DAG validation - distrops</title>
+        <title>Pre-Flight DAG & Configuration Validation - distrops</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#preflight-dag-validation" class="md-skip">
+        <a href="#pre-flight-dag-configuration-validation" class="md-skip">
           Skip to content
         </a>
       
@@ -117,7 +117,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Preflight DAG validation
+              Pre-Flight DAG &amp; Configuration Validation
             
           </span>
         </div>
@@ -1937,45 +1937,36 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#a-valid-workflow-graph" class="md-nav__link">
+  <a href="#validation-lifecycle-failure-guarantees" class="md-nav__link">
     <span class="md-ellipsis">
-      A valid workflow graph.
+      Validation Lifecycle &amp; Failure Guarantees
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#an-invalid-workflow-graph" class="md-nav__link">
+  <a href="#how-multi-stage-typeddict-graph-simulation-works" class="md-nav__link">
     <span class="md-ellipsis">
-      An invalid workflow graph.
+      How Multi-Stage TypedDict Graph Simulation Works
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-validation-errors-produced" class="md-nav__link">
+  <a href="#mode-isolation-distrops-train-vs-distrops-hpo" class="md-nav__link">
     <span class="md-ellipsis">
-      The validation errors produced.
+      Mode Isolation: distrops train vs. distrops hpo
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#why-validation-happens-before-expensive-execution" class="md-nav__link">
+  <a href="#related-concepts" class="md-nav__link">
     <span class="md-ellipsis">
-      Why validation happens before expensive execution.
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-the-validator-checks-in-the-actual-implementation" class="md-nav__link">
-    <span class="md-ellipsis">
-      what the validator checks in the actual implementation:
+      Related Concepts
     </span>
   </a>
   
@@ -2000,17 +1991,88 @@
   
 
 
-<h1 id="preflight-dag-validation">Preflight DAG validation<a class="headerlink" href="#preflight-dag-validation" title="Permanent link">&para;</a></h1>
-<p>Before spinning resources to run the workflow declared, the declared workflow in the configuration file is checked and workflow is not run but rather opportuity is given to the use to fix any inappropriate declaration.</p>
-<h2 id="a-valid-workflow-graph">A valid workflow graph.<a class="headerlink" href="#a-valid-workflow-graph" title="Permanent link">&para;</a></h2>
-<h2 id="an-invalid-workflow-graph">An invalid workflow graph.<a class="headerlink" href="#an-invalid-workflow-graph" title="Permanent link">&para;</a></h2>
-<h2 id="the-validation-errors-produced">The validation errors produced.<a class="headerlink" href="#the-validation-errors-produced" title="Permanent link">&para;</a></h2>
-<h2 id="why-validation-happens-before-expensive-execution">Why validation happens before expensive execution.<a class="headerlink" href="#why-validation-happens-before-expensive-execution" title="Permanent link">&para;</a></h2>
-<h2 id="what-the-validator-checks-in-the-actual-implementation">what the validator checks in the actual implementation:<a class="headerlink" href="#what-the-validator-checks-in-the-actual-implementation" title="Permanent link">&para;</a></h2>
+<h1 id="pre-flight-dag-configuration-validation">Pre-Flight DAG &amp; Configuration Validation<a class="headerlink" href="#pre-flight-dag-configuration-validation" title="Permanent link">&para;</a></h1>
+<p>In distributed ML clusters, configuration errors—such as a typo in an import dot-path, a missing required parameter in Stage 2, or an un-sampled hyperparameter distribution—often surface only <strong>after</strong> expensive GPU clusters have been provisioned and upstream preprocessing stages have run for minutes or hours.</p>
+<p><code>distrops</code> eliminates wasted cluster time by validating the configuration before even starting actual workflow orchestration. It runs <strong>compile-time static validation pass</strong> on the driver node before initializing Ray workers or claiming GPUs.</p>
+<hr />
+<h2 id="validation-lifecycle-failure-guarantees">Validation Lifecycle &amp; Failure Guarantees<a class="headerlink" href="#validation-lifecycle-failure-guarantees" title="Permanent link">&para;</a></h2>
+<p>When you invoke <code>distrops train</code> or <code>distrops hpo</code>, the framework executes four static checks in sequence before dispatching any remote tasks:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Validation Phase</th>
+<th style="text-align: left;">What Is Audited</th>
+<th style="text-align: left;">Failure Mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Mode &amp; Search Space Guardrails</strong></td>
+<td style="text-align: left;">Verifies whether <code>_search_space_: true</code> nodes exist in the configuration tree and validates that they match the active CLI command (<code>train</code> vs. <code>hpo</code>).</td>
+<td style="text-align: left;">Raises <code>PipelineValidationError</code> with the exact dot-path (e.g., <code>workflows.1.params.optimizer.lr</code>) if <code>_search_space_</code> appears in <code>distrops train</code>, or if <code>hpo_bounds</code> is missing in <code>distrops hpo</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Symbol &amp; Registry Resolution</strong></td>
+<td style="text-align: left;">Confirms every stage <code>name</code> and nested <code>_target_</code> resolves to a valid registered component in <code>_registry_</code> or an importable Python callable/class.</td>
+<td style="text-align: left;">Fails immediately with <code>KeyError</code> or <code>ImportError</code> before worker allocation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Constructor &amp; Factory Signature Audit</strong></td>
+<td style="text-align: left;">Inspects <code>__init__</code> or function signatures for every <code>_target_</code> and <code>_partial_: true</code> node to ensure required arguments are bound and no unexpected keyword arguments exist.</td>
+<td style="text-align: left;">Catches misspelled hyperparameters (e.g., <code>learn_rate</code> instead of <code>lr</code>) prior to execution.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. Multi-Stage <code>TypedDict</code> Graph Simulation</strong></td>
+<td style="text-align: left;">Walks <code>workflows:</code> from Stage <code>0</code> to <code>N</code>, simulating <code>pipeline_state</code> propagation across stages using each task's <code>TypedDict</code> return annotation.</td>
+<td style="text-align: left;">Raises <code>PipelineValidationError</code> listing any missing required parameter not satisfied by YAML <code>params:</code> or upstream stage outputs.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="how-multi-stage-typeddict-graph-simulation-works">How Multi-Stage <code>TypedDict</code> Graph Simulation Works<a class="headerlink" href="#how-multi-stage-typeddict-graph-simulation-works" title="Permanent link">&para;</a></h2>
+<p>Rather than executing stage logic during validation, <code>distrops</code> performs static dataflow analysis over stage signatures:</p>
+<ol>
+<li><strong>Initial State:</strong> Seeds simulated <code>pipeline_state</code> with top-level manifest keys (<code>infrastructure</code>, <code>workflows</code>, etc.).</li>
+<li><strong>Stage Input Check:</strong> For each stage <code>idx</code>, collects all explicit keys in <code>workflows[idx].params</code> plus simulated <code>pipeline_state</code>. Every parameter in the task's <code>__call__</code> signature <strong>without a default value</strong> (excluding runtime-injected hooks like <code>metrics_queue</code>) must exist in that combined set.</li>
+<li><strong>Output State Promotion:</strong> Reads the <code>TypedDict</code> return annotation on <code>__call__</code> (such as <code>DataPrepOutput</code> emitting <code>train_data_path</code> and <code>test_data_path</code>) and adds its declared keys into simulated <code>pipeline_state</code> for downstream stages (<code>idx + 1 .. N</code>).</li>
+</ol>
+<div class="admonition example">
+<p class="admonition-title"> Example: Catching a Broken Stage Contract Before Execution</p>
+<p>If Stage 0 (<code>prepare_huggingface_data</code>) emits <code>train_data_path</code> and <code>test_data_path</code>, and Stage 1 (<code>gradient_descent</code>) requires both:</p>
+<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">workflows</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"prepare_huggingface_data"</span>
+<span class="w">        </span><span class="nt">_registry_</span><span class="p">:</span><span class="w"> </span><span class="s">"tasks"</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">dataset_name</span><span class="p">:</span><span class="w"> </span><span class="s">"legacy-datasets/banking77"</span>
+<span class="w">        </span><span class="nt">output_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/mnt/shared/processed"</span>
+
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"gradient_descent"</span>
+<span class="w">        </span><span class="nt">_registry_</span><span class="p">:</span><span class="w"> </span><span class="s">"tasks"</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">        </span><span class="c1"># train_data_path &amp; test_data_path omitted -&gt; satisfied by Stage 0's DataPrepOutput</span>
+</code></pre></div>
+<p>If Stage 0 is removed or replaced with a custom task whose <code>TypedDict</code> omits <code>test_data_path</code>, pre-flight validation aborts immediately with:</p>
+<pre><code>PipelineValidationError: Stage 1 ('gradient_descent') is missing required parameter(s): ['test_data_path']
+</code></pre>
+</div>
+<hr />
+<h2 id="mode-isolation-distrops-train-vs-distrops-hpo">Mode Isolation: <code>distrops train</code> vs. <code>distrops hpo</code><a class="headerlink" href="#mode-isolation-distrops-train-vs-distrops-hpo" title="Permanent link">&para;</a></h2>
+<p><code>distrops</code> enforces strict semantic separation between deterministic single-run execution and stochastic hyperparameter sweeps:</p>
 <ul>
-<li>dependency consistency, missing components, invalid references, cycles, or other supported checks.</li>
+<li>
+<p><strong><code>distrops train</code> (Deterministic Execution):</strong> Requires a fully concrete configuration tree. If any leaf dictionary contains <code>_search_space_: true</code>, validation fails fast rather than, for example, passing an un-sampled Ray Tune distribution object (<code>Float</code>, <code>Categorical</code>) into a PyTorch optimizer or data loader.</p>
+</li>
+<li>
+<p><strong><code>distrops hpo</code> (Stochastic Sweep Execution):</strong> Requires a valid <code>hpo_bounds</code> block (<code>metric</code>, <code>mode</code>, <code>num_samples</code>) and extracts every <code>_search_space_: true</code> node into Ray Tune's <code>param_space</code> before validating each sampled trial configuration.</p>
+</li>
 </ul>
-<p>Don't promise checks that the current implementation doesn't perform.</p>
+<hr />
+<h2 id="related-concepts">Related Concepts<a class="headerlink" href="#related-concepts" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../how_to/define_interface_contracts/"><strong>Defining Stage Interface Contracts</strong></a> — How to annotate custom tasks with <code>TypedDict</code> return types.</li>
+<li><a href="../idempotent_distributed_workflow/"><strong>Idempotent Distributed Workflows</strong></a> — How <code>distrops</code> isolates stage workers and synchronizes shared datasets at runtime.</li>
+</ul>
 
 
 

@@ -20,7 +20,7 @@
     
     
       
-        <title>Introduction - distrops</title>
+        <title>Idempotent Distributed Workflows & Process Isolation - distrops</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#introduction" class="md-skip">
+        <a href="#idempotent-distributed-workflows-process-isolation" class="md-skip">
           Skip to content
         </a>
       
@@ -117,7 +117,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Introduction
+              Idempotent Distributed Workflows &amp; Process Isolation
             
           </span>
         </div>
@@ -1937,18 +1937,51 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#diagram-showing-that-workflow-of-dependent-tasks-is-scaled-with-tasks-reruning-in-each-case" class="md-nav__link">
+  <a href="#1-two-level-process-resource-isolation" class="md-nav__link">
     <span class="md-ellipsis">
-      Diagram showing that workflow of dependent tasks is scaled with tasks reruning in each case
+      1. Two-Level Process &amp; Resource Isolation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Two-Level Process &amp; Resource Isolation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#placement-group-enforcement-trial_cpu-trial_gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Placement Group Enforcement (trial_cpu / trial_gpu)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cluster-wide-idempotent-data-synchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Cluster-Wide Idempotent Data Synchronization
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#idempotent-diagram-showing-data-download-and-transformation-as-a-common-task-run-only" class="md-nav__link">
+  <a href="#3-two-tier-checkpoint-hygiene-storage-bounds" class="md-nav__link">
     <span class="md-ellipsis">
-      idempotent diagram showing data download and transformation as a common task run only
+      3. Two-Tier Checkpoint Hygiene &amp; Storage Bounds
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      Related Concepts
     </span>
   </a>
   
@@ -1973,11 +2006,80 @@
   
 
 
-<h1 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h1>
-<p>What happens when your distribute a workflow with dependent tasks?</p>
-<h2 id="diagram-showing-that-workflow-of-dependent-tasks-is-scaled-with-tasks-reruning-in-each-case">Diagram showing that workflow of dependent tasks is scaled with tasks reruning in each case<a class="headerlink" href="#diagram-showing-that-workflow-of-dependent-tasks-is-scaled-with-tasks-reruning-in-each-case" title="Permanent link">&para;</a></h2>
-<h2 id="idempotent-diagram-showing-data-download-and-transformation-as-a-common-task-run-only">idempotent diagram showing data download and transformation as a common task run only<a class="headerlink" href="#idempotent-diagram-showing-data-download-and-transformation-as-a-common-task-run-only" title="Permanent link">&para;</a></h2>
-<p>once and everyother worker skips its version of it and reuse the first run</p>
+<h1 id="idempotent-distributed-workflows-process-isolation">Idempotent Distributed Workflows &amp; Process Isolation<a class="headerlink" href="#idempotent-distributed-workflows-process-isolation" title="Permanent link">&para;</a></h1>
+<p>Scaling multi-stage machine learning pipelines across concurrent hyperparameter trials introduces three classic distributed-systems failure modes: <strong>GPU memory leaks across sequential stages</strong>, <strong>race conditions when multiple trials preprocess the same dataset</strong>, and <strong>unbounded disk exhaustion from trial checkpoints</strong>.</p>
+<p><code>distrops</code> eliminates all three through strict process boundaries, deterministic cache synchronization, and bounded artifact lifecycles.</p>
+<hr />
+<h2 id="1-two-level-process-resource-isolation">1. Two-Level Process &amp; Resource Isolation<a class="headerlink" href="#1-two-level-process-resource-isolation" title="Permanent link">&para;</a></h2>
+<p>Rather than running data ingestion, preprocessing, and gradient descent inside a single long-lived Python process, <code>distrops</code> separates trial coordination from stage compute:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Execution Layer</th>
+<th style="text-align: left;">Resource Allocation</th>
+<th style="text-align: left;">Lifecycle &amp; Memory Guarantee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Per-Trial Coordinator</strong></td>
+<td style="text-align: left;"><code>1.0 CPU, 0.0 GPU</code> inside the trial's <code>PlacementGroup</code></td>
+<td style="text-align: left;">Sequences stages (<code>Stage 0 → Stage N</code>), pipes <code>pipeline_state</code> outputs, and streams live epoch metrics without holding GPU VRAM.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Stateless Stage Workers</strong></td>
+<td style="text-align: left;">Stage <code>resources.cpu</code>, <code>resources.gpu</code> (<code>≤</code> trial budget)</td>
+<td style="text-align: left;">Each stage executes in an isolated worker process. Upon stage completion, CUDA contexts, PyTorch allocators, and host buffers are released cleanly before the next stage claims resources.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="placement-group-enforcement-trial_cpu-trial_gpu">Placement Group Enforcement (<code>trial_cpu</code> / <code>trial_gpu</code>)<a class="headerlink" href="#placement-group-enforcement-trial_cpu-trial_gpu" title="Permanent link">&para;</a></h3>
+<p>During <code>distrops hpo</code>, each trial reserves an explicit resource envelope (<code>infrastructure.trial_cpu</code>, <code>infrastructure.trial_gpu</code>) via a Ray Placement Group before execution begins. Fractional GPU allocations (e.g., <code>trial_gpu: 0.5</code>) allow multiple trials to share a single physical GPU safely without memory oversubscription deadlocks.</p>
+<hr />
+<h2 id="2-cluster-wide-idempotent-data-synchronization">2. Cluster-Wide Idempotent Data Synchronization<a class="headerlink" href="#2-cluster-wide-idempotent-data-synchronization" title="Permanent link">&para;</a></h2>
+<p>In a multi-trial hyperparameter sweep, Stage 0 (<code>prepare_huggingface_data</code>) typically runs the exact same deterministic tokenization across every trial. Without synchronization, 8 concurrent trials would simultaneously download the dataset and overwrite the same Parquet files.</p>
+<p><code>distrops</code> enforces <strong>single-writer idempotency</strong> across the entire cluster:</p>
+<ol>
+<li>
+<p><strong>Canonical Cache Key:</strong> <code>output_dir</code> is normalized across local paths and cloud URIs (<code>s3://</code>, <code>gs://</code>) and hashed with <code>max_samples</code> to produce a deterministic cache identity.</p>
+</li>
+<li>
+<p><strong>Cluster Singleton Serialization:</strong> Concurrent trials targeting the same task, example preprocessing with <code>prepare_huggingface_data</code> task, synchronize through a named detached Ray coordinator actor:</p>
+<ul>
+<li>
+<p><strong>Fast-Path Hit:</strong> If target file paths already exist, all trials bypass preprocessing immediately.</p>
+</li>
+<li>
+<p><strong>Single-Writer Lock:</strong> On a cache miss, the first arriving trial executes the task (tokenization by <code>prepare_huggingface_data</code> task) while concurrent trials wait without claiming GPUs.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Atomic Object Promotion:</strong> Preprocessed data (Tokenized splits) are written to unique temporary files and promoted atomically to target file path via filesystem-agnostic operations—guaranteeing downstream workers never read half-written Parquet files.</p>
+</li>
+</ol>
+<hr />
+<h2 id="3-two-tier-checkpoint-hygiene-storage-bounds">3. Two-Tier Checkpoint Hygiene &amp; Storage Bounds<a class="headerlink" href="#3-two-tier-checkpoint-hygiene-storage-bounds" title="Permanent link">&para;</a></h2>
+<p>To prevent multi-trial sweeps from exhausting local disks or cloud object buckets while preserving full experiment telemetry, <code>distrops</code> enforces a two-tier checkpoint lifecycle:</p>
+<ul>
+<li>
+<p><strong>Tier 1 — Ephemeral Trial Staging:</strong> During <code>distrops hpo</code>, tasks write intermediate checkpoints to <code>&lt;storage_path&gt;/&lt;experiment_name&gt;/.staging_checkpoints/_&lt;run_id&gt;</code>, transfer ownership to the tuning library's (example Ray Tune) trial directory (<code>checkpoint_00000x</code>), and immediately delete the staging directory (and its empty parent) across both local and cloud filesystems.</p>
+</li>
+<li>
+<p><strong>Tier 2 — Sweep-Level Pruning (<code>keep_best_trial_only</code>):</strong></p>
+<ul>
+<li>When <code>keep_best_trial_only: true</code> (default), suboptimal and early-stopped trials have their heavy <code>checkpoint_00000x</code> directories deleted immediately upon trial completion, keeping <strong>at most 1 global best checkpoint</strong> on disk while preserving lightweight <code>params.json</code>, <code>progress.csv</code>, and TensorBoard <code>events*</code> files for every trial.</li>
+<li>When <code>keep_best_trial_only: false</code>, each trial retains its single best <code>checkpoint_00000x</code> directory alongside its telemetry logs.</li>
+<li>During single-run <code>distrops train</code>, checkpoints persist directly at <code>&lt;storage_path&gt;/&lt;experiment_name&gt;/checkpoints/_&lt;run_id&gt;/best_model.pt</code>.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="related-concepts">Related Concepts<a class="headerlink" href="#related-concepts" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../preflight_validation/"><strong>Pre-Flight DAG &amp; Configuration Validation</strong></a> — How <code>distrops</code> verifies stage contracts and resource configs before cluster allocation.</li>
+<li><a href="../../configuration/dynamic_resource/"><strong>Resource &amp; Placement Sizing</strong></a> — Guidelines for sizing <code>trial_cpu</code>, <code>trial_gpu</code>, and per-stage worker resources.</li>
+</ul>
 
 
 
