@@ -156,4 +156,4 @@ print(f"Predicted intent ID: {predicted_class}")
 ## Next Steps
 
 * [**Distributed Hyperparameter Optimization**](../tutorials/hpo_deberta.md) — Promote this exact `DeBERTa` pipeline into an asynchronous Optuna + ASHA hyperparameter sweep with live checkpoint pruning.
-* [**Idempotent Distributed Workflows**](../tutorials/hf_llm_data_preprocess.md) — Learn how `prepare_huggingface_data` task prevents concurrent HPO trials from duplicating Stage 0 tokenization.
+* [**Idempotent Distributed Workflows**](../tutorials/hf_llm_data_preprocess.md) — Learn how `prepare_huggingface_data` task prevents concurrent HPO trials from duplicating data preprocessing (Stage 0 tokenization).
