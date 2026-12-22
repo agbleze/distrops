@@ -20,7 +20,7 @@
     
     
       
-        <title>Gradient Descent Training (gradient_descent) - distrops</title>
+        <title>Gradient Descent Training Task (gradient_descent) - distrops</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#gradient-descent-training-gradient_descent" class="md-skip">
+        <a href="#gradient-descent-training-task-gradient_descent" class="md-skip">
           Skip to content
         </a>
       
@@ -117,7 +117,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Gradient Descent Training (gradient_descent)
+              Gradient Descent Training Task (gradient_descent)
             
           </span>
         </div>
@@ -1955,13 +1955,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#supported-modalities-parquet-schema-contracts" class="md-nav__link">
+  <a href="#supported-modalities-data-schema-contracts" class="md-nav__link">
     <span class="md-ellipsis">
-      Supported Modalities &amp; Parquet Schema Contracts
+      Supported Modalities &amp; Data Schema Contracts
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Supported Modalities &amp; Parquet Schema Contracts">
+    <nav class="md-nav" aria-label="Supported Modalities &amp; Data Schema Contracts">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2012,9 +2012,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#complete-yaml-examples" class="md-nav__link">
+  <a href="#configuration-yaml-for-gradient_descent-task" class="md-nav__link">
     <span class="md-ellipsis">
-      Complete YAML Examples
+      Configuration YAML for gradient_descent task
     </span>
   </a>
   
@@ -2039,10 +2039,16 @@
   
 
 
-<h1 id="gradient-descent-training-gradient_descent">Gradient Descent Training (<code>gradient_descent</code>)<a class="headerlink" href="#gradient-descent-training-gradient_descent" title="Permanent link">&para;</a></h1>
-<p><strong>Registry Name:</strong> <code>gradient_descent</code> (<code>_registry_: "tasks"</code>)<br />
-<strong>Class:</strong> <code>distrops.task.gradient_descent_task.GradientDescentTask</code></p>
-<p><code>GradientDescentTask</code> task executes single-node or distributed PyTorch training and validation loops for <strong>classification</strong> across text (NLP transformers), vision (CNNs/ViTs), audio, and dense tabular feature tensors—handling device placement, dynamic learning rate scheduler binding, per-epoch validation telemetry, and best-checkpoint persistence automatically.</p>
+<h1 id="gradient-descent-training-task-gradient_descent">Gradient Descent Training Task (<code>gradient_descent</code>)<a class="headerlink" href="#gradient-descent-training-task-gradient_descent" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">Abstract</p>
+<p><strong>Task Name:</strong> <code>gradient_descent</code></p>
+<p><strong>Registry Name:</strong> <code>tasks</code></p>
+<p><strong>Class:</strong> <code>distrops.task.gradient_descent_task.GradientDescentTask</code></p>
+</div>
+<p><code>gradient_descent</code> task executes single-node or distributed training and validation for <strong>classification</strong> across text (NLP transformers), vision (CNNs/ViTs), audio, and dense tabular feature tensors. The task natively handles dynamic binding of learning rate scheduler and optimizers, per-epoch evaluation metrics telemetry, and best-checkpoint persistence automatically.</p>
+<p><code>gradient_descent</code> task is tested to work successfully as a downstream task to <code>prepare_huggingface_data</code> task which feeds it the data. 
+The data ingested to <code>gradient_descent</code> task can be of the format where batches have <code>input_ids</code> and <code>labels</code> as keys for sequence models particularly NLP and <code>x</code> and <code>y</code> as input and output for vision and other models. So far as the data presents this interface, <code>gradient_descent</code> task will support it out-of-the-box without need for any adaptation to the task component.</p>
 <hr />
 <h2 id="input-parameters-params">Input Parameters (<code>params</code>)<a class="headerlink" href="#input-parameters-params" title="Permanent link">&para;</a></h2>
 <table>
@@ -2061,21 +2067,21 @@
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;">Absolute local path or cloud URI (<code>s3://...</code>, <code>gs://...</code>) to the training Parquet file or directory. Automatically injected from upstream <code>DataPrepOutput</code> when omitted in YAML.</td>
+<td style="text-align: left;">Absolute local path or cloud URI (<code>s3://...</code>, <code>gs://...</code>) to the training data. Can be omitted in YAML and automatically injected from upstream task such as <code>prepare_huggingface_data</code> task.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>test_data_path</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;">Absolute local path or cloud URI to the validation/test Parquet file or directory. Automatically injected from upstream <code>DataPrepOutput</code> when omitted in YAML.</td>
+<td style="text-align: left;">Absolute local path or cloud URI (<code>s3://...</code>, <code>gs://...</code>) to the training data. Can be omitted in YAML and automatically injected from upstream task such as <code>prepare_huggingface_data</code> task.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>model</code></td>
 <td style="text-align: left;"><code>torch.nn.Module</code></td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;">Instantiated PyTorch module (declared via <code>_target_</code>). Automatically moved to <code>cuda</code> when <code>torch.cuda.is_available()</code> is <code>True</code>, otherwise <code>cpu</code>.</td>
+<td style="text-align: left;">Model to train. Can be declared and access in yaml following the docs on Declaraing configuration object (declared via <code>_target_</code>).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>optimizer</code></td>
@@ -2089,14 +2095,14 @@
 <td style="text-align: left;"><code>torch.nn.Module \| None</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Criterion module accepting <code>(logits, targets)</code>. Required for tensor-input models (<code>inputs</code>/<code>x</code>); optional for Hugging Face models that return <code>.loss</code> when <code>labels</code> are passed.</td>
+<td style="text-align: left;">Criterion module accepting <code>(logits, targets)</code>. Required for tensor-input models (<code>inputs</code>/<code>x</code>); optional for Hugging Face models that return <code>.loss</code> when <code>labels</code> are passed. It can be declared and access in yaml following the docs on Declaraing configuration object</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>scheduler</code></td>
 <td style="text-align: left;"><code>Callable \| None</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;"><code>_partial_: true</code> learning rate scheduler factory invoked as <code>scheduler(opt)</code> and stepped once per training mini-batch (<code>lr_scheduler.step()</code>).</td>
+<td style="text-align: left;"><code>_partial_: true</code> learning rate scheduler factory. It can be declared and access in yaml following the docs on Declaraing configuration object</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>checkpoint_dir</code></td>
@@ -2110,34 +2116,34 @@
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>3</code></td>
-<td style="text-align: left;">Total number of passes over <code>train_data_path</code>.</td>
+<td style="text-align: left;">Total number full dataset is pass through the model.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>batch_size</code></td>
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>16</code></td>
-<td style="text-align: left;">Mini-batch size passed to <code>ray.data.Dataset.iter_torch_batches</code>.</td>
+<td style="text-align: left;">Number of data samples out of full data that is pass through model at a time.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>drop_last</code></td>
 <td style="text-align: left;"><code>bool</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">Whether to drop the trailing incomplete mini-batch in each training epoch.</td>
+<td style="text-align: left;">Whether to drop the trailing incomplete batch in each training epoch.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>local_shuffle_buffer_size</code></td>
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>1000</code></td>
-<td style="text-align: left;">Row buffer size used by Ray Data for streaming local batch shuffling during training.</td>
+<td style="text-align: left;">Row buffer size used for streaming batch shuffling during training.</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="output-contract-gradientdescentoutput">Output Contract (<code>GradientDescentOutput</code>)<a class="headerlink" href="#output-contract-gradientdescentoutput" title="Permanent link">&para;</a></h2>
-<p>Upon completing all epochs, <code>GradientDescentTask</code> returns a <code>GradientDescentOutput</code> <code>TypedDict</code> into <code>pipeline_state</code>:</p>
+<p>Upon completing all epochs, <code>gradient_descent</code> returns a <code>GradientDescentOutput</code> <code>TypedDict</code> into <code>pipeline_state</code>:</p>
 <table>
 <thead>
 <tr>
@@ -2150,7 +2156,7 @@
 <tr>
 <td style="text-align: left;"><code>checkpoint_point</code></td>
 <td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Normalized local path or cloud URI (<code>&lt;checkpoint_dir&gt;/_&lt;run_id&gt;/best_model.pt</code>) of the weights from the epoch with the lowest <code>eval_loss</code>.</td>
+<td style="text-align: left;">Normalized local path or cloud URI of the weights from the epoch with the lowest <code>eval_loss</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>eval_loss</code></td>
@@ -2160,20 +2166,19 @@
 <tr>
 <td style="text-align: left;"><code>eval_accuracy</code></td>
 <td style="text-align: left;"><code>float</code></td>
-<td style="text-align: left;">Validation classification accuracy (<code>argmax(logits, dim=-1) == targets</code>) recorded at the epoch with the lowest <code>eval_loss</code>.</td>
+<td style="text-align: left;">Validation classification accuracy recorded at the epoch with the lowest <code>eval_loss</code>.</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2 id="supported-modalities-parquet-schema-contracts">Supported Modalities &amp; Parquet Schema Contracts<a class="headerlink" href="#supported-modalities-parquet-schema-contracts" title="Permanent link">&para;</a></h2>
-<p><code>GradientDescentTask</code> routes batches automatically based on the columns present in <code>train_data_path</code> and <code>test_data_path</code>:</p>
+<h2 id="supported-modalities-data-schema-contracts">Supported Modalities &amp; Data Schema Contracts<a class="headerlink" href="#supported-modalities-data-schema-contracts" title="Permanent link">&para;</a></h2>
+<p><code>gradient_descent</code> routes batches automatically based on the columns / keys present in <code>train_data_path</code> and <code>test_data_path</code>:</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Modality</th>
 <th style="text-align: left;">Required Parquet Columns</th>
 <th style="text-align: left;">Tensor Shape &amp; Dtype</th>
-<th style="text-align: left;">Forward &amp; Loss Invocation</th>
 </tr>
 </thead>
 <tbody>
@@ -2181,42 +2186,52 @@
 <td style="text-align: left;"><strong>NLP / Sequence Transformers</strong></td>
 <td style="text-align: left;"><code>input_ids</code>, <code>attention_mask</code> (optional), <code>labels</code> (or <code>y</code>)</td>
 <td style="text-align: left;"><code>int64</code> token IDs <code>(B, L)</code> and class indices <code>(B,)</code></td>
-<td style="text-align: left;">Calls <code>model(**batch)</code>. Uses <code>outputs.loss</code> if <code>loss</code> is <code>None</code>; otherwise calls <code>loss(logits, targets)</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Vision (CNN / ViT)</strong></td>
 <td style="text-align: left;"><code>inputs</code> (or <code>x</code>), <code>labels</code> (or <code>y</code>)</td>
 <td style="text-align: left;">Pre-processed image tensors <code>(B, C, H, W)</code> (auto-cast to <code>float32</code>) and class indices <code>(B,)</code></td>
-<td style="text-align: left;">Calls <code>model(inputs)</code> and evaluates <code>loss(logits, targets)</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Tabular / Dense Embeddings</strong></td>
 <td style="text-align: left;"><code>inputs</code> (or <code>x</code>), <code>labels</code> (or <code>y</code>)</td>
 <td style="text-align: left;">Feature vectors <code>(B, D)</code> (auto-cast to <code>float32</code>) and class indices <code>(B,)</code></td>
-<td style="text-align: left;">Calls <code>model(inputs)</code> and evaluates <code>loss(logits, targets)</code>.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="operational-boundaries-explicit-constraints">Operational Boundaries &amp; Explicit Constraints<a class="headerlink" href="#operational-boundaries-explicit-constraints" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Single-Label Classification Only:</strong> Validation computes <code>preds = torch.argmax(logits, dim=-1)</code> and <code>preds == targets</code>, requiring model outputs of shape <code>(B, num_classes)</code> and 1D integer class targets <code>(B,)</code>. Continuous regression, semantic segmentation, and object detection require a dedicated task plugin.</li>
-<li><strong>No In-Loop Data Augmentation:</strong> <code>ray.data.read_parquet</code> streams pre-materialized tensors directly into the model. Stochastic transforms (such as random image crops or flips) must be applied during an upstream preprocessing stage before writing Parquet splits.</li>
-<li><strong>Loss Resolution Requirement:</strong> If your model does not return an object with a non-null <code>.loss</code> attribute (standard PyTorch <code>nn.Module</code> models return raw logit tensors), you <strong>must</strong> declare a <code>loss:</code> <code>_target_</code> (such as <code>torch.nn.CrossEntropyLoss</code>), or <code>GradientDescentTask</code> raises a <code>ValueError</code>.</li>
+<li><strong>Single-Label Classification Only:</strong> Continuous regression, semantic segmentation, and object detection require a dedicated task plugin.</li>
+<li><strong>No In-Loop Data Augmentation:</strong> <code>gradient_descent</code> task does not undertake augmentation hence must be done by an upstream task before ingestion.</li>
+<li><strong>Loss Resolution Requirement:</strong> If your model does not return an object with a non-null <code>.loss</code> attribute (standard PyTorch <code>nn.Module</code> models return raw logit tensors), you <strong>must</strong> declare a <code>loss</code> (such as <code>torch.nn.CrossEntropyLoss</code>), to be used else <code>gradient_descent</code> task raises a <code>ValueError</code>.</li>
 </ul>
 <hr />
 <h2 id="runtime-execution-mechanics">Runtime Execution Mechanics<a class="headerlink" href="#runtime-execution-mechanics" title="Permanent link">&para;</a></h2>
 <h3 id="1-dynamic-step-calculation-scheduler-binding">1. Dynamic Step Calculation &amp; Scheduler Binding<a class="headerlink" href="#1-dynamic-step-calculation-scheduler-binding" title="Permanent link">&para;</a></h3>
-<p>When <code>scheduler</code> is configured as a <code>_partial_: true</code> factory, <code>GradientDescentTask</code> inspects its signature before instantiation:
-* Computes <code>steps_per_epoch = total_samples // batch_size</code> (if <code>drop_last=True</code>) or <code>math.ceil(total_samples / batch_size)</code> (if <code>drop_last=False</code>), and <code>max_steps = steps_per_epoch * epochs</code>.
-* If the scheduler requires <code>num_training_steps</code> (e.g., <code>transformers.get_linear_schedule_with_warmup</code>) or <code>total_steps</code> (e.g., <code>torch.optim.lr_scheduler.OneCycleLR</code>) <strong>and</strong> that argument was not bound in YAML, <code>GradientDescentTask</code> injects <code>max_steps</code> automatically. Explicit values declared in YAML are preserved untouched.
-* <code>lr_scheduler.step()</code> is called <strong>once per training batch</strong> immediately after <code>opt.step()</code>.</p>
+<p>When <code>scheduler</code> is configured as a <code>_partial_: true</code> factory, <code>gradient_descent</code> inspects its signature before instantiation:</p>
+<ul>
+<li>
+<p>Computes <code>steps_per_epoch = total_samples // batch_size</code> (if <code>drop_last=True</code>) or <code>math.ceil(total_samples / batch_size)</code> (if <code>drop_last=False</code>), and <code>max_steps = steps_per_epoch * epochs</code>.</p>
+</li>
+<li>
+<p>If the scheduler requires <code>num_training_steps</code> (e.g., <code>transformers.get_linear_schedule_with_warmup</code>) or <code>total_steps</code> (e.g., <code>torch.optim.lr_scheduler.OneCycleLR</code>) <strong>and</strong> that argument was not bound in YAML, <code>gradient_descent</code> injects <code>max_steps</code> automatically. Explicit values declared in YAML are preserved untouched.</p>
+</li>
+</ul>
 <h3 id="2-per-epoch-validation-telemetry-checkpointing">2. Per-Epoch Validation, Telemetry &amp; Checkpointing<a class="headerlink" href="#2-per-epoch-validation-telemetry-checkpointing" title="Permanent link">&para;</a></h3>
-<p>At the end of every epoch (<code>1..epochs</code>), <code>GradientDescentTask</code>:
-1. Switches <code>model.eval()</code> and computes sample-weighted mean validation loss (<code>avg_eval_loss</code>) and accuracy (<code>eval_accuracy</code>) across <code>test_data_path</code> under <code>torch.no_grad()</code>.
-2. If <code>avg_eval_loss &lt; best_eval_loss</code>, serializes <code>model.state_dict()</code> to <code>&lt;checkpoint_dir&gt;/_&lt;run_id&gt;/best_model.pt</code> via <code>save_torch_state_dict</code> (supporting both local filesystems and <code>s3://</code>/<code>gs://</code> URIs).
-3. Emits <code>{"training_iteration", "eval_loss", "eval_accuracy", "checkpoint_point"}</code> to <code>metrics_queue</code> for live TensorBoard logging and <code>ASHAScheduler</code> early-stopping evaluation.</p>
+<p>At the end of every epoch, <code>gradient_descent</code> task:</p>
+<ol>
+<li>
+<p>Computes sample-weighted mean validation loss and accuracy across <code>test_data_path</code>.</p>
+</li>
+<li>
+<p>Serializes model weight state to checkpoint_dir if model is better (support both local filesystems and Cloud URI paths).</p>
+</li>
+<li>
+<p>Emits <code>{"training_iteration", "eval_loss", "eval_accuracy", "checkpoint_point"}</code> to <code>metrics_queue</code> for live TensorBoard logging and early-stopping evaluation when specified.</p>
+</li>
+</ol>
 <hr />
-<h2 id="complete-yaml-examples">Complete YAML Examples<a class="headerlink" href="#complete-yaml-examples" title="Permanent link">&para;</a></h2>
+<h2 id="configuration-yaml-for-gradient_descent-task">Configuration YAML for <code>gradient_descent</code> task<a class="headerlink" href="#configuration-yaml-for-gradient_descent-task" title="Permanent link">&para;</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">NLP Transformer (Hugging Face)</label><label for="__tabbed_1_2">Vision / Tensor Classification (PyTorch)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
