@@ -135,3 +135,10 @@ At the end of every epoch, `gradient_descent` task:
           loss:
             _target_: "torch.nn.CrossEntropyLoss"
     ```
+
+
+---
+
+## Next Steps
+
+* [**Declaraing configuration object**](../configuration/declaring_objects.md) — Deep dive into `_target_`, `_partial_`, `_search_space_`.
