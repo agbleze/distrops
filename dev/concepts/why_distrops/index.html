@@ -84,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#distrops-plug-your-bespoke-modules-into-your-favorite-ecosystem-on-scale" class="md-skip">
+        <a href="#why-distrops" class="md-skip">
           Skip to content
         </a>
       
@@ -524,27 +524,69 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-idea-behind-distrops" class="md-nav__link">
+  <a href="#the-industry-gap-the-prototype-to-cluster-tax" class="md-nav__link">
     <span class="md-ellipsis">
-      The idea behind distrops
+      The Industry Gap: The "Prototype-to-Cluster" Tax
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#a-concrete-example-bespoke-loss-pytorch-adam" class="md-nav__link">
+  <a href="#architectural-comparison" class="md-nav__link">
     <span class="md-ellipsis">
-      A concrete example: bespoke loss + PyTorch Adam
+      Architectural Comparison
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-value-proposition" class="md-nav__link">
+  <a href="#three-core-architectural-commitments" class="md-nav__link">
     <span class="md-ellipsis">
-      The value proposition
+      Three Core Architectural Commitments
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Three Core Architectural Commitments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-open-world-ecosystem-composition" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Open-World Ecosystem Composition
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-fail-fast-compile-time-guarantees" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Fail-Fast Compile-Time Guarantees
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-production-hygiene-as-a-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Production Hygiene as a Default
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      Next Steps
     </span>
   </a>
   
@@ -2019,27 +2061,69 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-idea-behind-distrops" class="md-nav__link">
+  <a href="#the-industry-gap-the-prototype-to-cluster-tax" class="md-nav__link">
     <span class="md-ellipsis">
-      The idea behind distrops
+      The Industry Gap: The "Prototype-to-Cluster" Tax
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#a-concrete-example-bespoke-loss-pytorch-adam" class="md-nav__link">
+  <a href="#architectural-comparison" class="md-nav__link">
     <span class="md-ellipsis">
-      A concrete example: bespoke loss + PyTorch Adam
+      Architectural Comparison
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-value-proposition" class="md-nav__link">
+  <a href="#three-core-architectural-commitments" class="md-nav__link">
     <span class="md-ellipsis">
-      The value proposition
+      Three Core Architectural Commitments
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Three Core Architectural Commitments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-open-world-ecosystem-composition" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Open-World Ecosystem Composition
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-fail-fast-compile-time-guarantees" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Fail-Fast Compile-Time Guarantees
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-production-hygiene-as-a-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Production Hygiene as a Default
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      Next Steps
     </span>
   </a>
   
@@ -2064,45 +2148,75 @@
   
 
 
-<h1 id="distrops-plug-your-bespoke-modules-into-your-favorite-ecosystem-on-scale">Distrops — Plug your bespoke modules into your favorite ecosystem on scale.<a class="headerlink" href="#distrops-plug-your-bespoke-modules-into-your-favorite-ecosystem-on-scale" title="Permanent link">&para;</a></h1>
-<p>A turnkey to leverage the existing Python ecosystem, bring in bespoke research ideas, compose them together, and execute the resulting workflows at distributed scale.</p>
-<h2 id="the-idea-behind-distrops">The idea behind distrops<a class="headerlink" href="#the-idea-behind-distrops" title="Permanent link">&para;</a></h2>
-<p>Researchers and engineers already have access to an enormous ecosystem of Python classes, functions, methods, and libraries.</p>
-<p>They shouldn't have to rewrite those components, build custom orchestration around every experiment, or commit to a single framework's way of doing things.</p>
-<p>With distrops, you can:</p>
+<h1 id="why-distrops">Why <code>distrops</code>?<a class="headerlink" href="#why-distrops" title="Permanent link">&para;</a></h1>
+<p><strong>Plug your bespoke research modules into the Python ML ecosystem and execute the resulting workflows at distributed scale.</strong></p>
+<p><code>distrops</code> is a declarative composition and distributed execution layer built on Ray. It is designed for ML teams that want the velocity of declarative configuration without sacrificing control over custom modeling, multi-stage data pipelines, or distributed resource efficiency.</p>
+<hr />
+<h2 id="the-industry-gap-the-prototype-to-cluster-tax">The Industry Gap: The "Prototype-to-Cluster" Tax<a class="headerlink" href="#the-industry-gap-the-prototype-to-cluster-tax" title="Permanent link">&para;</a></h2>
+<p>When moving machine learning workflows from a single-GPU prototype to distributed multi-trial execution, engineering teams typically choose between two flawed extremes:</p>
+<ol>
+<li><strong>Schema-Locked Frameworks (e.g., Ludwig, Trainer Wrappers):</strong> Declarative AutoML and trainer frameworks accelerate standard supervised templates, but impose rigid schema and subclass boundaries. The moment researchers introduce a custom loss function, novel architecture, or multi-stage data pipeline, teams are forced to fight framework hooks or fork internal trainers.</li>
+<li><strong>DIY Distributed Plumbing (<code>ray</code>, <code>torch.distributed</code>):</strong> Building directly on low-level distributed primitives preserves modeling freedom, but imposes a heavy <strong>orchestration rewrite tax</strong>—forcing every team to repeatedly engineer boilerplate for stage sequencing, GPU memory isolation, inter-stage data handoffs, hyperparameter search wiring, and checkpoint pruning.</li>
+</ol>
+<p><strong><code>distrops</code> eliminates both bottlenecks.</strong> It brings declarative YAML composition and Ray-native distributed execution to <strong>arbitrary Python, PyTorch, Hugging Face and the larger framework ecosystem </strong>—separating domain logic from cluster orchestration without locking you into an opinionated schema.</p>
+<hr />
+<h2 id="architectural-comparison">Architectural Comparison<a class="headerlink" href="#architectural-comparison" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Capability</th>
+<th style="text-align: left;">Declarative AutoML (e.g., Ludwig)</th>
+<th style="text-align: left;">Raw Ray / PyTorch Scripts</th>
+<th style="text-align: left;"><code>distrops</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Model &amp; Loop Freedom</strong></td>
+<td style="text-align: left;">Constrained to framework's internal ECD / trainer schema</td>
+<td style="text-align: left;">Unlimited (manual plumbing)</td>
+<td style="text-align: left;"><strong>Unlimited</strong> — compose native <code>transformers</code>, <code>torch</code>, or bespoke Python classes directly</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Zero-Coupling Custom Modules</strong></td>
+<td style="text-align: left;">Must implement framework encoder/decoder interfaces</td>
+<td style="text-align: left;">Yes (manual serialization)</td>
+<td style="text-align: left;"><strong>Yes</strong> — standalone <code>.py</code> files &amp; wheels run on workers with zero framework imports</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Multi-Stage DAG Composition</strong></td>
+<td style="text-align: left;">Fixed preprocessing → model pipeline</td>
+<td style="text-align: left;">Manual task chaining</td>
+<td style="text-align: left;"><strong>Custom DAG Composition</strong> — sequential stages define by user with compile-time <code>TypedDict</code> interface contracts</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cross-Stage Hyperparameter Search</strong></td>
+<td style="text-align: left;">Limited to schema-exposed hyperparameters</td>
+<td style="text-align: left;">Custom <code>param_space</code> wiring</td>
+<td style="text-align: left;"><strong>Universal</strong> — mark any argument at any stage or <code>_partial_</code> factory depth with <code>_search_space_</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cluster &amp; Storage Hygiene</strong></td>
+<td style="text-align: left;">Built-in Ray execution</td>
+<td style="text-align: left;">Custom actors &amp; callbacks required</td>
+<td style="text-align: left;"><strong>Built-in</strong> — fractional GPU packing, idempotent data caching, and global checkpoint pruning</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="three-core-architectural-commitments">Three Core Architectural Commitments<a class="headerlink" href="#three-core-architectural-commitments" title="Permanent link">&para;</a></h2>
+<h3 id="1-open-world-ecosystem-composition">1. Open-World Ecosystem Composition<a class="headerlink" href="#1-open-world-ecosystem-composition" title="Permanent link">&para;</a></h3>
+<p>You never choose between established libraries and custom research code. <code>distrops</code> treats off-the-shelf ecosystem packages (<code>transformers</code>, <code>torch</code>, <code>optuna</code>) and bespoke user modules identically—resolving, hydrating, and distributing them across worker nodes without forcing framework lock-in.</p>
+<h3 id="2-fail-fast-compile-time-guarantees">2. Fail-Fast Compile-Time Guarantees<a class="headerlink" href="#2-fail-fast-compile-time-guarantees" title="Permanent link">&para;</a></h3>
+<p>Distributed compute is too expensive to fail hours into a run due to a typo in a stage output key or an un-sampled hyperparameter distribution. <code>distrops</code> validates import paths, factory signatures, and cross-stage <code>TypedDict</code> contracts statically on the driver before allocating a single GPU.</p>
+<h3 id="3-production-hygiene-as-a-default">3. Production Hygiene as a Default<a class="headerlink" href="#3-production-hygiene-as-a-default" title="Permanent link">&para;</a></h3>
+<p>Operational concerns such as preventing concurrent trials from duplicating dataset preprocessing, isolating CUDA memory across sequential stages, packing multiple trials onto fractional GPUs, and pruning suboptimal model weights, are handled automatically by the runtime rather than left as an exercise for the researcher.</p>
+<hr />
+<h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Reference existing Python objects through configuration.</li>
-<li>Resolve and compose those objects into executable workflows.</li>
-<li>Bring your own custom modules and research ideas.</li>
-<li>Combine bespoke components with existing ecosystem components.</li>
-<li>Experiment with different combinations without rebuilding the orchestration layer.</li>
-<li>Execute composed workflows through distributed infrastructure.</li>
+<li><a href="../../tutorials/getting_started/"><strong>Getting Started</strong></a> — Install <code>distrops</code> and run your first single-run baseline and distributed HPO sweep in 60 seconds.</li>
+<li><a href="../../how_to/how_to_register_plugin/"><strong>Building &amp; Distributing Plugins</strong></a> — See how standalone research scripts, registered components, and Python wheels plug into <code>distrops</code>.</li>
 </ul>
-<p>The framework provides the orchestration, while users retain freedom over the components they want to use.</p>
-<h2 id="a-concrete-example-bespoke-loss-pytorch-adam">A concrete example: bespoke loss + PyTorch Adam<a class="headerlink" href="#a-concrete-example-bespoke-loss-pytorch-adam" title="Permanent link">&para;</a></h2>
-<p>Suppose you want to experiment with a custom loss function but use the established Adam optimizer from PyTorch.</p>
-<p><img alt="bring_your_module" src="../../assets/custom_loss_and_existing_optim_workflow.png" /></p>
-<p>From this example, the user does not choose between their own implementation and the existing ecosystem but use both declaratively.</p>
-<p>The same principle exhibited in this example applies to every other such as data selection, feature engineering, model architectures, evaluation functions, statistical methods, optimization algorithms, and other compatible Python components.</p>
-<h2 id="the-value-proposition">The value proposition<a class="headerlink" href="#the-value-proposition" title="Permanent link">&para;</a></h2>
-<ul>
-<li>
-<p>Leverage
-Reuse the Python ecosystem.</p>
-</li>
-<li>
-<p>Experiment
-Bring your own ideas.</p>
-</li>
-<li>
-<p>Scale
-Execute composed workflows distributedly.</p>
-</li>
-</ul>
-<h1 id="distrops">Distrops<a class="headerlink" href="#distrops" title="Permanent link">&para;</a></h1>
-<h3 id="plug-your-bespoke-modules-into-your-favorite-ecosystem-on-scale">Plug your bespoke modules into your favorite ecosystem on scale.<a class="headerlink" href="#plug-your-bespoke-modules-into-your-favorite-ecosystem-on-scale" title="Permanent link">&para;</a></h3>
-<p>A declarative, extensible framework for composing existing Python components and custom research ideas into executable, distributed workflows.</p>
-<p>Leverage the ecosystem. Bring your own ideas. Experiment without rebuilding the orchestration.</p>
 
 
 

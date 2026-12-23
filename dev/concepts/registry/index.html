@@ -84,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#registry-the-boundary-between-configuration-and-execution" class="md-skip">
+        <a href="#registry-interface-distropsregistry" class="md-skip">
           Skip to content
         </a>
       
@@ -547,18 +547,78 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#introduction" class="md-nav__link">
+  <a href="#built-in-registry-namespaces" class="md-nav__link">
     <span class="md-ellipsis">
-      Introduction
+      Built-In Registry Namespaces
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#registry-structure" class="md-nav__link">
+  <a href="#resolution-precedence-fallback-rules" class="md-nav__link">
     <span class="md-ellipsis">
-      Registry Structure
+      Resolution Precedence &amp; Fallback Rules
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programmatic-registration-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      Programmatic Registration API
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Programmatic Registration API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#decorator-registration-registryregister" class="md-nav__link">
+    <span class="md-ellipsis">
+      Decorator Registration (@registry.register)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inspecting-registered-symbols" class="md-nav__link">
+    <span class="md-ellipsis">
+      Inspecting Registered Symbols
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#declaring-registry-entries-in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      Declaring Registry Entries in YAML
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distributed-cluster-consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      Distributed Cluster Consistency
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      Related Pages
     </span>
   </a>
   
@@ -2010,18 +2070,78 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#introduction" class="md-nav__link">
+  <a href="#built-in-registry-namespaces" class="md-nav__link">
     <span class="md-ellipsis">
-      Introduction
+      Built-In Registry Namespaces
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#registry-structure" class="md-nav__link">
+  <a href="#resolution-precedence-fallback-rules" class="md-nav__link">
     <span class="md-ellipsis">
-      Registry Structure
+      Resolution Precedence &amp; Fallback Rules
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programmatic-registration-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      Programmatic Registration API
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Programmatic Registration API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#decorator-registration-registryregister" class="md-nav__link">
+    <span class="md-ellipsis">
+      Decorator Registration (@registry.register)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inspecting-registered-symbols" class="md-nav__link">
+    <span class="md-ellipsis">
+      Inspecting Registered Symbols
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#declaring-registry-entries-in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      Declaring Registry Entries in YAML
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distributed-cluster-consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      Distributed Cluster Consistency
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      Related Pages
     </span>
   </a>
   
@@ -2046,17 +2166,114 @@
   
 
 
-<h1 id="registry-the-boundary-between-configuration-and-execution">Registry: the boundary between configuration and Execution<a class="headerlink" href="#registry-the-boundary-between-configuration-and-execution" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
-<p>The registry is the interface between declarative configuration and executable Python objects.</p>
-<p>The YAML configuration expresses what should be composed. The registry resolves names into Python objects that the framework can instantiate, configure, and execute.</p>
-<h2 id="registry-structure">Registry Structure<a class="headerlink" href="#registry-structure" title="Permanent link">&para;</a></h2>
-<p>distrops uses a so-called hierarchical namespace registry, where a single registry store is defined and used to 
-organize various objects. The objects are organize into registry_name that namespaces the them. The default registry name 
-used when one is not provided for registering objects is 'default'</p>
-<p>Objects must be search from the registry they were registered in by definining the registry_name.</p>
-<p><img alt="registry" src="../../assets/registry.png" /></p>
-<p>This diagram communicates a fundamental design principle: configuration does not need to contain executable Python code; it refers to registered objects through a controlled interface.</p>
+<h1 id="registry-interface-distropsregistry">Registry Interface (<code>distrops.registry</code>)<a class="headerlink" href="#registry-interface-distropsregistry" title="Permanent link">&para;</a></h1>
+<p><strong>Module:</strong> <code>distrops.registry.registry</code><br />
+<strong>Singleton Instance:</strong> <code>registry</code></p>
+<p><code>distrops</code> uses a <strong>centralized, namespace-isolated registry</strong> to decouple declarative YAML manifests from concrete Python implementations. Rather than hardcoding class references inside orchestration logic, components register themselves under concise string aliases (<code>"gradient_descent"</code>, <code>"prepare_huggingface_data"</code>) in a define namespace (<code>tasks</code>, <code>workflow</code>) or resolve directly via standard Python import dot-paths.</p>
+<hr />
+<h2 id="built-in-registry-namespaces">Built-In Registry Namespaces<a class="headerlink" href="#built-in-registry-namespaces" title="Permanent link">&para;</a></h2>
+<p><code>distrops</code> partitions registered symbols into isolated namespaces so tasks, models, and data loaders never collide even if they share identical short names:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Namespace (<code>registry_name</code>)</th>
+<th style="text-align: left;">Intended Component Type</th>
+<th style="text-align: left;">Built-In Registered Entries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>tasks</code></strong></td>
+<td style="text-align: left;">Atomic execution stages implementing <code>__call__(...) -&gt; TypedDict</code></td>
+<td style="text-align: left;"><code>"prepare_huggingface_data"</code>, <code>"gradient_descent"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>workflows</code></strong></td>
+<td style="text-align: left;">Composite workflows, custom loss modules, or pipeline stages</td>
+<td style="text-align: left;">User-registered workflows and losses</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>models</code></strong></td>
+<td style="text-align: left;">PyTorch <code>nn.Module</code> architectures or model factory functions</td>
+<td style="text-align: left;">User-registered model classes/factories</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>data_loaders</code></strong></td>
+<td style="text-align: left;">Custom dataset ingestion and batching callables</td>
+<td style="text-align: left;">User-registered data loaders</td>
+</tr>
+</tbody>
+</table>
+<p><em>(Custom namespaces can also be created dynamically by passing any string to <code>registry_name=...</code>.)</em></p>
+<hr />
+<h2 id="resolution-precedence-fallback-rules">Resolution Precedence &amp; Fallback Rules<a class="headerlink" href="#resolution-precedence-fallback-rules" title="Permanent link">&para;</a></h2>
+<p>Whenever <code>distrops</code> resolves a stage <code>name</code> or a nested <code>_target_</code> dictionary, it follows a deterministic two-step lookup:</p>
+<ol>
+<li><strong>Explicit Registry Lookup:</strong> Checks the target namespace (<code>_registry_</code>, defaulting to <code>"workflows"</code> for top-level stages) for an exact string match (<code>registry.get(name, registry_name)</code>).</li>
+<li><strong>Dynamic Import Fallback:</strong> If <code>name</code> is not found in the specified namespace, <code>distrops</code> treats <code>name</code> as a fully qualified Python import dot-path (e.g., <code>"torch.optim.AdamW"</code> or <code>"distrops_plugin_bespoke_net.BespokeClassifier"</code>) and imports the attribute via <code>importlib</code>. If neither succeeds, it raises a <code>KeyError</code> listing all valid symbols registered in that namespace.</li>
+</ol>
+<hr />
+<h2 id="programmatic-registration-api">Programmatic Registration API<a class="headerlink" href="#programmatic-registration-api" title="Permanent link">&para;</a></h2>
+<h3 id="decorator-registration-registryregister">Decorator Registration (<code>@registry.register</code>)<a class="headerlink" href="#decorator-registration-registryregister" title="Permanent link">&para;</a></h3>
+<p>Attach <code>@registry.register</code> to any class or callable to expose it under a short alias:</p>
+<div class="highlight"><pre><span></span><code>    <span class="kn">from</span><span class="w"> </span><span class="nn">distrops.registry.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">registry</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+    <span class="nd">@registry</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"mlp_classifier"</span><span class="p">,</span> <span class="n">registry_name</span><span class="o">=</span><span class="s2">"models"</span><span class="p">)</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">MLPClassifier</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">in_features</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+            <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fc</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">fc</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="inspecting-registered-symbols">Inspecting Registered Symbols<a class="headerlink" href="#inspecting-registered-symbols" title="Permanent link">&para;</a></h3>
+<p>You can query registered components programmatically on the driver or inside tests:</p>
+<div class="admonition example">
+<p class="admonition-title">Example</p>
+<div class="highlight"><pre><span></span><code>    <span class="kn">from</span><span class="w"> </span><span class="nn">distrops.registry.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">registry</span>
+    <span class="c1"># Retrieve a registered class or callable</span>
+    <span class="n">task_cls</span> <span class="o">=</span> <span class="n">registry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"gradient_descent"</span><span class="p">,</span> <span class="n">registry_name</span><span class="o">=</span><span class="s2">"tasks"</span><span class="p">)</span>
+
+    <span class="c1"># List all registered names inside a namespace</span>
+    <span class="n">available_tasks</span> <span class="o">=</span> <span class="n">registry</span><span class="o">.</span><span class="n">list_registered</span><span class="p">(</span><span class="s2">"tasks"</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<hr />
+<h2 id="declaring-registry-entries-in-yaml">Declaring Registry Entries in YAML<a class="headerlink" href="#declaring-registry-entries-in-yaml" title="Permanent link">&para;</a></h2>
+<p>Specify <code>_registry_:</code> to define the registry to access object or task from. For tasks defined in workflows, <code>name:</code> (for workflow stages) is use to access the name of registered task. For importable objects, <code>_target_:</code> is used to reference the import resolution path for python:</p>
+<div class="admonition example">
+<p class="admonition-title">Example</p>
+<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">plugins</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"/tmp/shared/plugins/mlp_plugin.py"</span>
+
+<span class="w">    </span><span class="nt">workflows</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"gradient_descent"</span>
+<span class="w">        </span><span class="nt">_registry_</span><span class="p">:</span><span class="w"> </span><span class="s">"tasks"</span>
+<span class="w">        </span><span class="nt">resources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> cpu</span><span class="p">:</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="nt"> gpu</span><span class="p">:</span><span class="w"> </span><span class="nv">0.5</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">        </span><span class="nt">model</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">_target_</span><span class="p">:</span><span class="w"> </span><span class="s">"mlp_classifier"</span>
+<span class="w">            </span><span class="nt">_registry_</span><span class="p">:</span><span class="w"> </span><span class="s">"models"</span>
+<span class="w">            </span><span class="nt">in_features</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
+<span class="w">            </span><span class="nt">num_classes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="w">        </span><span class="nt">optimizer</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">_target_</span><span class="p">:</span><span class="w"> </span><span class="s">"torch.optim.AdamW"</span><span class="w">   </span><span class="c1"># Falls back to importlib (no _registry_ needed)</span>
+<span class="w">            </span><span class="nt">_partial_</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">            </span><span class="nt">lr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-3</span>
+</code></pre></div>
+</div>
+<hr />
+<h2 id="distributed-cluster-consistency">Distributed Cluster Consistency<a class="headerlink" href="#distributed-cluster-consistency" title="Permanent link">&para;</a></h2>
+<p>Because remote Ray workers spawn in fresh processes, <code>distrops</code> automatically invokes <code>load_plugins()</code> on <strong>both</strong> the driver node and every remote worker prior to resolving any <code>_registry_</code> or <code>_target_</code> symbol—guaranteeing identical registry state across every node in the cluster.</p>
+<hr />
+<h2 id="related-pages">Related Pages<a class="headerlink" href="#related-pages" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../how_to/how_to_register_plugin/"><strong>Building &amp; Distributing Plugins</strong></a> — Compare <code>@registry.register</code> plugins against zero-dependency <code>distrops_plugin_*</code> scripts and installable <code>.whl</code> packages.</li>
+<li><a href="../../configuration/declaring_objects/"><strong>Declaring Entities &amp; Meta-Keys</strong></a> — Full specification for <code>_target_</code>, <code>_partial_</code>, <code>_search_space_</code>, and <code>_registry_</code>.</li>
+</ul>
 
 
 
