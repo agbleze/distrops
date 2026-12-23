@@ -1,57 +1,48 @@
-# Distrops — Plug your bespoke modules into your favorite ecosystem on scale.
+# Why `distrops`?
 
-A turnkey to leverage the existing Python ecosystem, bring in bespoke research ideas, compose them together, and execute the resulting workflows at distributed scale.
+**Plug your bespoke research modules into the Python ML ecosystem and execute the resulting workflows at distributed scale.**
 
+`distrops` is a declarative composition and distributed execution layer built on Ray. It is designed for ML teams that want the velocity of declarative configuration without sacrificing control over custom modeling, multi-stage data pipelines, or distributed resource efficiency.
 
-## The idea behind distrops
+---
 
-Researchers and engineers already have access to an enormous ecosystem of Python classes, functions, methods, and libraries.
+## The Industry Gap: The "Prototype-to-Cluster" Tax
 
-They shouldn't have to rewrite those components, build custom orchestration around every experiment, or commit to a single framework's way of doing things.
+When moving machine learning workflows from a single-GPU prototype to distributed multi-trial execution, engineering teams typically choose between two flawed extremes:
 
-With distrops, you can:
+1. **Schema-Locked Frameworks (e.g., Ludwig, Trainer Wrappers):** Declarative AutoML and trainer frameworks accelerate standard supervised templates, but impose rigid schema and subclass boundaries. The moment researchers introduce a custom loss function, novel architecture, or multi-stage data pipeline, teams are forced to fight framework hooks or fork internal trainers.
+2. **DIY Distributed Plumbing (`ray`, `torch.distributed`):** Building directly on low-level distributed primitives preserves modeling freedom, but imposes a heavy **orchestration rewrite tax**—forcing every team to repeatedly engineer boilerplate for stage sequencing, GPU memory isolation, inter-stage data handoffs, hyperparameter search wiring, and checkpoint pruning.
 
-- Reference existing Python objects through configuration.
-- Resolve and compose those objects into executable workflows.
-- Bring your own custom modules and research ideas.
-- Combine bespoke components with existing ecosystem components.
-- Experiment with different combinations without rebuilding the orchestration layer.
-- Execute composed workflows through distributed infrastructure.
+**`distrops` eliminates both bottlenecks.** It brings declarative YAML composition and Ray-native distributed execution to **arbitrary Python, PyTorch, Hugging Face and the larger framework ecosystem **—separating domain logic from cluster orchestration without locking you into an opinionated schema.
 
-The framework provides the orchestration, while users retain freedom over the components they want to use.
+---
 
+## Architectural Comparison
 
-## A concrete example: bespoke loss + PyTorch Adam
+| Capability | Declarative AutoML (e.g., Ludwig) | Raw Ray / PyTorch Scripts | `distrops` |
+| :--- | :--- | :--- | :--- |
+| **Model & Loop Freedom** | Constrained to framework's internal ECD / trainer schema | Unlimited (manual plumbing) | **Unlimited** — compose native `transformers`, `torch`, or bespoke Python classes directly |
+| **Zero-Coupling Custom Modules** | Must implement framework encoder/decoder interfaces | Yes (manual serialization) | **Yes** — standalone `.py` files & wheels run on workers with zero framework imports |
+| **Multi-Stage DAG Composition** | Fixed preprocessing → model pipeline | Manual task chaining | **Custom DAG Composition** — sequential stages define by user with compile-time `TypedDict` interface contracts |
+| **Cross-Stage Hyperparameter Search** | Limited to schema-exposed hyperparameters | Custom `param_space` wiring | **Universal** — mark any argument at any stage or `_partial_` factory depth with `_search_space_` |
+| **Cluster & Storage Hygiene** | Built-in Ray execution | Custom actors & callbacks required | **Built-in** — fractional GPU packing, idempotent data caching, and global checkpoint pruning |
 
-Suppose you want to experiment with a custom loss function but use the established Adam optimizer from PyTorch.
+---
 
-![bring_your_module](../assets/custom_loss_and_existing_optim_workflow.png)
+## Three Core Architectural Commitments
 
+### 1. Open-World Ecosystem Composition
+You never choose between established libraries and custom research code. `distrops` treats off-the-shelf ecosystem packages (`transformers`, `torch`, `optuna`) and bespoke user modules identically—resolving, hydrating, and distributing them across worker nodes without forcing framework lock-in.
 
-From this example, the user does not choose between their own implementation and the existing ecosystem but use both declaratively.
+### 2. Fail-Fast Compile-Time Guarantees
+Distributed compute is too expensive to fail hours into a run due to a typo in a stage output key or an un-sampled hyperparameter distribution. `distrops` validates import paths, factory signatures, and cross-stage `TypedDict` contracts statically on the driver before allocating a single GPU.
 
-The same principle exhibited in this example applies to every other such as data selection, feature engineering, model architectures, evaluation functions, statistical methods, optimization algorithms, and other compatible Python components.
+### 3. Production Hygiene as a Default
+Operational concerns such as preventing concurrent trials from duplicating dataset preprocessing, isolating CUDA memory across sequential stages, packing multiple trials onto fractional GPUs, and pruning suboptimal model weights, are handled automatically by the runtime rather than left as an exercise for the researcher.
 
+---
 
-## The value proposition
+## Next Steps
 
-- Leverage
-Reuse the Python ecosystem.
-
-- Experiment
-Bring your own ideas.
-
-- Scale
-Execute composed workflows distributedly.
-
-
-
-# Distrops
-
-### Plug your bespoke modules into your favorite ecosystem on scale.
-
-A declarative, extensible framework for composing existing Python components and custom research ideas into executable, distributed workflows.
-
-Leverage the ecosystem. Bring your own ideas. Experiment without rebuilding the orchestration.
-
-
+* [**Getting Started**](../tutorials/getting_started.md) — Install `distrops` and run your first single-run baseline and distributed HPO sweep in 60 seconds.
+* [**Building & Distributing Plugins**](../how_to/how_to_register_plugin.md) — See how standalone research scripts, registered components, and Python wheels plug into `distrops`.
