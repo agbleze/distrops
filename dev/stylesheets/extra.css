@@ -795,3 +795,184 @@ span.faint {
   padding: 2rem 1.5rem 0 1.5rem !important;
   border-top: none !important;
 }
+
+
+
+
+/* Make Mermaid diagrams crisp, high-contrast, and readable */
+.mermaid {
+  text-align: center;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--md-code-bg-color);
+  overflow-x: auto;
+}
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
+  font-family: var(--md-text-font-family), sans-serif !important;
+}
+
+
+/* Force crisp, adaptive contrast for Mermaid nodes & subgraphs in both Light & Dark mode */
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle {
+  fill: var(--md-default-bg-color) !important;
+  stroke: #0d9488 !important;
+  stroke-width: 1.75px !important;
+}
+
+.mermaid .cluster rect {
+  fill: var(--md-default-fg-color--lightest) !important;
+  stroke: var(--md-default-fg-color--lighter) !important;
+  rx: 8px !important;
+}
+
+.mermaid .nodeLabel,
+.mermaid .cluster-label,
+.mermaid .edgeLabel {
+  color: var(--md-default-fg-color) !important;
+  fill: var(--md-default-fg-color) !important;
+  font-family: var(--md-text-font-family), sans-serif !important;
+}
+
+.mermaid .edgeLabel rect {
+  fill: var(--md-code-bg-color) !important;
+}
+
+
+
+.mermaid .node rect,
+.mermaid .node polygon {
+  rx: 6px !important;
+  ry: 6px !important;
+}
+
+
+
+.mermaid-custom {
+  text-align: center;
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--md-code-bg-color);
+  overflow-x: auto;
+}
+
+.mermaid-custom svg {
+  max-width: 100%;
+  height: auto;
+}
+
+
+
+
+/* Semantic Node Palette — Light Mode (Default) */
+.mermaid-custom .worker > rect,
+.mermaid-custom .worker > polygon {
+  fill: #f0fdfa !important;
+  stroke: #0d9488 !important;
+  stroke-width: 1.8px !important;
+}
+
+.mermaid-custom .actor > rect,
+.mermaid-custom .actor > polygon {
+  fill: #fffbeb !important;
+  stroke: #f59e0b !important;
+  stroke-width: 2px !important;
+}
+
+.mermaid-custom .control > rect,
+.mermaid-custom .control > polygon {
+  fill: #eff6ff !important;
+  stroke: #3b82f6 !important;
+  stroke-width: 1.8px !important;
+}
+
+.mermaid-custom .storage > rect,
+.mermaid-custom .storage > polygon,
+.mermaid-custom .storage > path {
+  fill: #f8fafc !important;
+  stroke: #475569 !important;
+  stroke-width: 1.8px !important;
+}
+
+/* Semantic Node Palette — Dark Mode (Slate) */
+[data-md-color-scheme="slate"] .mermaid-custom .worker > rect,
+[data-md-color-scheme="slate"] .mermaid-custom .worker > polygon {
+  fill: #042f2e !important;
+  stroke: #2dd4bf !important;
+}
+
+[data-md-color-scheme="slate"] .mermaid-custom .actor > rect,
+[data-md-color-scheme="slate"] .mermaid-custom .actor > polygon {
+  fill: #451a03 !important;
+  stroke: #fbbf24 !important;
+}
+
+[data-md-color-scheme="slate"] .mermaid-custom .control > rect,
+[data-md-color-scheme="slate"] .mermaid-custom .control > polygon {
+  fill: #172554 !important;
+  stroke: #60a5fa !important;
+}
+
+[data-md-color-scheme="slate"] .mermaid-custom .storage > rect,
+[data-md-color-scheme="slate"] .mermaid-custom .storage > polygon,
+[data-md-color-scheme="slate"] .mermaid-custom .storage > path {
+  fill: #1e293b !important;
+  stroke: #94a3b8 !important;
+}
+
+
+
+/* Dashed border & subtle fill for subgraph containers */
+.mermaid-custom .cluster rect {
+  fill: rgba(148, 163, 184, 0.06) !important;
+  stroke: #94a3b8 !important;
+  stroke-width: 1.4px !important;
+  stroke-dasharray: 5 5 !important;
+  rx: 6px !important;
+  ry: 6px !important;
+}
+
+[data-md-color-scheme="slate"] .mermaid-custom .cluster rect {
+  fill: rgba(15, 23, 42, 0.45) !important;
+  stroke: #475569 !important;
+}
+
+/* Bold, top-left aligned subgraph labels */
+.mermaid-custom .cluster-label {
+  text-align: left !important;
+}
+
+.mermaid-custom .cluster-label span,
+.mermaid-custom .cluster-label text {
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+}
+
+/* Crisp edge label pills */
+.mermaid-custom .edgeLabel rect,
+.mermaid-custom .labelBkg {
+  background-color: var(--md-code-bg-color) !important;
+  fill: var(--md-code-bg-color) !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+}
+
+
+/* Pin subgraph titles to the top-left corner */
+.mermaid-custom .cluster-label foreignObject {
+  overflow: visible !important;
+}
+
+.mermaid-custom .cluster-label .nodeLabel {
+  text-align: left !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+}
