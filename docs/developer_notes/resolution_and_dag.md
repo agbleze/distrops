@@ -10,10 +10,10 @@ Before initializing Ray workers or claiming GPU Placement Groups, `distrops` com
 
 ```mermaid
 flowchart LR
-    YAML["Raw YAML"] --> PLUG["load_plugins()"]
-    PLUG --> MODE["Mode Guardrail\n Mode-Configuration match"]
-    MODE --> DAG["validate_pipeline_dag()\n Workflow I/O Audit"]
-    DAG --> EXEC["Dispatch\n train: resolve_config_targets \n hpo: extract_search_spaces"]
+    YAML["Raw YAML Manifest"] --> PLUG["1. load_plugins()"]
+    PLUG --> MODE["2. Mode Guardrail Check\n(assert_no_search_spaces / hpo_bounds)"]
+    MODE --> DAG["3. validate_pipeline_dag()\n(Static TypedDict & Signature Audit)"]
+    DAG --> EXEC["4. Dispatch\n(train: resolve_config_targets | hpo: extract_search_spaces)"]
 ```
 
 ---
