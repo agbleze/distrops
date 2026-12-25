@@ -2106,10 +2106,10 @@
 <h2 id="1-pre-flight-compilation-pipeline">1. Pre-Flight Compilation Pipeline<a class="headerlink" href="#1-pre-flight-compilation-pipeline" title="Permanent link">&para;</a></h2>
 <p>Before initializing Ray workers or claiming GPU Placement Groups, <code>distrops</code> compiles and audits the raw YAML manifest through a four-stage static pipeline on the driver:</p>
 <pre class="mermaid-custom"><code>flowchart LR
-    YAML["Raw YAML"] --&gt; PLUG["load_plugins()"]
-    PLUG --&gt; MODE["Mode Guardrail\n Mode-Configuration match"]
-    MODE --&gt; DAG["validate_pipeline_dag()\n Workflow I/O Audit"]
-    DAG --&gt; EXEC["Dispatch\n train: resolve_config_targets \n hpo: extract_search_spaces"]</code></pre>
+    YAML["Raw YAML Manifest"] --&gt; PLUG["1. load_plugins()"]
+    PLUG --&gt; MODE["2. Mode Guardrail Check\n(assert_no_search_spaces / hpo_bounds)"]
+    MODE --&gt; DAG["3. validate_pipeline_dag()\n(Static TypedDict &amp; Signature Audit)"]
+    DAG --&gt; EXEC["4. Dispatch\n(train: resolve_config_targets | hpo: extract_search_spaces)"]</code></pre>
 <hr />
 <h2 id="2-dynamic-plugin-hydration-srcdistropspluginpluginpy">2. Dynamic Plugin Hydration (<code>src/distrops/plugin/plugin.py</code>)<a class="headerlink" href="#2-dynamic-plugin-hydration-srcdistropspluginpluginpy" title="Permanent link">&para;</a></h2>
 <p><code>load_plugins(plugin_paths)</code> supports two loading strategies and runs identically on <strong>both</strong> the driver and every remote <code>_execute_isolated_stage</code> worker:</p>
