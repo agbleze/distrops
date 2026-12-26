@@ -2105,11 +2105,23 @@
 <hr />
 <h2 id="1-pre-flight-compilation-pipeline">1. Pre-Flight Compilation Pipeline<a class="headerlink" href="#1-pre-flight-compilation-pipeline" title="Permanent link">&para;</a></h2>
 <p>Before initializing Ray workers or claiming GPU Placement Groups, <code>distrops</code> compiles and audits the raw YAML manifest through a four-stage static pipeline on the driver:</p>
-<pre class="mermaid-custom"><code>flowchart LR
-    YAML["Raw YAML Manifest"] --&gt; PLUG["1. load_plugins()"]
-    PLUG --&gt; MODE["2. Mode Guardrail Check\n(assert_no_search_spaces / hpo_bounds)"]
-    MODE --&gt; DAG["3. validate_pipeline_dag()\n(Static TypedDict &amp; Signature Audit)"]
-    DAG --&gt; EXEC["4. Dispatch\n(train: resolve_config_targets | hpo: extract_search_spaces)"]</code></pre>
+<pre class="mermaid-custom"><code>flowchart TB
+    YAML["Raw YAML Manifest\n(workflows, plugins, config)"]:::storage
+    PLUG["load_plugins()\nDot-Path &amp; File-Path Hydration"]:::worker
+    MODE{"Mode Guardrail\n(distrops train vs. hpo)"}:::control
+    TRAIN_GUARD["distrops train:\nassert_no_search_spaces()"]:::control
+    HPO_GUARD["distrops hpo:\nPermit _search_space_ leaves"]:::actor
+    DAG["validate_pipeline_dag()\nStatic Signature &amp; TypedDict Audit"]:::control
+    EXEC_TRAIN["train Dispatch:\nresolve_config_targets(config)"]:::worker
+    EXEC_HPO["hpo Dispatch:\nextract_search_spaces(config)"]:::actor
+
+    YAML --&gt; PLUG --&gt; MODE
+    MODE --&gt;|"train"| TRAIN_GUARD
+    MODE --&gt;|"hpo"| HPO_GUARD
+    TRAIN_GUARD &amp; HPO_GUARD --&gt; DAG
+    DAG --&gt;|"train"| EXEC_TRAIN
+    DAG --&gt;|"hpo"| EXEC_HPO
+</code></pre>
 <hr />
 <h2 id="2-dynamic-plugin-hydration-srcdistropspluginpluginpy">2. Dynamic Plugin Hydration (<code>src/distrops/plugin/plugin.py</code>)<a class="headerlink" href="#2-dynamic-plugin-hydration-srcdistropspluginpluginpy" title="Permanent link">&para;</a></h2>
 <p><code>load_plugins(plugin_paths)</code> supports two loading strategies and runs identically on <strong>both</strong> the driver and every remote <code>_execute_isolated_stage</code> worker:</p>
@@ -2191,6 +2203,31 @@
 <p>Replaces the <code>_search_space_</code> dictionary leaf with the concrete value sampled by specified library, example Ray Tune (<code>OptunaSearch</code>), producing a fully concrete config tree for <code>PipelineOrchestrator</code>.</p>
 </li>
 </ol>
+<pre class="mermaid-custom"><code>flowchart TB
+    subgraph DriverAST["1. Compile-Time AST Extraction (Driver)"]
+        direction TB
+        RAW["Manifest Tree with _search_space_: true"]:::storage
+        EXT["extract_search_spaces(config)\nStrip meta-key &amp; resolve Ray Tune domain"]:::actor
+        DOT["param_space Dict\n{'workflows.1.params.optimizer.lr': loguniform(...)}"]:::storage
+        RAW --&gt; EXT --&gt; DOT
+    end
+
+    subgraph WorkerAST["2. Per-Trial Reconstruction &amp; Post-Order Resolution"]
+        direction TB
+        SAMP["OptunaSearch / Tuner\nSamples concrete trial values"]:::control
+        INJ["_apply_sampled_params(base_config, sampled)\nDeep-copy &amp; replace dot-path leaves"]:::actor
+        POST["resolve_config_targets(node)\nBottom-Up (Post-Order) Traversal"]:::worker
+        LOOKUP["_resolve_target_callable()\nRegistry lookup or importlib dot-path"]:::worker
+        PART{"_partial_ flag?"}:::control
+        INST["_partial_: false (default)\ntarget_obj(**kwargs) -&gt; Instance"]:::worker
+        FACT["_partial_: true\nfunctools.partial(target_obj, **kwargs)"]:::actor
+
+        SAMP --&gt; INJ --&gt; POST --&gt; LOOKUP --&gt; PART
+        PART --&gt;|"false"| INST
+        PART --&gt;|"true"| FACT
+    end
+
+    DOT --&gt;|"Tune Search Space"| SAMP</code></pre>
 <hr />
 <h2 id="5-static-typeddict-dag-validator-srcdistropsvalidationdag_validatorpy">5. Static <code>TypedDict</code> DAG Validator (<code>src/distrops/validation/dag_validator.py</code>)<a class="headerlink" href="#5-static-typeddict-dag-validator-srcdistropsvalidationdag_validatorpy" title="Permanent link">&para;</a></h2>
 <p><code>validate_pipeline_dag(config)</code> verifies pipeline integrity without executing task bodies:</p>
@@ -2227,6 +2264,28 @@
 </ul>
 </li>
 </ol>
+<pre class="mermaid-custom"><code>flowchart TB
+    SEED["1. Seed Initial Context\navailable_keys = set(config.keys())"]:::storage
+
+    subgraph StageLoop["2. Sequential Workflow Audit (for each stage in workflows)"]
+        direction TB
+        SIG["Resolve Stage Callable\nInspect inspect.signature(__call__)"]:::control
+        REQ{"All required params\nin available_keys | step_params?"}:::control
+        ERR["Raise PipelineValidationError\n(Unsatisfied Stage Input)"]:::actor
+        NEST["_validate_nested_targets()\nDry-run _target_ / _partial_ signatures"]:::worker
+        HINT["Read return type hint\ntyping.get_type_hints(__call__)['return']"]:::worker
+        MERGE["If TypedDict:\navailable_keys |= __required_keys__ | __optional_keys__"]:::storage
+
+        SIG --&gt; REQ
+        REQ --&gt;|"No"| ERR
+        REQ --&gt;|"Yes"| NEST --&gt; HINT --&gt; MERGE
+    end
+
+    PASS["Validation Passed\nSafe to Provision Ray Resources"]:::worker
+
+    SEED --&gt; StageLoop
+    MERGE -.-&gt;|"Next Stage"| SIG
+    StageLoop --&gt;|"All Stages Valid"| PASS</code></pre>
 
 
 
