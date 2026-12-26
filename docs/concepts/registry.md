@@ -7,6 +7,33 @@
 
 ---
 
+```mermaid
+flowchart TB
+    subgraph Hydration["1. Cluster-Wide Singleton Hydration (Driver & Remote Workers)"]
+        direction TB
+        PLUG["Plugin Sources\n(@registry.register / distrops_plugin_*)"]:::storage
+        LOAD["load_plugins()\nRuns on Driver & Every Ray Worker"]:::worker
+        REG["registry Singleton\nNamespaces: tasks | workflows | models | data_loaders"]:::actor
+        PLUG --> LOAD --> REG
+    end
+
+    subgraph Lookup["2. Deterministic Symbol Resolution"]
+        direction TB
+        YAML["YAML Declaration\nname / _target_ + _registry_"]:::storage
+        GET["Step 1: Explicit Namespace Lookup\nregistry.get(name, registry_name)"]:::control
+        HIT{"Found in\nNamespace?"}:::control
+        RET["Return Registered\nClass or Callable"]:::worker
+        FALLBACK["Step 2: importlib Fallback\nImport dot-path or raise KeyError"]:::actor
+
+        YAML --> GET --> HIT
+        HIT -->|"Yes"| RET
+        HIT -->|"No"| FALLBACK
+    end
+
+    REG -.->|"Queries Namespace"| GET
+
+```
+
 ## Built-In Registry Namespaces
 
 `distrops` partitions registered symbols into isolated namespaces so tasks, models, and data loaders never collide even if they share identical short names:
