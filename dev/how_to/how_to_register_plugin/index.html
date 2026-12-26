@@ -517,6 +517,52 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../concepts/preflight_validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Pre-Flight DAG & Configuration Validation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/idempotent_distributed_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Idempotent Distributed Workflows & Process Isolation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -529,10 +575,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_5" >
         
           
-          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2_5" id="__nav_2_2_5_label" tabindex="0">
             
   
   
@@ -545,8 +591,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2_3">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_5">
             <span class="md-nav__icon md-icon"></span>
             Configuration
           </label>
@@ -691,6 +737,29 @@
   
   <span class="md-ellipsis">
     How to use LLM Data Preprocess Task
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/gradient_descent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    How to use Gradient Descent Task
     
   </span>
   
@@ -2313,7 +2382,7 @@
 
 
 <h1 id="building-distributing-plugins">Building &amp; Distributing Plugins<a class="headerlink" href="#building-distributing-plugins" title="Permanent link">&para;</a></h1>
-<p><code>distrops</code> is engineered around an <strong>open-world extension model</strong>. Rather than forcing researchers and ML engineers to subclass rigid framework trainers or modify core orchestration source code, <code>distrops</code> supports <strong>three progressive levels of integration</strong>—ranging from zero-dependency standalone scripts to registered ecosystem plugins and installable Python packages. None of these require modifying <code>distrops</code> codebase but rather working in your own environment. <code>distrops</code> treats user-authored PyTorch modules, loss functions, data loaders, general python objects and multi-stage tasks as first-class plugins resolve dynamically at runtime across the Ray cluster.</p>
+<p><code>distrops</code> is engineered around an <strong>open-world extension model</strong>. Rather than forcing researchers and ML engineers to subclass rigid framework trainers or modify core orchestration source code, <code>distrops</code> supports <strong>three progressive levels of integration</strong>—ranging from zero-dependency standalone scripts to registered ecosystem plugins and installable Python packages. None of these require modifying <code>distrops</code> codebase but rather working in your own environment. <code>distrops</code> treats user-authored PyTorch modules, loss functions, data loaders, general python objects and multi-stage tasks as first-class plugins resolved dynamically at runtime across the Ray cluster.</p>
 <p>In this article, we will demonstrate interfacing plugins with distrops by writing custom models, losses, data loaders, or single tasks across the 3 integration patterns.</p>
 <hr />
 <h2 id="architectural-design-distributed-hydration-without-closure-drift">Architectural Design: Distributed Hydration Without Closure Drift<a class="headerlink" href="#architectural-design-distributed-hydration-without-closure-drift" title="Permanent link">&para;</a></h2>
@@ -2326,6 +2395,18 @@
 </ol>
 <hr />
 <h2 id="choosing-the-right-integration-pattern">Choosing the right integration pattern<a class="headerlink" href="#choosing-the-right-integration-pattern" title="Permanent link">&para;</a></h2>
+<pre class="mermaid-custom"><code>flowchart TB
+    subgraph Patterns["Three Open-World Extension Patterns"]
+        direction TB
+        P1["1. Registered Plugin\n@registry.register(name, registry_name)"]:::actor
+        P2["2. Zero-Dependency .py Script\ndistrops_plugin_&lt;stem&gt; + cloudpickle by value"]:::worker
+        P3["3. Installable Python Wheel (.whl)\nStandard Python package on cluster"]:::storage
+    end
+
+    HYDRATE["Idempotent Hydration: load_plugins()\nRuns independently on Driver &amp; Remote Ray Workers"]:::control
+    RESOLVE["Runtime Symbol Resolution\nregistry.get() or importlib dot-path"]:::worker
+
+    P1 &amp; P2 &amp; P3 --&gt; HYDRATE --&gt; RESOLVE</code></pre>
 <table>
 <thead>
 <tr>
@@ -2339,7 +2420,7 @@
 <tr>
 <td style="text-align: left;"><strong>1. Registered Plugin (<code>@registry.register</code>)</strong></td>
 <td style="text-align: left;">Imports <code>registry</code> from <code>distrops</code></td>
-<td style="text-align: left;">Use <code>registry_name</code> argument passed to @registry.register as value to <code>_registry_</code> or can be omited if its same name as parent key. To reference the object, use value passed to <code>name</code> argument in <code>@registry.register</code> Short alias (<code>name: "focal_loss"</code>, <code>_registry_: "workflows"</code>)</td>
+<td style="text-align: left;">Use <code>registry_name</code> argument passed to @registry.register as value to <code>_registry_</code> or can be omitted if it matches the parent key. To reference the object, use value passed to <code>name</code> argument in <code>@registry.register</code> Short alias (<code>name: "focal_loss"</code>, <code>_registry_: "workflows"</code>)</td>
 <td style="text-align: left;">Shared team repositories, standardized internal building blocks, and concise YAML configs.</td>
 </tr>
 <tr>
@@ -2362,7 +2443,7 @@
 <h4 id="1-define-register-components-pluginscustom_blockspy">1. Define &amp; Register Components (<code>plugins/custom_blocks.py</code>)<a class="headerlink" href="#1-define-register-components-pluginscustom_blockspy" title="Permanent link">&para;</a></h4>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Note that, the name chosen by the user to refer to the custom model architecture <code>GatedResidualMLP</code> and the registry to register it in are provided to <code>@registry.register</code> decorater as "gated_residual_mlp" and "models" respectively.</p>
+<p>Note that, the name chosen by the user to refer to the custom model architecture <code>GatedResidualMLP</code> and the registry to register it in are provided to <code>@registry.register</code> decorator as "gated_residual_mlp" and "models" respectively.</p>
 </div>
 <div class="highlight"><pre><span></span><code>    <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
@@ -2406,7 +2487,7 @@
 <p>Note how the full path to the file containing the custom code ("/mnt/shared/plugins/custom_blocks.py") 
 defining the objects we want to use is passed to 
 <code>plugins</code>, then the registered object is refered to using <code>_target_: "gated_residual_mlp"</code> and the registry to 
-access it from is define with <code>_registry_: "models"</code>. The references made in the configuration file directly corresponds 
+access it from is defined with <code>_registry_: "models"</code>. The references made in the configuration file directly corresponds 
 to what is define in the plugins (python module files).</p>
 </div>
 <div class="admonition example">
@@ -2474,11 +2555,11 @@ to what is define in the plugins (python module files).</p>
 <h4 id="2-reference-via-distrops_plugin_module_name-in-yaml">2. Reference via <code>distrops_plugin_&lt;module_name&gt;.*</code> in YAML<a class="headerlink" href="#2-reference-via-distrops_plugin_module_name-in-yaml" title="Permanent link">&para;</a></h4>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Note how the python file full path (tmp/research/bespoke_net.py) containing the custom model to be use (BespokeClassifier) 
+<p>Note how the python file full path (tmp/research/bespoke_net.py) containing the custom model to be used (BespokeClassifier) 
 is listed in <code>plugins</code> in the configuration. It is then directly reference for use in the configuration model block by declaring its 
 import path as a discoverable plugin in distrops <code>_target_: distrops_plugin_bespoke_net.BespokeClassifier</code>.</p>
 <p>So <code>../bespoke_net.py</code> maps to <code>distrops_plugin_bespoke_net</code> as the module, 
-then the python object (class, function) which is BespokeClassifier can be access with pythonic dot notation.</p>
+then the python object (class, function) which is BespokeClassifier can be accessed with pythonic dot notation.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -2508,9 +2589,9 @@ then the python object (class, function) which is BespokeClassifier can be acces
 </div>
 <hr />
 <h2 id="pattern-3-installable-python-packages-whl">Pattern 3: Installable Python Packages (<code>.whl</code>)<a class="headerlink" href="#pattern-3-installable-python-packages-whl" title="Permanent link">&para;</a></h2>
-<p>For production multi-node Ray clusters and versioned team libraries, package your custom ypthon codebase (models, data loaders, and tasks) as a standard installable Python wheel (<code>pip install my-org-ml-extensions</code>).</p>
+<p>For production multi-node Ray clusters and versioned team libraries, package your custom Python codebase (models, data loaders, and tasks) as a standard installable Python wheel (<code>pip install my-org-ml-extensions</code>).</p>
 <h4 id="1-structure-install-your-extension-package">1. Structure &amp; Install Your Extension Package<a class="headerlink" href="#1-structure-install-your-extension-package" title="Permanent link">&para;</a></h4>
-<p>Any python packaging tools and setup can be use to produce your installable package </p>
+<p>Any python packaging tools and setup can be used to produce your installable package </p>
 <pre><code>my_org_ml/
 ├── pyproject.toml
 └── src/

@@ -548,7 +548,16 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Three Core Architectural Commitments">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-l-e-s-philosophy" class="md-nav__link">
+    <span class="md-ellipsis">
+      The L · E · S Philosophy
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The L · E · S Philosophy">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -630,6 +639,52 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../preflight_validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Pre-Flight DAG & Configuration Validation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../idempotent_distributed_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Idempotent Distributed Workflows & Process Isolation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -642,10 +697,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_5" >
         
           
-          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2_5" id="__nav_2_2_5_label" tabindex="0">
             
   
   
@@ -658,8 +713,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2_3">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_5">
             <span class="md-nav__icon md-icon"></span>
             Configuration
           </label>
@@ -804,6 +859,29 @@
   
   <span class="md-ellipsis">
     How to use LLM Data Preprocess Task
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/gradient_descent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    How to use Gradient Descent Task
     
   </span>
   
@@ -2039,7 +2117,16 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Three Core Architectural Commitments">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-l-e-s-philosophy" class="md-nav__link">
+    <span class="md-ellipsis">
+      The L · E · S Philosophy
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The L · E · S Philosophy">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2106,6 +2193,27 @@
 <p><strong>Plug your bespoke research modules into the Python ML ecosystem and execute the resulting workflows at distributed scale.</strong></p>
 <p><code>distrops</code> is a declarative composition and distributed execution layer built on Ray. It is designed for ML teams that want the velocity of declarative configuration without sacrificing control over custom modeling, multi-stage data pipelines, or distributed resource efficiency.</p>
 <hr />
+<pre class="mermaid-custom"><code>flowchart TB
+    subgraph Top["1. Open-World Python &amp; Research Layer (Zero Lock-In)"]
+        direction TB
+        ECO["Python ML Ecosystem\nPyTorch | Hugging Face | Optuna | Scikit-Learn"]:::worker
+        BESPOKE["Bespoke Research Modules\nCustom .py Plugins | Registered Classes | Wheels"]:::actor
+    end
+
+    subgraph Core["2. distrops Declarative &amp; Compile-Time Layer"]
+        direction TB
+        YAML["Declarative YAML Manifest\n_target_ | _partial_ | _registry_ | _search_space_"]:::storage
+        GUARD["Pre-Flight Static Compiler\nSignature Audit &amp; TypedDict DAG Validation"]:::control
+        YAML --&gt; GUARD
+    end
+
+    subgraph Bottom["3. Ray Distributed Execution &amp; Hygiene Layer"]
+        direction TB
+        EXEC["Isolated Stage Execution &amp; Fractional GPUs\nIdempotent Data Sync | Global Checkpoint Pruning"]:::worker
+    end
+
+    ECO &amp; BESPOKE --&gt; YAML
+    GUARD --&gt; EXEC</code></pre>
 <h2 id="the-industry-gap-the-prototype-to-cluster-tax">The Industry Gap: The "Prototype-to-Cluster" Tax<a class="headerlink" href="#the-industry-gap-the-prototype-to-cluster-tax" title="Permanent link">&para;</a></h2>
 <p>When moving machine learning workflows from a single-GPU prototype to distributed multi-trial execution, engineering teams typically choose between two flawed extremes:</p>
 <ol>
@@ -2159,6 +2267,36 @@
 </table>
 <hr />
 <h2 id="three-core-architectural-commitments">Three Core Architectural Commitments<a class="headerlink" href="#three-core-architectural-commitments" title="Permanent link">&para;</a></h2>
+<h2 id="the-l-e-s-philosophy">The <code>L · E · S</code> Philosophy<a class="headerlink" href="#the-l-e-s-philosophy" title="Permanent link">&para;</a></h2>
+<p>Three core principles that bridge raw distributed primitives and rigid no-code engines—<strong>Just Declare</strong>:</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0 3 7l1.63 1.27L12 14l7.36-5.73L21 7zm7.37 10.73L12 16.47l-7.38-5.73L3 12l9 7 9-7zm0 5L12 21.47l-7.38-5.73L3 17l9 7 9-7z"/></svg></span> <strong>L — Leverage</strong></p>
+<hr />
+<p><strong>Build on the existing ecosystem.</strong><br />
+Reuse existing classes, functions, models, optimizers, and schedulers from PyTorch, Hugging Face, and Optuna directly through YAML configuration and namespace-isolated registry resolution.</p>
+<hr />
+<p><a href="../registry/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Explore Registry &amp; Resolution</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"/></svg></span> <strong>E — Experiment</strong></p>
+<hr />
+<p><strong>Bring your own ideas.</strong><br />
+Introduce custom Python modules, adapt interfaces, and combine bespoke research components with off-the-shelf ecosystem implementations—zero framework lock-in or codebase edits required.</p>
+<hr />
+<p><a href="../../how_to/how_to_register_plugin/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Building &amp; Distributing Plugins</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 2c-1.11 0-2 .89-2 2v3c0 1.11.89 2 2 2h1v2H2v2h4v2H5c-1.11 0-2 .89-2 2v3c0 1.11.89 2 2 2h4c1.11 0 2-.89 2-2v-3c0-1.11-.89-2-2-2H8v-2h8v2h-1c-1.11 0-2 .89-2 2v3c0 1.11.89 2 2 2h4c1.11 0 2-.89 2-2v-3c0-1.11-.89-2-2-2h-1v-2h4v-2h-9V9h1c1.11 0 2-.89 2-2V4c0-1.11-.89-2-2-2zm0 2h4v3h-4zM5 17h4v3H5zm10 0h4v3h-4z"/></svg></span> <strong>S — Scale</strong></p>
+<hr />
+<p><strong>Execute composed workflows at distributed scale.</strong><br />
+Leverage Ray Placement Groups, fractional GPU packing, idempotent data caching, and global checkpoint pruning without writing distributed orchestration boilerplate.</p>
+<hr />
+<p><a href="../../how_to/compose_workflow_from_tasks/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Distributed Execution Internals</a></p>
+</li>
+</ul>
+</div>
 <h3 id="1-open-world-ecosystem-composition">1. Open-World Ecosystem Composition<a class="headerlink" href="#1-open-world-ecosystem-composition" title="Permanent link">&para;</a></h3>
 <p>You never choose between established libraries and custom research code. <code>distrops</code> treats off-the-shelf ecosystem packages (<code>transformers</code>, <code>torch</code>, <code>optuna</code>) and bespoke user modules identically—resolving, hydrating, and distributing them across worker nodes without forcing framework lock-in.</p>
 <h3 id="2-fail-fast-compile-time-guarantees">2. Fail-Fast Compile-Time Guarantees<a class="headerlink" href="#2-fail-fast-compile-time-guarantees" title="Permanent link">&para;</a></h3>

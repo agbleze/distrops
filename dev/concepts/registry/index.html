@@ -16,7 +16,7 @@
         <link rel="prev" href="../why_distrops/">
       
       
-        <link rel="next" href="../../configuration/config_schema_and_reference/">
+        <link rel="next" href="../preflight_validation/">
       
       
       <link rel="icon" href="../../assets/logo/logo.svg">
@@ -639,6 +639,52 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../preflight_validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Pre-Flight DAG & Configuration Validation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../idempotent_distributed_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Idempotent Distributed Workflows & Process Isolation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -651,10 +697,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_5" >
         
           
-          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2_5" id="__nav_2_2_5_label" tabindex="0">
             
   
   
@@ -667,8 +713,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2_3">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_5">
             <span class="md-nav__icon md-icon"></span>
             Configuration
           </label>
@@ -813,6 +859,29 @@
   
   <span class="md-ellipsis">
     How to use LLM Data Preprocess Task
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/gradient_descent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    How to use Gradient Descent Task
     
   </span>
   
@@ -2125,6 +2194,30 @@
 <strong>Singleton Instance:</strong> <code>registry</code></p>
 <p><code>distrops</code> uses a <strong>centralized, namespace-isolated registry</strong> to decouple declarative YAML manifests from concrete Python implementations. Rather than hardcoding class references inside orchestration logic, components register themselves under concise string aliases (<code>"gradient_descent"</code>, <code>"prepare_huggingface_data"</code>) in a define namespace (<code>tasks</code>, <code>workflow</code>) or resolve directly via standard Python import dot-paths.</p>
 <hr />
+<pre class="mermaid-custom"><code>flowchart TB
+    subgraph Hydration["1. Cluster-Wide Singleton Hydration (Driver &amp; Remote Workers)"]
+        direction TB
+        PLUG["Plugin Sources\n(@registry.register / distrops_plugin_*)"]:::storage
+        LOAD["load_plugins()\nRuns on Driver &amp; Every Ray Worker"]:::worker
+        REG["registry Singleton\nNamespaces: tasks | workflows | models | data_loaders"]:::actor
+        PLUG --&gt; LOAD --&gt; REG
+    end
+
+    subgraph Lookup["2. Deterministic Symbol Resolution"]
+        direction TB
+        YAML["YAML Declaration\nname / _target_ + _registry_"]:::storage
+        GET["Step 1: Explicit Namespace Lookup\nregistry.get(name, registry_name)"]:::control
+        HIT{"Found in\nNamespace?"}:::control
+        RET["Return Registered\nClass or Callable"]:::worker
+        FALLBACK["Step 2: importlib Fallback\nImport dot-path or raise KeyError"]:::actor
+
+        YAML --&gt; GET --&gt; HIT
+        HIT --&gt;|"Yes"| RET
+        HIT --&gt;|"No"| FALLBACK
+    end
+
+    REG -.-&gt;|"Queries Namespace"| GET
+</code></pre>
 <h2 id="built-in-registry-namespaces">Built-In Registry Namespaces<a class="headerlink" href="#built-in-registry-namespaces" title="Permanent link">&para;</a></h2>
 <p><code>distrops</code> partitions registered symbols into isolated namespaces so tasks, models, and data loaders never collide even if they share identical short names:</p>
 <table>

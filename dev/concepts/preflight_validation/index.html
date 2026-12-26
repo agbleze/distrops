@@ -13,6 +13,10 @@
         <link rel="canonical" href="https://github.io/agbleze/distrops/dev/concepts/preflight_validation/">
       
       
+        <link rel="prev" href="../registry/">
+      
+      
+        <link rel="next" href="../idempotent_distributed_workflow/">
       
       
       <link rel="icon" href="../../assets/logo/logo.svg">
@@ -117,7 +121,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Pre-Flight DAG &amp; Configuration Validation
+              Pre-Flight DAG & Configuration Validation
             
           </span>
         </div>
@@ -247,10 +251,12 @@
   
   
   
+    
+  
   
     
     
-      <li class="md-tabs__item">
+      <li class="md-tabs__item md-tabs__item--active">
         <a href="../../tutorials/getting_started/" class="md-tabs__link">
           
   
@@ -353,24 +359,29 @@
       
   
   
+    
   
   
+  
     
     
     
     
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
             
   
   
@@ -383,7 +394,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             User Guide
@@ -417,6 +428,8 @@
                 
   
   
+    
+  
   
   
     
@@ -427,11 +440,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
         
           
           <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
@@ -447,7 +460,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_2_2">
             <span class="md-nav__icon md-icon"></span>
             Concepts
@@ -504,6 +517,130 @@
                 
   
   
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Pre-Flight DAG & Configuration Validation
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Pre-Flight DAG & Configuration Validation
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#validation-lifecycle-failure-guarantees" class="md-nav__link">
+    <span class="md-ellipsis">
+      Validation Lifecycle &amp; Failure Guarantees
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-multi-stage-typeddict-graph-simulation-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      How Multi-Stage TypedDict Graph Simulation Works
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mode-isolation-distrops-train-vs-distrops-hpo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mode Isolation: distrops train vs. distrops hpo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      Related Concepts
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../idempotent_distributed_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Idempotent Distributed Workflows & Process Isolation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
   
   
     
@@ -518,10 +655,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_5" >
         
           
-          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2_5" id="__nav_2_2_5_label" tabindex="0">
             
   
   
@@ -534,8 +671,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2_3">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_5">
             <span class="md-nav__icon md-icon"></span>
             Configuration
           </label>
@@ -680,6 +817,29 @@
   
   <span class="md-ellipsis">
     How to use LLM Data Preprocess Task
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/gradient_descent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    How to use Gradient Descent Task
     
   </span>
   
@@ -1949,6 +2109,26 @@
 <p>In distributed ML clusters, configuration errors—such as a typo in an import dot-path, a missing required parameter in Stage 2, or an un-sampled hyperparameter distribution—often surface only <strong>after</strong> expensive GPU clusters have been provisioned and upstream preprocessing stages have run for minutes or hours.</p>
 <p><code>distrops</code> eliminates wasted cluster time by validating the configuration before even starting actual workflow orchestration. It runs <strong>compile-time static validation pass</strong> on the driver node before initializing Ray workers or claiming GPUs.</p>
 <hr />
+<pre class="mermaid-custom"><code>flowchart TB
+    YAML["CLI Invocation\ndistrops train | distrops hpo"]:::storage
+
+    subgraph Preflight["Driver Pre-Flight Gate (0 GPUs)"]
+        direction TB
+        P1["1. Mode &amp; Search-Space Guardrails\nCheck _search_space_ vs. hpo_bounds"]:::control
+        P2["2. Symbol &amp; Registry Resolution\nVerify _registry_ &amp; importlib dot-paths"]:::worker
+        P3["3. Signature &amp; Factory Audit\nInspect __init__ &amp; _partial_ kwargs"]:::worker
+        P4["4. TypedDict Graph Simulation\nStage 0 (DataPrepOutput) -&gt; Stage 1 (gradient_descent)"]:::control
+        PASS{"All Checks\nPass?"}:::control
+
+        P1 --&gt; P2 --&gt; P3 --&gt; P4 --&gt; PASS
+    end
+
+    FAIL["Abort Immediately\nPipelineValidationError / KeyError"]:::actor
+    RAY["Provision Ray Cluster &amp; GPUs\nDispatch Isolated Stage Workers"]:::worker
+
+    YAML --&gt; P1
+    PASS --&gt;|"No"| FAIL
+    PASS --&gt;|"Yes"| RAY</code></pre>
 <h2 id="validation-lifecycle-failure-guarantees">Validation Lifecycle &amp; Failure Guarantees<a class="headerlink" href="#validation-lifecycle-failure-guarantees" title="Permanent link">&para;</a></h2>
 <p>When you invoke <code>distrops train</code> or <code>distrops hpo</code>, the framework executes four static checks in sequence before dispatching any remote tasks:</p>
 <table>

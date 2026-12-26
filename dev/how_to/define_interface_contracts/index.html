@@ -517,6 +517,52 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../concepts/preflight_validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Pre-Flight DAG & Configuration Validation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/idempotent_distributed_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Idempotent Distributed Workflows & Process Isolation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -529,10 +575,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_5" >
         
           
-          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2_5" id="__nav_2_2_5_label" tabindex="0">
             
   
   
@@ -545,8 +591,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2_3">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_5">
             <span class="md-nav__icon md-icon"></span>
             Configuration
           </label>
@@ -691,6 +737,29 @@
   
   <span class="md-ellipsis">
     How to use LLM Data Preprocess Task
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/gradient_descent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    How to use Gradient Descent Task
     
   </span>
   
@@ -2049,10 +2118,29 @@
 
 
 <h1 id="defining-stage-interface-contracts">Defining Stage Interface Contracts<a class="headerlink" href="#defining-stage-interface-contracts" title="Permanent link">&para;</a></h1>
-<p><code>distrops</code> composes multi-stage workflow without brittle string interpolation templates (<code>${stages.0.*}</code>). Instead, stages declare explicit <strong>interface contracts</strong> using Python's <code>TypedDict</code> and standard <code>__call__</code> parameter signatures and by this, enable smooth and implicit wiring of independent tasks without requiring explicite declaration of upstream task output as input in downstream tasks <code>params</code> in configuration. Because the output of upstream task is feed directly to match input of downstream, the output data format is expected to be one that can be unpack to match it hence Python's <code>TypedDict</code> is preferred.</p>
-<p>An upstream task that does not return any output and returns <code>None</code> for that matter does not feed downstream task with input. It is also possible for just directly declare the paths that an upstream task persisted its result to in the configuration of the downstream task if the upstream task does not return the values, though this is not encourage.</p>
+<p><code>distrops</code> composes multi-stage workflows without brittle string interpolation templates (<code>${stages.0.*}</code>). Instead, stages declare explicit <strong>interface contracts</strong> using Python's <code>TypedDict</code> and standard <code>__call__</code> parameter signatures and by this, enable smooth and implicit wiring of independent tasks without requiring explicit declaration of upstream task output as input in downstream task's <code>params</code> in configuration. Because the output of upstream task is fed directly to match input of downstream, the output data format is expected to be one that can be unpacked to match it hence Python's <code>TypedDict</code> is preferred.</p>
+<p>An upstream task that does not return any output and returns <code>None</code> for that matter does not feed the downstream task with input. It is also possible to just directly declare the paths that an upstream task persisted its result to in the configuration of the downstream task if the upstream task does not return the values, though this is not encouraged.</p>
 <hr />
 <h2 id="how-stage-wiring-static-verification-work">How Stage Wiring &amp; Static Verification Work<a class="headerlink" href="#how-stage-wiring-static-verification-work" title="Permanent link">&para;</a></h2>
+<pre class="mermaid-custom"><code>flowchart TB
+    subgraph Stage0["Stage 0: Producer Task (e.g., prepare_huggingface_data)"]
+        direction TB
+        S0_CALL["__call__(...) -&gt; DataPrepOutput\nTypedDict: {train_data_path, test_data_path}"]:::worker
+    end
+
+    STATE["pipeline_state (Accumulated Context)\nMerges upstream TypedDict output keys"]:::actor
+
+    subgraph Stage1["Stage 1: Consumer Task (e.g., gradient_descent)"]
+        direction TB
+        YAML1["YAML params:\n{epochs, batch_size, model, optimizer}"]:::storage
+        BIND["Signature Parameter Binding\npipeline_state | YAML params (YAML overrides)"]:::control
+        S1_CALL["__call__(train_data_path, test_data_path,\nmodel, optimizer, epochs, ...)"]:::worker
+
+        YAML1 --&gt; BIND --&gt; S1_CALL
+    end
+
+    S0_CALL --&gt;|"Emits TypedDict"| STATE
+    STATE --&gt;|"Injects matching keys"| BIND</code></pre>
 <ol>
 <li>
 <p><strong>Producer Contract (<code>TypedDict</code> Return Type):</strong> Each task class annotates its <code>__call__</code> method with a <code>TypedDict</code> subclass listing the exact keys emitted upon completion.</p>
@@ -2061,7 +2149,7 @@
 <p><strong>State Propagation:</strong> At runtime, <code>PipelineOrchestrator</code> merges each stage's output into <code>pipeline_state</code> and binds matching keys directly into downstream tasks' <code>__call__</code> arguments by parameter name.</p>
 </li>
 <li>
-<p><strong>Pre-Flight Graph Audit:</strong> Before starting workflow and claiming cluster resources, <code>distrops</code> statically walks <code>workflows:</code> from Stage <code>0</code> to <code>N</code> and verifies that every required parameter of every stage is satisfied either by configuration <code>params:</code> or by an upstream stage's output — raising a <code>PipelineValidationError</code> immediately if any required key is missing.</p>
+<p><strong>Pre-Flight Graph Audit:</strong> Before starting the workflow and claiming cluster resources, <code>distrops</code> statically walks <code>workflows:</code> from Stage <code>0</code> to <code>N</code> and verifies that every required parameter of every stage is satisfied either by configuration <code>params:</code> or by an upstream stage's output — raising a <code>PipelineValidationError</code> immediately if any required key is missing.</p>
 </li>
 </ol>
 <hr />
@@ -2095,7 +2183,7 @@
 </table>
 <hr />
 <h2 id="authoring-custom-stage-contracts">Authoring Custom Stage Contracts<a class="headerlink" href="#authoring-custom-stage-contracts" title="Permanent link">&para;</a></h2>
-<p>The example below is a snippet to show how to define a task with return type annotation that can be inspected and validated as well as feed to a downstream task. 
+<p>The example below show how to define a task with return type annotation that can be inspected and validated as well as feed to a downstream task. 
 We simply define the output schema and annotate the callable magic method of the task with it.</p>
 <div class="highlight"><pre><span></span><code>    <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
 
@@ -2112,14 +2200,14 @@ We simply define the output schema and annotate the callable magic method of the
                 <span class="s2">"test_data_path"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">/test.parquet"</span><span class="p">,</span>
             <span class="p">}</span>
 </code></pre></div>
-<p><em>(See <a href="../compose_workflow_from_tasks/">Composing Multi-Stage Workflow from Tasks</a> for real use case example where FeatureStageOutput is use to annotate StandardizeTabularTask task as an upstream task to gradient_descent downstream task.</em>) </p>
+<p><em>(See <a href="../compose_workflow_from_tasks/">Composing Multi-Stage Workflows from Tasks</a> for real use case example where FeatureStageOutput is used to annotate StandardizeTabularTask task as an upstream task to gradient_descent downstream task.</em>) </p>
 <h3 id="validation-rules-precedence">Validation Rules &amp; Precedence<a class="headerlink" href="#validation-rules-precedence" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
-<p><strong>YAML Overrides Upstream State:</strong> Any parameter explicitly declared in a stage's YAML <code>params:</code> block takes precedence over keys of the same name injected from output of upstream task.</p>
+<p><strong>YAML Overrides Upstream State:</strong> Any parameter explicitly declared in a stage's YAML <code>params:</code> block takes precedence over keys of the same name injected from the output of an upstream task.</p>
 </li>
 <li>
-<p><strong>Default Arguments Are Optional:</strong> Parameters with default values in callable object pass pre-flight validation even when omitted from both YAML and upstream outputs.</p>
+<p><strong>Default Arguments Are Optional:</strong> Parameters with default values in the callable object pass pre-flight validation even when omitted from both YAML and upstream outputs.</p>
 </li>
 <li>
 <p><strong>Missing Return Annotation:</strong> If a custom task omits a return annotation, downstream stages cannot rely on implicit output keys from it and must declare their inputs explicitly in YAML <code>params:</code>.</p>
