@@ -6,6 +6,30 @@ In distributed ML clusters, configuration errors—such as a typo in an import d
 
 ---
 
+```mermaid
+flowchart TB
+    YAML["CLI Invocation\ndistrops train | distrops hpo"]:::storage
+
+    subgraph Preflight["Driver Pre-Flight Gate (0 GPUs)"]
+        direction TB
+        P1["1. Mode & Search-Space Guardrails\nCheck _search_space_ vs. hpo_bounds"]:::control
+        P2["2. Symbol & Registry Resolution\nVerify _registry_ & importlib dot-paths"]:::worker
+        P3["3. Signature & Factory Audit\nInspect __init__ & _partial_ kwargs"]:::worker
+        P4["4. TypedDict Graph Simulation\nStage 0 (DataPrepOutput) -> Stage 1 (gradient_descent)"]:::control
+        PASS{"All Checks\nPass?"}:::control
+
+        P1 --> P2 --> P3 --> P4 --> PASS
+    end
+
+    FAIL["Abort Immediately\nPipelineValidationError / KeyError"]:::actor
+    RAY["Provision Ray Cluster & GPUs\nDispatch Isolated Stage Workers"]:::worker
+
+    YAML --> P1
+    PASS -->|"No"| FAIL
+    PASS -->|"Yes"| RAY
+```
+
+
 ## Validation Lifecycle & Failure Guarantees
 
 When you invoke `distrops train` or `distrops hpo`, the framework executes four static checks in sequence before dispatching any remote tasks:
