@@ -9,11 +9,23 @@ This document details the compile-time validation, recursive symbol resolution, 
 Before initializing Ray workers or claiming GPU Placement Groups, `distrops` compiles and audits the raw YAML manifest through a four-stage static pipeline on the driver:
 
 ```mermaid
-flowchart LR
-    YAML["Raw YAML Manifest"] --> PLUG["1. load_plugins()"]
-    PLUG --> MODE["2. Mode Guardrail Check\n(assert_no_search_spaces / hpo_bounds)"]
-    MODE --> DAG["3. validate_pipeline_dag()\n(Static TypedDict & Signature Audit)"]
-    DAG --> EXEC["4. Dispatch\n(train: resolve_config_targets | hpo: extract_search_spaces)"]
+flowchart TB
+    YAML["Raw YAML Manifest\n(workflows, plugins, config)"]:::storage
+    PLUG["load_plugins()\nDot-Path & File-Path Hydration"]:::worker
+    MODE{"Mode Guardrail\n(distrops train vs. hpo)"}:::control
+    TRAIN_GUARD["distrops train:\nassert_no_search_spaces()"]:::control
+    HPO_GUARD["distrops hpo:\nPermit _search_space_ leaves"]:::actor
+    DAG["validate_pipeline_dag()\nStatic Signature & TypedDict Audit"]:::control
+    EXEC_TRAIN["train Dispatch:\nresolve_config_targets(config)"]:::worker
+    EXEC_HPO["hpo Dispatch:\nextract_search_spaces(config)"]:::actor
+
+    YAML --> PLUG --> MODE
+    MODE -->|"train"| TRAIN_GUARD
+    MODE -->|"hpo"| HPO_GUARD
+    TRAIN_GUARD & HPO_GUARD --> DAG
+    DAG -->|"train"| EXEC_TRAIN
+    DAG -->|"hpo"| EXEC_HPO
+
 ```
 
 ---
@@ -77,6 +89,36 @@ Inside `_run_hpo_trial(sampled_params, base_config)`:
 
 3. Replaces the `_search_space_` dictionary leaf with the concrete value sampled by specified library, example Ray Tune (`OptunaSearch`), producing a fully concrete config tree for `PipelineOrchestrator`.
 
+
+```mermaid
+flowchart TB
+    subgraph DriverAST["1. Compile-Time AST Extraction (Driver)"]
+        direction TB
+        RAW["Manifest Tree with _search_space_: true"]:::storage
+        EXT["extract_search_spaces(config)\nStrip meta-key & resolve Ray Tune domain"]:::actor
+        DOT["param_space Dict\n{'workflows.1.params.optimizer.lr': loguniform(...)}"]:::storage
+        RAW --> EXT --> DOT
+    end
+
+    subgraph WorkerAST["2. Per-Trial Reconstruction & Post-Order Resolution"]
+        direction TB
+        SAMP["OptunaSearch / Tuner\nSamples concrete trial values"]:::control
+        INJ["_apply_sampled_params(base_config, sampled)\nDeep-copy & replace dot-path leaves"]:::actor
+        POST["resolve_config_targets(node)\nBottom-Up (Post-Order) Traversal"]:::worker
+        LOOKUP["_resolve_target_callable()\nRegistry lookup or importlib dot-path"]:::worker
+        PART{"_partial_ flag?"}:::control
+        INST["_partial_: false (default)\ntarget_obj(**kwargs) -> Instance"]:::worker
+        FACT["_partial_: true\nfunctools.partial(target_obj, **kwargs)"]:::actor
+
+        SAMP --> INJ --> POST --> LOOKUP --> PART
+        PART -->|"false"| INST
+        PART -->|"true"| FACT
+    end
+
+    DOT -->|"Tune Search Space"| SAMP
+```
+
+
 ---
 
 ## 5. Static `TypedDict` DAG Validator (`src/distrops/validation/dag_validator.py`)
@@ -99,3 +141,29 @@ Inside `_run_hpo_trial(sampled_params, base_config)`:
         * Dry-runs `_target_` / `_partial_` signature compatibility for all nested parameter dictionaries (`_validate_nested_targets`).
         
         * Reads `typing.get_type_hints(callable_obj.__call__).get("return")`—if it is a `TypedDict` (`hasattr(ret_type, "__required_keys__")`), adds `ret_type.__required_keys__ | ret_type.__optional_keys__` into `available_keys` for downstream stages.
+
+
+```mermaid
+flowchart TB
+    SEED["1. Seed Initial Context\navailable_keys = set(config.keys())"]:::storage
+
+    subgraph StageLoop["2. Sequential Workflow Audit (for each stage in workflows)"]
+        direction TB
+        SIG["Resolve Stage Callable\nInspect inspect.signature(__call__)"]:::control
+        REQ{"All required params\nin available_keys | step_params?"}:::control
+        ERR["Raise PipelineValidationError\n(Unsatisfied Stage Input)"]:::actor
+        NEST["_validate_nested_targets()\nDry-run _target_ / _partial_ signatures"]:::worker
+        HINT["Read return type hint\ntyping.get_type_hints(__call__)['return']"]:::worker
+        MERGE["If TypedDict:\navailable_keys |= __required_keys__ | __optional_keys__"]:::storage
+
+        SIG --> REQ
+        REQ -->|"No"| ERR
+        REQ -->|"Yes"| NEST --> HINT --> MERGE
+    end
+
+    PASS["Validation Passed\nSafe to Provision Ray Resources"]:::worker
+
+    SEED --> StageLoop
+    MERGE -.->|"Next Stage"| SIG
+    StageLoop -->|"All Stages Valid"| PASS
+```
