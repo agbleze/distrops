@@ -6,6 +6,31 @@
 
 ---
 
+```mermaid
+flowchart TB
+    subgraph Top["1. Open-World Python & Research Layer (Zero Lock-In)"]
+        direction TB
+        ECO["Python ML Ecosystem\nPyTorch | Hugging Face | Optuna | Scikit-Learn"]:::worker
+        BESPOKE["Bespoke Research Modules\nCustom .py Plugins | Registered Classes | Wheels"]:::actor
+    end
+
+    subgraph Core["2. distrops Declarative & Compile-Time Layer"]
+        direction TB
+        YAML["Declarative YAML Manifest\n_target_ | _partial_ | _registry_ | _search_space_"]:::storage
+        GUARD["Pre-Flight Static Compiler\nSignature Audit & TypedDict DAG Validation"]:::control
+        YAML --> GUARD
+    end
+
+    subgraph Bottom["3. Ray Distributed Execution & Hygiene Layer"]
+        direction TB
+        EXEC["Isolated Stage Execution & Fractional GPUs\nIdempotent Data Sync | Global Checkpoint Pruning"]:::worker
+    end
+
+    ECO & BESPOKE --> YAML
+    GUARD --> EXEC
+```
+
+
 ## The Industry Gap: The "Prototype-to-Cluster" Tax
 
 When moving machine learning workflows from a single-GPU prototype to distributed multi-trial execution, engineering teams typically choose between two flawed extremes:
@@ -30,6 +55,48 @@ When moving machine learning workflows from a single-GPU prototype to distribute
 ---
 
 ## Three Core Architectural Commitments
+## The `L · E · S` Philosophy
+
+Three core principles that bridge raw distributed primitives and rigid no-code engines—**Just Declare**:
+
+<div class="grid cards" markdown>
+
+-   :material-layers-triple:{ .lg .middle } **L — Leverage**
+
+    ---
+
+    **Build on the existing ecosystem.**  
+    Reuse existing classes, functions, models, optimizers, and schedulers from PyTorch, Hugging Face, and Optuna directly through YAML configuration and namespace-isolated registry resolution.
+
+    ---
+
+    [:octicons-arrow-right-24: Explore Registry & Resolution](../concepts/registry.md)
+
+-   :material-flask-outline:{ .lg .middle } **E — Experiment**
+
+    ---
+
+    **Bring your own ideas.**  
+    Introduce custom Python modules, adapt interfaces, and combine bespoke research components with off-the-shelf ecosystem implementations—zero framework lock-in or codebase edits required.
+
+    ---
+
+    [:octicons-arrow-right-24: Building & Distributing Plugins](../how_to/how_to_register_plugin.md)
+
+-   :material-lan:{ .lg .middle } **S — Scale**
+
+    ---
+
+    **Execute composed workflows at distributed scale.**  
+    Leverage Ray Placement Groups, fractional GPU packing, idempotent data caching, and global checkpoint pruning without writing distributed orchestration boilerplate.
+
+    ---
+
+    [:octicons-arrow-right-24: Distributed Execution Internals](../how_to/compose_workflow_from_tasks.md)
+
+</div>
+
+
 
 ### 1. Open-World Ecosystem Composition
 You never choose between established libraries and custom research code. `distrops` treats off-the-shelf ecosystem packages (`transformers`, `torch`, `optuna`) and bespoke user modules identically—resolving, hydrating, and distributing them across worker nodes without forcing framework lock-in.
