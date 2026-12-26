@@ -20,6 +20,22 @@ In distributed computing frameworks built on Ray, custom user code commonly fail
 
 ## Choosing the right integration pattern
 
+```mermaid
+flowchart TB
+    subgraph Patterns["Three Open-World Extension Patterns"]
+        direction TB
+        P1["1. Registered Plugin\n@registry.register(name, registry_name)"]:::actor
+        P2["2. Zero-Dependency .py Script\ndistrops_plugin_<stem> + cloudpickle by value"]:::worker
+        P3["3. Installable Python Wheel (.whl)\nStandard Python package on cluster"]:::storage
+    end
+
+    HYDRATE["Idempotent Hydration: load_plugins()\nRuns independently on Driver & Remote Ray Workers"]:::control
+    RESOLVE["Runtime Symbol Resolution\nregistry.get() or importlib dot-path"]:::worker
+
+    P1 & P2 & P3 --> HYDRATE --> RESOLVE
+```
+
+
 | Integration Pattern | Framework Coupling | How It Is Referenced in YAML | Best For |
 | :--- | :--- | :--- | :--- |
 | **1. Registered Plugin (`@registry.register`)** | Imports `registry` from `distrops` | Use `registry_name` argument passed to @registry.register as value to `_registry_` or can be omited if its same name as parent key. To reference the object, use value passed to `name` argument in `@registry.register` Short alias (`name: "focal_loss"`, `_registry_: "workflows"`) | Shared team repositories, standardized internal building blocks, and concise YAML configs. |
