@@ -1,6 +1,6 @@
 # Building & Distributing Plugins
 
-`distrops` is engineered around an **open-world extension model**. Rather than forcing researchers and ML engineers to subclass rigid framework trainers or modify core orchestration source code, `distrops` supports **three progressive levels of integration**—ranging from zero-dependency standalone scripts to registered ecosystem plugins and installable Python packages. None of these require modifying `distrops` codebase but rather working in your own environment. `distrops` treats user-authored PyTorch modules, loss functions, data loaders, general python objects and multi-stage tasks as first-class plugins resolve dynamically at runtime across the Ray cluster.
+`distrops` is engineered around an **open-world extension model**. Rather than forcing researchers and ML engineers to subclass rigid framework trainers or modify core orchestration source code, `distrops` supports **three progressive levels of integration**—ranging from zero-dependency standalone scripts to registered ecosystem plugins and installable Python packages. None of these require modifying `distrops` codebase but rather working in your own environment. `distrops` treats user-authored PyTorch modules, loss functions, data loaders, general python objects and multi-stage tasks as first-class plugins resolved dynamically at runtime across the Ray cluster.
 
 In this article, we will demonstrate interfacing plugins with distrops by writing custom models, losses, data loaders, or single tasks across the 3 integration patterns.
 
@@ -38,7 +38,7 @@ flowchart TB
 
 | Integration Pattern | Framework Coupling | How It Is Referenced in YAML | Best For |
 | :--- | :--- | :--- | :--- |
-| **1. Registered Plugin (`@registry.register`)** | Imports `registry` from `distrops` | Use `registry_name` argument passed to @registry.register as value to `_registry_` or can be omited if its same name as parent key. To reference the object, use value passed to `name` argument in `@registry.register` Short alias (`name: "focal_loss"`, `_registry_: "workflows"`) | Shared team repositories, standardized internal building blocks, and concise YAML configs. |
+| **1. Registered Plugin (`@registry.register`)** | Imports `registry` from `distrops` | Use `registry_name` argument passed to @registry.register as value to `_registry_` or can be omitted if it matches the parent key. To reference the object, use value passed to `name` argument in `@registry.register` Short alias (`name: "focal_loss"`, `_registry_: "workflows"`) | Shared team repositories, standardized internal building blocks, and concise YAML configs. |
 | **2. Zero-Dependency Standalone Script** | **Zero `distrops` imports** (100% pure Python / PyTorch) | Dynamic module dot-path (`_target_: "distrops_plugin_<name>.MyClass"`) | Rapid prototyping, bringing your own research scripts into `distrops` without modifying framework code. |
 | **3. Installable Python Package (`.whl`)** | Optional (or zero) `distrops` imports | Standard package dot-path (`_target_: "my_org_ml.models.ResNetBlock"`) | Production multi-node Ray clusters, versioned library distribution, and CI/CD-tested extensions. |
 
@@ -50,7 +50,7 @@ When you want clean, memorable aliases in your YAML manifests—or want to publi
 
 #### 1. Define & Register Components (`plugins/custom_blocks.py`)
 !!! tip 
-    Note that, the name chosen by the user to refer to the custom model architecture `GatedResidualMLP` and the registry to register it in are provided to `@registry.register` decorater as "gated_residual_mlp" and "models" respectively.
+    Note that, the name chosen by the user to refer to the custom model architecture `GatedResidualMLP` and the registry to register it in are provided to `@registry.register` decorator as "gated_residual_mlp" and "models" respectively.
 
 ```python
     import torch
@@ -95,7 +95,7 @@ When you want clean, memorable aliases in your YAML manifests—or want to publi
     Note how the full path to the file containing the custom code ("/mnt/shared/plugins/custom_blocks.py") 
     defining the objects we want to use is passed to 
     `plugins`, then the registered object is refered to using `_target_: "gated_residual_mlp"` and the registry to 
-    access it from is define with `_registry_: "models"`. The references made in the configuration file directly corresponds 
+    access it from is defined with `_registry_: "models"`. The references made in the configuration file directly corresponds 
     to what is define in the plugins (python module files).
 
 !!! example
@@ -166,12 +166,12 @@ When `load_plugins()` loads a local `.py` file path, `distrops`:
 #### 2. Reference via `distrops_plugin_<module_name>.*` in YAML
 !!! tip
 
-    Note how the python file full path (tmp/research/bespoke_net.py) containing the custom model to be use (BespokeClassifier) 
+    Note how the python file full path (tmp/research/bespoke_net.py) containing the custom model to be used (BespokeClassifier) 
     is listed in `plugins` in the configuration. It is then directly reference for use in the configuration model block by declaring its 
     import path as a discoverable plugin in distrops `_target_: distrops_plugin_bespoke_net.BespokeClassifier`.
 
     So `../bespoke_net.py` maps to `distrops_plugin_bespoke_net` as the module, 
-    then the python object (class, function) which is BespokeClassifier can be access with pythonic dot notation.
+    then the python object (class, function) which is BespokeClassifier can be accessed with pythonic dot notation.
 
 !!! example
     ```yaml
@@ -202,11 +202,11 @@ When `load_plugins()` loads a local `.py` file path, `distrops`:
 
 ## Pattern 3: Installable Python Packages (`.whl`)
 
-For production multi-node Ray clusters and versioned team libraries, package your custom ypthon codebase (models, data loaders, and tasks) as a standard installable Python wheel (`pip install my-org-ml-extensions`).
+For production multi-node Ray clusters and versioned team libraries, package your custom Python codebase (models, data loaders, and tasks) as a standard installable Python wheel (`pip install my-org-ml-extensions`).
 
 
 #### 1. Structure & Install Your Extension Package
-Any python packaging tools and setup can be use to produce your installable package 
+Any python packaging tools and setup can be used to produce your installable package 
 
     my_org_ml/
     ├── pyproject.toml
