@@ -70,6 +70,11 @@ plugins:
 markdown_extensions:
   - admonition
   - pymdownx.details
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -97,12 +102,15 @@ nav:
     - Concepts:
       - Why distrops: concepts/why_distrops.md
       - Registry: concepts/registry.md
+      - Pre-Flight DAG & Configuration Validation: concepts/preflight_validation.md
+      - Idempotent Distributed Workflows & Process Isolation: concepts/idempotent_distributed_workflow.md
       - Configuration: 
         - Schema and Reference: configuration/config_schema_and_reference.md
         - Declaring configuration object: configuration/declaring_objects.md
         - Configure Resource & Placement Sizing: configuration/dynamic_resource.md
     - Tutorials:
       - "How to use LLM Data Preprocess Task": tutorials/hf_llm_data_preprocess.md
+      - "How to use Gradient Descent Task": tutorials/gradient_descent.md
       - "LLM Model training workflow": tutorials/train_deberta.md
       - "Asynchronouous Hyperparameter Optimization": tutorials/hpo_deberta.md
     - How to: 
