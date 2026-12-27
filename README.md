@@ -66,11 +66,9 @@ pip install -e ".[all]"
 *Note: The outer quotation marks are required in advanced shells like Zsh to prevent character-globbing evaluation errors.*
 
 
-# Usage 
+## Usage 
 
-## 60-Second Quickstart
-
-### 1. Declare a Deterministic Workflow (`config/train.yml`)
+### Declare a Deterministic Workflow (`config/train.yml`)
 
 [Sample config to train a model](https://github.com/agbleze/distrops/blob/main/config/train_config.yml)
 
