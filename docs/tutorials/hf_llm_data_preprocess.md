@@ -61,7 +61,7 @@ Because `distrops hpo` evaluates multiple hyperparameter configurations against 
         params:
           dataset_name: "legacy-datasets/banking77"
           pretrained_model_name_or_path: "microsoft/deberta-v3-small"
-          output_dir: "/mnt/shared/processed_banking77"
+          output_dir: "/tmp/shared/processed_banking77"
           max_length: 128
           max_samples: 1000
     ```
