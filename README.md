@@ -84,7 +84,7 @@ workflows:
     resources: { cpu: 4, gpu: 0 }
     params:
       dataset_name: "legacy-datasets/banking77"
-      pretrained_model_name_or_path: "bert-base-uncased"
+      pretrained_model_name_or_path: "microsoft/deberta-v3-small"
       output_dir: "/tmp/shared/processed"
 
   - name: "gradient_descent"
