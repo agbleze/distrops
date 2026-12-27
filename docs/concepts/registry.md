@@ -65,17 +65,18 @@ Whenever `distrops` resolves a stage `name` or a nested `_target_` dictionary, i
 Attach `@registry.register` to any class or callable to expose it under a short alias:
 
 ```python
-    from distrops.registry.registry import registry
-    import torch.nn as nn
+from distrops.registry.registry import registry
+import torch.nn as nn
 
-    @registry.register(name="mlp_classifier", registry_name="models")
-    class MLPClassifier(nn.Module):
-        def __init__(self, in_features: int, num_classes: int):
-            super().__init__()
-            self.fc = nn.Linear(in_features, num_classes)
 
-        def forward(self, x):
-            return self.fc(x)
+@registry.register(name="mlp_classifier", registry_name="models")
+class MLPClassifier(nn.Module):
+    def __init__(self, in_features: int, num_classes: int):
+        super().__init__()
+        self.fc = nn.Linear(in_features, num_classes)
+
+    def forward(self, x):
+        return self.fc(x)
 ```
 
 ### Inspecting Registered Symbols
@@ -84,13 +85,13 @@ You can query registered components programmatically on the driver or inside tes
 
 !!!example
     ```python
-        from distrops.registry.registry import registry
-        # Retrieve a registered class or callable
-        task_cls = registry.get("gradient_descent", registry_name="tasks")
+    from distrops.registry.registry import registry
 
-        # List all registered names inside a namespace
-        available_tasks = registry.list_registered("tasks")
+    # Retrieve a registered class or callable
+    task_cls = registry.get("gradient_descent", registry_name="tasks")
 
+    # List all registered names inside a namespace
+    available_tasks = registry.list_registered("tasks")
     ```
 ---
 

@@ -53,41 +53,43 @@ When you want clean, memorable aliases in your YAML manifests—or want to publi
     Note that, the name chosen by the user to refer to the custom model architecture `GatedResidualMLP` and the registry to register it in are provided to `@registry.register` decorator as "gated_residual_mlp" and "models" respectively.
 
 ```python
-    import torch
-    import torch.nn as nn
-    import torch.nn.functional as F
-    from distrops.registry.registry import registry
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from distrops.registry.registry import registry
 
 
-    @registry.register(name="gated_residual_mlp", registry_name="models")
-    class GatedResidualMLP(nn.Module):
-        """Two-layer gated residual network for tabular or embedding classification."""
+@registry.register(name="gated_residual_mlp", registry_name="models")
+class GatedResidualMLP(nn.Module):
+    """Two-layer gated residual network for tabular or embedding classification."""
 
-        def __init__(self, in_features: int, hidden_dim: int, num_classes: int, dropout: float = 0.1):
-            super().__init__()
-            self.input_proj = nn.Linear(in_features, hidden_dim)
-            self.gate = nn.Linear(hidden_dim, hidden_dim)
-            self.dropout = nn.Dropout(dropout)
-            self.head = nn.Linear(hidden_dim, num_classes)
+    def __init__(
+        self, in_features: int, hidden_dim: int, num_classes: int, dropout: float = 0.1
+    ):
+        super().__init__()
+        self.input_proj = nn.Linear(in_features, hidden_dim)
+        self.gate = nn.Linear(hidden_dim, hidden_dim)
+        self.dropout = nn.Dropout(dropout)
+        self.head = nn.Linear(hidden_dim, num_classes)
 
-        def forward(self, x: torch.Tensor) -> torch.Tensor:
-            h = F.gelu(self.input_proj(x))
-            h = h * torch.sigmoid(self.gate(h))
-            return self.head(self.dropout(h))
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = F.gelu(self.input_proj(x))
+        h = h * torch.sigmoid(self.gate(h))
+        return self.head(self.dropout(h))
 
 
-    @registry.register(name="focal_cross_entropy", registry_name="workflows")
-    class FocalCrossEntropyLoss(nn.Module):
-        """Class-imbalance aware focal loss compatible with GradientDescentTask."""
+@registry.register(name="focal_cross_entropy", registry_name="workflows")
+class FocalCrossEntropyLoss(nn.Module):
+    """Class-imbalance aware focal loss compatible with GradientDescentTask."""
 
-        def __init__(self, gamma: float = 2.0):
-            super().__init__()
-            self.gamma = gamma
+    def __init__(self, gamma: float = 2.0):
+        super().__init__()
+        self.gamma = gamma
 
-        def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
-            ce_loss = F.cross_entropy(logits, targets, reduction="none")
-            pt = torch.exp(-ce_loss)
-            return (((1.0 - pt) ** self.gamma) * ce_loss).mean()
+    def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+        ce_loss = F.cross_entropy(logits, targets, reduction="none")
+        pt = torch.exp(-ce_loss)
+        return (((1.0 - pt) ** self.gamma) * ce_loss).mean()
 ```
 
 #### 2. Reference by Short Registry Name in YAML

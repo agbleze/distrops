@@ -54,20 +54,22 @@ The example below show how to define a task with return type annotation that can
 We simply define the output schema and annotate the callable magic method of the task with it.
 
 ```python
-    from typing import TypedDict
+from typing import TypedDict
 
-    class SplitStageOutput(TypedDict):
-        train_data_path: str
-        test_data_path: str
 
-    class CustomDataSplitTask:
-        def __call__(self, source_uri: str, output_dir: str) -> SplitStageOutput:
-            # Process and write train/test splits to output_dir
-            ...
-            return {
-                "train_data_path": f"{output_dir}/train.parquet",
-                "test_data_path": f"{output_dir}/test.parquet",
-            }
+class SplitStageOutput(TypedDict):
+    train_data_path: str
+    test_data_path: str
+
+
+class CustomDataSplitTask:
+    def __call__(self, source_uri: str, output_dir: str) -> SplitStageOutput:
+        # Process and write train/test splits to output_dir
+        ...
+        return {
+            "train_data_path": f"{output_dir}/train.parquet",
+            "test_data_path": f"{output_dir}/test.parquet",
+        }
 ```
 
 *(See [Composing Multi-Stage Workflows from Tasks](../how_to/compose_workflow_from_tasks.md) for real use case example where FeatureStageOutput is used to annotate StandardizeTabularTask task as an upstream task to gradient_descent downstream task.*) 

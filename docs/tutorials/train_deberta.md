@@ -133,14 +133,15 @@ Open **`http://localhost:6006`** to inspect validation loss and accuracy across 
 Once training completes, load the saved checkpoint for inference. This can be done using the standard inference pipeline with the example below for demonstration purpose
 
 ```python
-
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 ckpt_path = "/tmp/deberta_banking77/ray_results/deberta_v3_banking77_baseline/checkpoints/_<run_id>/best_model.pt"
 
 tokenizer = AutoTokenizer.from_pretrained("microsoft/deberta-v3-small")
-model = AutoModelForSequenceClassification.from_pretrained("microsoft/deberta-v3-small", num_labels=77)
+model = AutoModelForSequenceClassification.from_pretrained(
+    "microsoft/deberta-v3-small", num_labels=77
+)
 model.load_state_dict(torch.load(ckpt_path, map_location="cpu", weights_only=True))
 model.eval()
 
@@ -148,7 +149,6 @@ inputs = tokenizer("Why was my card declined at the ATM?", return_tensors="pt")
 with torch.no_grad():
     predicted_class = model(**inputs).logits.argmax(dim=-1).item()
 print(f"Predicted intent ID: {predicted_class}")
-
 ```
 
 ---

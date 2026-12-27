@@ -39,46 +39,47 @@ When building a custom execution stage (such as feature engineering, dataset spl
     Notice how `__call__` of `StandardizeTabularTask` is annotated with `FeatureStageOutput` which is a `TypedDict` subclass listing the exact output (train_data_path and test_data_path) as keys emitted into gradient_descent task as input parameters.
 !!! example
     ```python
-        from typing import TypedDict
-        import pandas as pd
-        from distrops.utils.uri_utils import join_uri, normalize_uri
+    from typing import TypedDict
+    import pandas as pd
+    from distrops.utils.uri_utils import join_uri, normalize_uri
 
 
-        class FeatureStageOutput(TypedDict):
-            train_data_path: str
-            test_data_path: str
+    class FeatureStageOutput(TypedDict):
+        train_data_path: str
+        test_data_path: str
 
 
-        class StandardizeTabularTask:
-            """Computes z-score normalization on training splits and applies statistics to test splits."""
+    class StandardizeTabularTask:
+        """Computes z-score normalization on training splits and applies statistics to test splits."""
 
-            def __call__(
-                self,
-                raw_train_uri: str,
-                raw_test_uri: str,
-                output_dir: str,
-                epsilon: float = 1e-8,
-            ) -> FeatureStageOutput:
-                train_df = pd.read_parquet(normalize_uri(raw_train_uri))
-                test_df = pd.read_parquet(normalize_uri(raw_test_uri))
+        def __call__(
+            self,
+            raw_train_uri: str,
+            raw_test_uri: str,
+            output_dir: str,
+            epsilon: float = 1e-8,
+        ) -> FeatureStageOutput:
+            train_df = pd.read_parquet(normalize_uri(raw_train_uri))
+            test_df = pd.read_parquet(normalize_uri(raw_test_uri))
 
-                feature_cols = [c for c in train_df.columns if c != "y"]
-                means = train_df[feature_cols].mean()
-                stds = train_df[feature_cols].std().replace(0.0, 1.0) + epsilon
+            feature_cols = [c for c in train_df.columns if c != "y"]
+            means = train_df[feature_cols].mean()
+            stds = train_df[feature_cols].std().replace(0.0, 1.0) + epsilon
 
-                train_df[feature_cols] = (train_df[feature_cols] - means) / stds
-                test_df[feature_cols] = (test_df[feature_cols] - means) / stds
+            train_df[feature_cols] = (train_df[feature_cols] - means) / stds
+            test_df[feature_cols] = (test_df[feature_cols] - means) / stds
 
-                out_base = normalize_uri(output_dir)
-                train_out = join_uri(out_base, "train_norm.parquet")
-                test_out = join_uri(out_base, "test_norm.parquet")
+            out_base = normalize_uri(output_dir)
+            train_out = join_uri(out_base, "train_norm.parquet")
+            test_out = join_uri(out_base, "test_norm.parquet")
 
-                train_df.to_parquet(train_out, index=False)
-                test_df.to_parquet(test_out, index=False)
+            train_df.to_parquet(train_out, index=False)
+            test_df.to_parquet(test_out, index=False)
 
-                return {"train_data_path": train_out,
-                        "test_data_path": test_out,
-                        }
+            return {
+                "train_data_path": train_out,
+                "test_data_path": test_out,
+            }
     ```
 *(See [Building & Distributing Plugins](../how_to/how_to_register_plugin.md) for registering this task with `@registry.register` or loading it via `distrops_plugin_*`.)*
 
