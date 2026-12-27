@@ -18,7 +18,7 @@ In `distrops`, resource allocation operates at **two levels**:
 
 ~~~yaml
 infrastructure:
-  storage_path: "/mnt/shared/ray_results"
+  storage_path: "/tmp/shared/ray_results"
   experiment_name: "fractional_gpu_sweep"
   trial_cpu: 4
   trial_gpu: 0.5   # Reserves 50% of one GPU per concurrent trial
@@ -32,7 +32,7 @@ workflows:
     params:
       dataset_name: "legacy-datasets/banking77"
       pretrained_model_name_or_path: "microsoft/deberta-v3-small"
-      output_dir: "/mnt/shared/processed_data"
+      output_dir: "/tmp/shared/processed_data"
 
   - name: "gradient_descent"
     _registry_: "tasks"

@@ -98,7 +98,7 @@ workflows:
     params:
       dataset_name: "legacy-datasets/banking77"
       pretrained_model_name_or_path: "microsoft/deberta-v3-small"
-      output_dir: "/mnt/shared/processed_data"
+      output_dir: "/tmp/shared/processed_data"
       # Stage 0 tunable parameter
       max_length:
         _target_: "ray.tune.choice"
@@ -184,7 +184,7 @@ workflows:
       dataset_name: "legacy-datasets/banking77"
       pretrained_model_name_or_path: "microsoft/deberta-v3-small"
       max_length: 128
-      output_dir: "/mnt/shared/processed_data"
+      output_dir: "/tmp/shared/processed_data"
       max_samples: 10
 
   - name: "gradient_descent"

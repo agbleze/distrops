@@ -34,7 +34,7 @@ registered into distrops registry with `@registry.register(...)` definitions or 
 
 ```yaml
 plugins:
-  - "/mnt/shared/my_project/custom_losses.py"
+  - "/tmp/shared/my_project/custom_losses.py"
   - "my_package.models.resnet_plugin"
 ```
 
@@ -128,7 +128,7 @@ workflows:
       dataset_name: "legacy-datasets/banking77"
       pretrained_model_name_or_path: "microsoft/deberta-v3-small"
       max_length: 128
-      output_dir: "/mnt/shared/processed_data"
+      output_dir: "/tmp/shared/processed_data"
       max_samples: 10
 
   - name: "gradient_descent"
