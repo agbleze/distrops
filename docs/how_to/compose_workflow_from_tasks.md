@@ -96,7 +96,7 @@ To wire plugins into a multi-stage configuration, declare their paths under `plu
             - "./plugins/feature_pipeline.py"
 
         infrastructure:
-            storage_path: "/mnt/shared/ray_results"
+            storage_path: "/tmp/shared/ray_results"
             experiment_name: "two_stage_tabular_pipeline"
             trial_cpu: 4
             trial_gpu: 0.5
@@ -108,9 +108,9 @@ To wire plugins into a multi-stage configuration, declare their paths under `plu
                 cpu: 4
                 gpu: 0.0
             params:
-                raw_train_uri: "/mnt/shared/data/raw_train.parquet"
-                raw_test_uri: "/mnt/shared/data/raw_test.parquet"
-                output_dir: "/mnt/shared/data/processed"
+                raw_train_uri: "/tmp/shared/data/raw_train.parquet"
+                raw_test_uri: "/tmp/shared/data/raw_test.parquet"
+                output_dir: "/tmp/shared/data/processed"
 
         # Stage 1: GPU training consuming train_data_path & test_data_path from pipeline_state
             - name: "gradient_descent"
