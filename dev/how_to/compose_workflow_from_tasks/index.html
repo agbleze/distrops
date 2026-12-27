@@ -805,7 +805,7 @@
   
   
   <span class="md-ellipsis">
-    Asynchronouous Hyperparameter Optimization
+    Asynchronous Hyperparameter Optimization
     
   </span>
   
@@ -2225,46 +2225,47 @@
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
-<div class="highlight"><pre><span></span><code>    <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">distrops.utils.uri_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">join_uri</span><span class="p">,</span> <span class="n">normalize_uri</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">distrops.utils.uri_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">join_uri</span><span class="p">,</span> <span class="n">normalize_uri</span>
 
 
-    <span class="k">class</span><span class="w"> </span><span class="nc">FeatureStageOutput</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
-        <span class="n">train_data_path</span><span class="p">:</span> <span class="nb">str</span>
-        <span class="n">test_data_path</span><span class="p">:</span> <span class="nb">str</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FeatureStageOutput</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+    <span class="n">train_data_path</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">test_data_path</span><span class="p">:</span> <span class="nb">str</span>
 
 
-    <span class="k">class</span><span class="w"> </span><span class="nc">StandardizeTabularTask</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Computes z-score normalization on training splits and applies statistics to test splits."""</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">StandardizeTabularTask</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Computes z-score normalization on training splits and applies statistics to test splits."""</span>
 
-        <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
-            <span class="bp">self</span><span class="p">,</span>
-            <span class="n">raw_train_uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-            <span class="n">raw_test_uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-            <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-            <span class="n">epsilon</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-8</span><span class="p">,</span>
-        <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FeatureStageOutput</span><span class="p">:</span>
-            <span class="n">train_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">normalize_uri</span><span class="p">(</span><span class="n">raw_train_uri</span><span class="p">))</span>
-            <span class="n">test_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">normalize_uri</span><span class="p">(</span><span class="n">raw_test_uri</span><span class="p">))</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">raw_train_uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">raw_test_uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">epsilon</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-8</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FeatureStageOutput</span><span class="p">:</span>
+        <span class="n">train_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">normalize_uri</span><span class="p">(</span><span class="n">raw_train_uri</span><span class="p">))</span>
+        <span class="n">test_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">normalize_uri</span><span class="p">(</span><span class="n">raw_test_uri</span><span class="p">))</span>
 
-            <span class="n">feature_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">train_df</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="o">!=</span> <span class="s2">"y"</span><span class="p">]</span>
-            <span class="n">means</span> <span class="o">=</span> <span class="n">train_df</span><span class="p">[</span><span class="n">feature_cols</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-            <span class="n">stds</span> <span class="o">=</span> <span class="n">train_df</span><span class="p">[</span><span class="n">feature_cols</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">epsilon</span>
+        <span class="n">feature_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">train_df</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="o">!=</span> <span class="s2">"y"</span><span class="p">]</span>
+        <span class="n">means</span> <span class="o">=</span> <span class="n">train_df</span><span class="p">[</span><span class="n">feature_cols</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="n">stds</span> <span class="o">=</span> <span class="n">train_df</span><span class="p">[</span><span class="n">feature_cols</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">epsilon</span>
 
-            <span class="n">train_df</span><span class="p">[</span><span class="n">feature_cols</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">train_df</span><span class="p">[</span><span class="n">feature_cols</span><span class="p">]</span> <span class="o">-</span> <span class="n">means</span><span class="p">)</span> <span class="o">/</span> <span class="n">stds</span>
-            <span class="n">test_df</span><span class="p">[</span><span class="n">feature_cols</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">test_df</span><span class="p">[</span><span class="n">feature_cols</span><span class="p">]</span> <span class="o">-</span> <span class="n">means</span><span class="p">)</span> <span class="o">/</span> <span class="n">stds</span>
+        <span class="n">train_df</span><span class="p">[</span><span class="n">feature_cols</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">train_df</span><span class="p">[</span><span class="n">feature_cols</span><span class="p">]</span> <span class="o">-</span> <span class="n">means</span><span class="p">)</span> <span class="o">/</span> <span class="n">stds</span>
+        <span class="n">test_df</span><span class="p">[</span><span class="n">feature_cols</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">test_df</span><span class="p">[</span><span class="n">feature_cols</span><span class="p">]</span> <span class="o">-</span> <span class="n">means</span><span class="p">)</span> <span class="o">/</span> <span class="n">stds</span>
 
-            <span class="n">out_base</span> <span class="o">=</span> <span class="n">normalize_uri</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
-            <span class="n">train_out</span> <span class="o">=</span> <span class="n">join_uri</span><span class="p">(</span><span class="n">out_base</span><span class="p">,</span> <span class="s2">"train_norm.parquet"</span><span class="p">)</span>
-            <span class="n">test_out</span> <span class="o">=</span> <span class="n">join_uri</span><span class="p">(</span><span class="n">out_base</span><span class="p">,</span> <span class="s2">"test_norm.parquet"</span><span class="p">)</span>
+        <span class="n">out_base</span> <span class="o">=</span> <span class="n">normalize_uri</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
+        <span class="n">train_out</span> <span class="o">=</span> <span class="n">join_uri</span><span class="p">(</span><span class="n">out_base</span><span class="p">,</span> <span class="s2">"train_norm.parquet"</span><span class="p">)</span>
+        <span class="n">test_out</span> <span class="o">=</span> <span class="n">join_uri</span><span class="p">(</span><span class="n">out_base</span><span class="p">,</span> <span class="s2">"test_norm.parquet"</span><span class="p">)</span>
 
-            <span class="n">train_df</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><span class="n">train_out</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-            <span class="n">test_df</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><span class="n">test_out</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">train_df</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><span class="n">train_out</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">test_df</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><span class="n">test_out</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-            <span class="k">return</span> <span class="p">{</span><span class="s2">"train_data_path"</span><span class="p">:</span> <span class="n">train_out</span><span class="p">,</span>
-                    <span class="s2">"test_data_path"</span><span class="p">:</span> <span class="n">test_out</span><span class="p">,</span>
-                    <span class="p">}</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"train_data_path"</span><span class="p">:</span> <span class="n">train_out</span><span class="p">,</span>
+            <span class="s2">"test_data_path"</span><span class="p">:</span> <span class="n">test_out</span><span class="p">,</span>
+        <span class="p">}</span>
 </code></pre></div>
 </div>
 <p><em>(See <a href="../how_to_register_plugin/">Building &amp; Distributing Plugins</a> for registering this task with <code>@registry.register</code> or loading it via <code>distrops_plugin_*</code>.)</em></p>
@@ -2334,7 +2335,7 @@
 <hr />
 <h2 id="production-packaging-best-practices">Production Packaging Best Practices<a class="headerlink" href="#production-packaging-best-practices" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Keep Stage Tasks Idempotent:</strong> Because Hyperparameter Optimization (HPO) sweeps may evaluate dozens of hyperparameter configurations against the same upstream preprocessing stage, use deterministic output paths or singleton actors (see <a href="concepts/idempotent_distributed_workflow.md">Idempotent Distributed Workflows</a>) to prevent concurrent write collisions and duplicate execution.</li>
+<li><strong>Keep Stage Tasks Idempotent:</strong> Because Hyperparameter Optimization (HPO) sweeps may evaluate dozens of hyperparameter configurations against the same upstream preprocessing stage, use deterministic output paths or singleton actors (see <a href="../../concepts/idempotent_distributed_workflow/">Idempotent Distributed Workflows</a>) to prevent concurrent write collisions and duplicate execution.</li>
 </ul>
 
 

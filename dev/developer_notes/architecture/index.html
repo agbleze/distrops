@@ -800,7 +800,7 @@
   
   
   <span class="md-ellipsis">
-    Asynchronouous Hyperparameter Optimization
+    Asynchronous Hyperparameter Optimization
     
   </span>
   
@@ -1925,9 +1925,9 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-repository-layout-module-boundaries" class="md-nav__link">
+  <a href="#1-architectural-layer-module-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
-      1. Repository Layout &amp; Module Boundaries
+      1. Architectural Layer &amp; Module Boundaries
     </span>
   </a>
   
@@ -2091,9 +2091,9 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-repository-layout-module-boundaries" class="md-nav__link">
+  <a href="#1-architectural-layer-module-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
-      1. Repository Layout &amp; Module Boundaries
+      1. Architectural Layer &amp; Module Boundaries
     </span>
   </a>
   
@@ -2190,30 +2190,44 @@
 <h1 id="system-architecture-distributed-internals">System Architecture &amp; Distributed Internals<a class="headerlink" href="#system-architecture-distributed-internals" title="Permanent link">&para;</a></h1>
 <p>This document details the internal runtime architecture, process boundaries, concurrency primitives, and storage lifecycle invariants of <code>distrops</code>. It is intended for core maintainers and contributors extending <code>src/distrops/</code>.</p>
 <hr />
-<h2 id="1-repository-layout-module-boundaries">1. Repository Layout &amp; Module Boundaries<a class="headerlink" href="#1-repository-layout-module-boundaries" title="Permanent link">&para;</a></h2>
-<p><code>distrops</code> enforces strict separation between CLI entrypoints, static validation/resolution, orchestration planes, and stateless execution tasks:</p>
-<div class="highlight"><pre><span></span><code>src/distrops/
-├── driver/
-│   └── cli.py                           # CLI parser (`distrops train`, `distrops hpo`)
-├── orchestrator/
-│   ├── train_orchestrator.py            # Single-run driver + TensorBoard SummaryWriter sync
-│   ├── hpo_orchestrator.py              # Ray Tune Tuner setup, `_run_hpo_trial` trainable, live queue bridge
-│   └── engine.py                        # `PipelineOrchestrator` &amp; `_execute_isolated_stage` Ray remote task
-├── validation/
-│   └── dag_validator.py                 # `validate_pipeline_dag` static TypedDict &amp; signature audit
-├── utils/
-│   ├── config_utils.py                  # Recursive `_target_`/`_partial_` resolver &amp; `_search_space_` AST tools
-│   └── uri_utils.py                     # Filesystem-agnostic PyArrow `FileSystem` helpers (local + S3/GCS)
-├── plugin/
-│   └── plugin.py                        # `load_plugins` + `cloudpickle.register_pickle_by_value`
-├── registry/
-│   └── registry.py                      # Namespace-isolated `Registry` singleton (`tasks`, `models`, etc.)
-├── callbacks/
-│   └── callback_utils.py                # `BestTrialOnlyCheckpointCallback` global Tune checkpoint pruner
-└── task/
-    ├── hugging_face_llm_data_preprocess.py # `HuggingFaceDataWorkflow` + `_DatasetPrepCoordinator` actor
-    └── gradient_descent_task.py         # `GradientDescentTask` PyTorch training &amp; validation loop
-</code></pre></div>
+<h2 id="1-architectural-layer-module-boundaries">1. Architectural Layer &amp; Module Boundaries<a class="headerlink" href="#1-architectural-layer-module-boundaries" title="Permanent link">&para;</a></h2>
+<p><code>distrops</code> enforces strict separation and one-way dependency boundaries between CLI entrypoints, static compile-time validation and resolution, distributed orchestration planes, and stateless execution tasks:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Layer (<code>src/distrops/*</code>)</th>
+<th style="text-align: left;">Core Responsibility</th>
+<th style="text-align: left;">Isolation &amp; Dependency Invariant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>driver/</code></strong></td>
+<td style="text-align: left;">CLI parsing (<code>distrops train</code>, <code>distrops hpo</code>) and manifest loading.</td>
+<td style="text-align: left;">Thin entrypoint only; delegates immediately to validation and orchestration.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>validation/</code> &amp; <code>utils/</code></strong></td>
+<td style="text-align: left;">Static <code>TypedDict</code> DAG auditing, AST <code>_search_space_</code> extraction, recursive <code>_target_</code>/<code>_partial_</code> resolution, and PyArrow URI I/O.</td>
+<td style="text-align: left;">Pure static analysis and stateless helpers; never claims Ray GPUs or executes model code.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>plugin/</code> &amp; <code>registry/</code></strong></td>
+<td style="text-align: left;">Dynamic module/file hydration (<code>cloudpickle</code> by value) and namespace-isolated symbol lookup (<code>tasks</code>, <code>workflows</code>, <code>models</code>, <code>data_loaders</code>).</td>
+<td style="text-align: left;">Runs identically on both the driver and remote workers to guarantee consistent symbol resolution.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>orchestrator/</code></strong></td>
+<td style="text-align: left;">Driver runners (<code>train_orchestrator</code>, <code>hpo_orchestrator</code>), <code>PipelineOrchestrator</code>, Ray Placement Group sizing, and live <code>RayQueue</code> IPC polling.</td>
+<td style="text-align: left;">Coordinates execution and telemetry; holds <code>0.0 GPU</code> on trial coordinators to prevent CUDA contention.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>task/</code> &amp; <code>callbacks/</code></strong></td>
+<td style="text-align: left;">Built-in stage callables (<code>HuggingFaceDataWorkflow</code>, <code>GradientDescentTask</code>), detached data-prep synchronization, and global checkpoint pruning.</td>
+<td style="text-align: left;">Stateless stage workers (<code>__call__(...) -&gt; TypedDict</code>) with zero coupling to CLI or Ray Tune setup.</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="2-distributed-execution-topology">2. Distributed Execution Topology<a class="headerlink" href="#2-distributed-execution-topology" title="Permanent link">&para;</a></h2>
 <p><code>distrops</code> partitions execution across <strong>three isolated planes</strong> so control-plane scheduling, shared dataset preparation, and GPU-bound stage workers never contend for resources or leak memory:</p>
@@ -2266,7 +2280,7 @@
 <h3 id="per-trial-coordinator-_run_hpo_trial">Per-Trial Coordinator (<code>_run_hpo_trial</code>)<a class="headerlink" href="#per-trial-coordinator-_run_hpo_trial" title="Permanent link">&para;</a></h3>
 <p>In <code>src/distrops/orchestrator/hpo_orchestrator.py</code>, <code>tune.with_resources</code> wraps <code>_run_hpo_trial</code> inside a <code>PlacementGroupFactory</code> requesting <code>[{"CPU": trial_cpu, "GPU": trial_gpu}]</code> while restricting the coordinator trainable itself to <code>{"CPU": 1, "GPU": 0}</code>.</p>
 <ul>
-<li><strong>Why <code>0.0 GPU</code> on Coordinator:</strong> Keeps the entire <code>trial_gpu</code> budget available for child stage tasks spawned inside that trial's Placement Group without deadlocking or fragmenting CUDA contexts. The coordinator only schedule the task on a child process hence should not GPU process.</li>
+<li><strong>Why <code>0.0 GPU</code> on the Coordinator:</strong> Keeps the entire <code>trial_gpu</code> budget available for child stage tasks spawned inside that trial's Placement Group without deadlocking or fragmenting CUDA contexts. Because the coordinator only schedules tasks onto child worker processes, it should never allocate GPU resources to itself.</li>
 </ul>
 <h3 id="stateless-stage-workers-_execute_isolated_stage">Stateless Stage Workers (<code>_execute_isolated_stage</code>)<a class="headerlink" href="#stateless-stage-workers-_execute_isolated_stage" title="Permanent link">&para;</a></h3>
 <p>In <code>src/distrops/orchestrator/engine.py</code>, <code>PipelineOrchestrator.run()</code> dispatches every stage as a stateless <code>@ray.remote</code> function (<code>_execute_isolated_stage.options(num_cpus=..., num_gpus=...).remote(...)</code>):</p>
@@ -2310,10 +2324,10 @@
 <p><strong>Single-Writer Serialization:</strong> Inside <code>_DatasetPrepCoordinator.prepare(...)</code>:</p>
 <ul>
 <li>
-<p>Checks <code>uri_exists(train_path)</code> and <code>uri_exists(test_path)</code>. On a cache hit, returns paths immediately.</p>
+<p>Checks <code>uri_exists(train_path)</code> and <code>uri_exists(test_path)</code>. On a cache hit, it returns the paths immediately.</p>
 </li>
 <li>
-<p>On a cache miss, tokenizes splits to unique temporary files and promotes them atomically via <code>move_uri(...)</code>, preventing concurrent readers from observing partial files.</p>
+<p>On a cache miss, it tokenizes splits into unique temporary files and promotes them atomically via <code>move_uri(...)</code>, preventing concurrent readers from observing partial files.</p>
 </li>
 </ul>
 </li>

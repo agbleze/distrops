@@ -805,7 +805,7 @@
   
   
   <span class="md-ellipsis">
-    Asynchronouous Hyperparameter Optimization
+    Asynchronous Hyperparameter Optimization
     
   </span>
   
@@ -2185,20 +2185,22 @@
 <h2 id="authoring-custom-stage-contracts">Authoring Custom Stage Contracts<a class="headerlink" href="#authoring-custom-stage-contracts" title="Permanent link">&para;</a></h2>
 <p>The example below show how to define a task with return type annotation that can be inspected and validated as well as feed to a downstream task. 
 We simply define the output schema and annotate the callable magic method of the task with it.</p>
-<div class="highlight"><pre><span></span><code>    <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
 
-    <span class="k">class</span><span class="w"> </span><span class="nc">SplitStageOutput</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
-        <span class="n">train_data_path</span><span class="p">:</span> <span class="nb">str</span>
-        <span class="n">test_data_path</span><span class="p">:</span> <span class="nb">str</span>
 
-    <span class="k">class</span><span class="w"> </span><span class="nc">CustomDataSplitTask</span><span class="p">:</span>
-        <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source_uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SplitStageOutput</span><span class="p">:</span>
-            <span class="c1"># Process and write train/test splits to output_dir</span>
-            <span class="o">...</span>
-            <span class="k">return</span> <span class="p">{</span>
-                <span class="s2">"train_data_path"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">/train.parquet"</span><span class="p">,</span>
-                <span class="s2">"test_data_path"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">/test.parquet"</span><span class="p">,</span>
-            <span class="p">}</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SplitStageOutput</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+    <span class="n">train_data_path</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">test_data_path</span><span class="p">:</span> <span class="nb">str</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CustomDataSplitTask</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source_uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SplitStageOutput</span><span class="p">:</span>
+        <span class="c1"># Process and write train/test splits to output_dir</span>
+        <span class="o">...</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"train_data_path"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">/train.parquet"</span><span class="p">,</span>
+            <span class="s2">"test_data_path"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">/test.parquet"</span><span class="p">,</span>
+        <span class="p">}</span>
 </code></pre></div>
 <p><em>(See <a href="../compose_workflow_from_tasks/">Composing Multi-Stage Workflows from Tasks</a> for real use case example where FeatureStageOutput is used to annotate StandardizeTabularTask task as an upstream task to gradient_descent downstream task.</em>) </p>
 <h3 id="validation-rules-precedence">Validation Rules &amp; Precedence<a class="headerlink" href="#validation-rules-precedence" title="Permanent link">&para;</a></h3>

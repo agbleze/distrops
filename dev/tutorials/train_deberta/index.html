@@ -927,7 +927,7 @@
   
   
   <span class="md-ellipsis">
-    Asynchronouous Hyperparameter Optimization
+    Asynchronous Hyperparameter Optimization
     
   </span>
   
@@ -2324,7 +2324,9 @@
 <span class="n">ckpt_path</span> <span class="o">=</span> <span class="s2">"/tmp/deberta_banking77/ray_results/deberta_v3_banking77_baseline/checkpoints/_&lt;run_id&gt;/best_model.pt"</span>
 
 <span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"microsoft/deberta-v3-small"</span><span class="p">)</span>
-<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForSequenceClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"microsoft/deberta-v3-small"</span><span class="p">,</span> <span class="n">num_labels</span><span class="o">=</span><span class="mi">77</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForSequenceClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>
+    <span class="s2">"microsoft/deberta-v3-small"</span><span class="p">,</span> <span class="n">num_labels</span><span class="o">=</span><span class="mi">77</span>
+<span class="p">)</span>
 <span class="n">model</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">ckpt_path</span><span class="p">,</span> <span class="n">map_location</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">weights_only</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
 
