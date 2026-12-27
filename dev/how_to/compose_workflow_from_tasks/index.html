@@ -2281,7 +2281,7 @@
 <span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"./plugins/feature_pipeline.py"</span>
 
 <span class="w">    </span><span class="nt">infrastructure</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">storage_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/mnt/shared/ray_results"</span>
+<span class="w">        </span><span class="nt">storage_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/tmp/shared/ray_results"</span>
 <span class="w">        </span><span class="nt">experiment_name</span><span class="p">:</span><span class="w"> </span><span class="s">"two_stage_tabular_pipeline"</span>
 <span class="w">        </span><span class="nt">trial_cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
 <span class="w">        </span><span class="nt">trial_gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
@@ -2293,9 +2293,9 @@
 <span class="w">            </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
 <span class="w">            </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">        </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">            </span><span class="nt">raw_train_uri</span><span class="p">:</span><span class="w"> </span><span class="s">"/mnt/shared/data/raw_train.parquet"</span>
-<span class="w">            </span><span class="nt">raw_test_uri</span><span class="p">:</span><span class="w"> </span><span class="s">"/mnt/shared/data/raw_test.parquet"</span>
-<span class="w">            </span><span class="nt">output_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/mnt/shared/data/processed"</span>
+<span class="w">            </span><span class="nt">raw_train_uri</span><span class="p">:</span><span class="w"> </span><span class="s">"/tmp/shared/data/raw_train.parquet"</span>
+<span class="w">            </span><span class="nt">raw_test_uri</span><span class="p">:</span><span class="w"> </span><span class="s">"/tmp/shared/data/raw_test.parquet"</span>
+<span class="w">            </span><span class="nt">output_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/tmp/shared/data/processed"</span>
 
 <span class="w">    </span><span class="c1"># Stage 1: GPU training consuming train_data_path &amp; test_data_path from pipeline_state</span>
 <span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"gradient_descent"</span>

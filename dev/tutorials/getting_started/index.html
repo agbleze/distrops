@@ -2289,7 +2289,7 @@ is provided as follows.</p>
 <p>Create <strong><code>quickstart_demo/train.yml</code></strong>:</p>
 <div class="admonition tip">
 <p class="admonition-title">Local &amp; Cloud Paths in Ray</p>
-<p>Because Ray executes tasks inside isolated worker sessions, always specify <strong>absolute paths</strong> (e.g., <code>/mnt/shared/data/...</code> or <code>/tmp/...</code>) or <strong>cloud URIs</strong> (<code>s3://...</code>, <code>gs://...</code>) for dataset parameters rather than relative paths (<code>./data</code>).</p>
+<p>Because Ray executes tasks inside isolated worker sessions, always specify <strong>absolute paths</strong> (e.g., <code>/tmp/shared/data/...</code> or <code>/tmp/...</code>) or <strong>cloud URIs</strong> (<code>s3://...</code>, <code>gs://...</code>) for dataset parameters rather than relative paths (<code>./data</code>).</p>
 </div>
 <div class="highlight"><pre><span></span><code><span class="nt">infrastructure</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">storage_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/tmp/quickstart_demo/ray_results"</span>
