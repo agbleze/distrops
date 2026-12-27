@@ -120,8 +120,8 @@ At the end of every epoch, `gradient_descent` task:
         _registry_: "tasks"
         resources: { cpu: 4, gpu: 0.5 }
         params:
-          train_data_path: "/mnt/shared/vision_data/train.parquet"
-          test_data_path: "/mnt/shared/vision_data/test.parquet"
+          train_data_path: "/tmp/shared/vision_data/train.parquet"
+          test_data_path: "/tmp/shared/vision_data/test.parquet"
           epochs: 10
           batch_size: 32
           model:

@@ -73,7 +73,7 @@ is provided as follows.
 
 Create **`quickstart_demo/train.yml`**:
 !!! tip "Local & Cloud Paths in Ray"
-    Because Ray executes tasks inside isolated worker sessions, always specify **absolute paths** (e.g., `/mnt/shared/data/...` or `/tmp/...`) or **cloud URIs** (`s3://...`, `gs://...`) for dataset parameters rather than relative paths (`./data`).
+    Because Ray executes tasks inside isolated worker sessions, always specify **absolute paths** (e.g., `/tmp/shared/data/...` or `/tmp/...`) or **cloud URIs** (`s3://...`, `gs://...`) for dataset parameters rather than relative paths (`./data`).
 
 ```yaml
 infrastructure:

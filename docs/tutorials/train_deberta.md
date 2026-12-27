@@ -20,7 +20,7 @@ You will configure:
 
 * A CUDA-enabled GPU with at least **4 GB VRAM** (or set `gpu: 0.0` and `max_samples: 200` for a fast CPU smoke test).
 
-* A shared, absolute storage directory or cloud object storage (e.g., `/tmp/deberta_tutorial` or `/mnt/shared/deberta_tutorial`).
+* A shared, absolute storage directory or cloud object storage (e.g., `/tmp/deberta_tutorial` or `/tmp/shared/deberta_tutorial`).
 
 ---
 
