@@ -2184,7 +2184,7 @@
 <p>A list of your own external Python file paths or importable module dot-paths. Your callable objects in the file maybe be 
 registered into distrops registry with <code>@registry.register(...)</code> definitions or left as plain python object. <code>distrops</code> loads these modules on both the driver and remote Ray workers for distributed execution before validating or running the pipeline.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">plugins</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"/mnt/shared/my_project/custom_losses.py"</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"/tmp/shared/my_project/custom_losses.py"</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"my_package.models.resnet_plugin"</span>
 </code></pre></div>
 <table>
@@ -2364,7 +2364,7 @@ done at the task level creating the benefit of multi-stage hyperparameter optimi
 <span class="w">      </span><span class="nt">dataset_name</span><span class="p">:</span><span class="w"> </span><span class="s">"legacy-datasets/banking77"</span>
 <span class="w">      </span><span class="nt">pretrained_model_name_or_path</span><span class="p">:</span><span class="w"> </span><span class="s">"microsoft/deberta-v3-small"</span>
 <span class="w">      </span><span class="nt">max_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">128</span>
-<span class="w">      </span><span class="nt">output_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/mnt/shared/processed_data"</span>
+<span class="w">      </span><span class="nt">output_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/tmp/shared/processed_data"</span>
 <span class="w">      </span><span class="nt">max_samples</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
 
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"gradient_descent"</span>

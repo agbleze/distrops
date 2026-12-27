@@ -2167,7 +2167,7 @@ Example a preprocessing tasks may not require GPU but CPU of amounts different f
 <li><strong>Stage Worker Allocation (<code>workflows[*].resources.cpu</code> / <code>gpu</code>):</strong> Dynamically controls how much compute each individual stage claims while executing inside that trial and release immediately upon completion.</li>
 </ol>
 <div class="highlight"><pre><span></span><code><span class="nt">infrastructure</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">storage_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/mnt/shared/ray_results"</span>
+<span class="w">  </span><span class="nt">storage_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/tmp/shared/ray_results"</span>
 <span class="w">  </span><span class="nt">experiment_name</span><span class="p">:</span><span class="w"> </span><span class="s">"fractional_gpu_sweep"</span>
 <span class="w">  </span><span class="nt">trial_cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
 <span class="w">  </span><span class="nt">trial_gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span><span class="w">   </span><span class="c1"># Reserves 50% of one GPU per concurrent trial</span>
@@ -2181,7 +2181,7 @@ Example a preprocessing tasks may not require GPU but CPU of amounts different f
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">dataset_name</span><span class="p">:</span><span class="w"> </span><span class="s">"legacy-datasets/banking77"</span>
 <span class="w">      </span><span class="nt">pretrained_model_name_or_path</span><span class="p">:</span><span class="w"> </span><span class="s">"microsoft/deberta-v3-small"</span>
-<span class="w">      </span><span class="nt">output_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/mnt/shared/processed_data"</span>
+<span class="w">      </span><span class="nt">output_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/tmp/shared/processed_data"</span>
 
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"gradient_descent"</span>
 <span class="w">    </span><span class="nt">_registry_</span><span class="p">:</span><span class="w"> </span><span class="s">"tasks"</span>
