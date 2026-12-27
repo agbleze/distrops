@@ -148,4 +148,4 @@ Before claiming cluster resources, `validate_pipeline_dag()` simulates the entir
 
 ## Production Packaging Best Practices
 
-* **Keep Stage Tasks Idempotent:** Because Hyperparameter Optimization (HPO) sweeps may evaluate dozens of hyperparameter configurations against the same upstream preprocessing stage, use deterministic output paths or singleton actors (see [Idempotent Distributed Workflows](concepts/idempotent_distributed_workflow.md)) to prevent concurrent write collisions and duplicate execution.
+* **Keep Stage Tasks Idempotent:** Because Hyperparameter Optimization (HPO) sweeps may evaluate dozens of hyperparameter configurations against the same upstream preprocessing stage, use deterministic output paths or singleton actors (see [Idempotent Distributed Workflows](../concepts/idempotent_distributed_workflow.md)) to prevent concurrent write collisions and duplicate execution.
