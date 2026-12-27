@@ -94,7 +94,7 @@ class FocalCrossEntropyLoss(nn.Module):
 
 #### 2. Reference by Short Registry Name in YAML
 !!!tip 
-    Note how the full path to the file containing the custom code ("/mnt/shared/plugins/custom_blocks.py") 
+    Note how the full path to the file containing the custom code ("/tmp/shared/plugins/custom_blocks.py") 
     defining the objects we want to use is passed to 
     `plugins`, then the registered object is refered to using `_target_: "gated_residual_mlp"` and the registry to 
     access it from is defined with `_registry_: "models"`. The references made in the configuration file directly corresponds 
@@ -104,7 +104,7 @@ class FocalCrossEntropyLoss(nn.Module):
 
     ```yaml
         plugins:
-          - "/mnt/shared/plugins/custom_blocks.py"
+          - "/tmp/shared/plugins/custom_blocks.py"
 
         workflows:
           - name: "gradient_descent"
@@ -113,8 +113,8 @@ class FocalCrossEntropyLoss(nn.Module):
               cpu: 2
               gpu: 0.5
             params:
-              train_data_path: "/mnt/shared/data/train.parquet"
-              test_data_path: "/mnt/shared/data/test.parquet"
+              train_data_path: "/tmp/shared/data/train.parquet"
+              test_data_path: "/tmp/shared/data/test.parquet"
               epochs: 5
               batch_size: 32
               model:
@@ -187,8 +187,8 @@ When `load_plugins()` loads a local `.py` file path, `distrops`:
               cpu: 2
               gpu: 0.5
             params:
-              train_data_path: "/mnt/shared/data/train.parquet"
-              test_data_path: "/mnt/shared/data/test.parquet"
+              train_data_path: "/tmp/shared/data/train.parquet"
+              test_data_path: "/tmp/shared/data/test.parquet"
               epochs: 3
               batch_size: 16
               model:
