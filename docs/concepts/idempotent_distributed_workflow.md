@@ -36,6 +36,7 @@ flowchart TB
     WORKERS --> Pillar2
     WORKERS --> Pillar3
 ```
+
 ---
 
 ## 1. Two-Level Process & Resource Isolation
