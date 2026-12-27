@@ -11,66 +11,41 @@
 </p>
 
 
-**distrops** (Distributed Training Operations) is a model-agnostic framework engineered to unify, scale, and automate distributed model training and asynchronous hyperparameter optimization sweeps. The framework provides a programmatic guardrail interface for machine learning workflow.
+<h3 align="center">Plug bespoke Python research modules into the ML ecosystem and execute at distributed scale — <em>Just Declare</em>.</h3>
 
-`distrops` provides a declarative, configuration-driven workflow spanning data access, model definition, hyperparameter configuration and the necessary orchestration logic for complete model training in a distributed manner. Whether you are fine-tuning a language transformer, training a computer vision backbone, or sweeping parameters across an ensemble of tabular gradient boosters, `distrops` assembles the building blocks, handles resource orchestration and trial lifecycle management uniformly as appropriate.
+<p align="center">
+  <a href="https://agbleze.github.io/distrops/dev/"><strong>Documentation</strong></a> ·
+  <a href="https://agbleze.github.io/distrops/dev/tutorials/getting_started/"><strong>Quickstart</strong></a> ·
+  <a href="https://agbleze.github.io/distrops/dev/how_to/how_to_register_plugin/"><strong>Plugin Guide</strong></a> ·
+  <a href="https://agbleze.github.io/distrops/dev/developer_notes/architecture/"><strong>Architecture</strong></a>
+</p>
 
+---
 
+## Why `distrops`?
 
-## The Unified Value Proposition
+Scaling Machine Learning (ML) workflows from single experiment execution to distributed Hyperparameter Optimization (HPO) sweeps usually forces an uncomfortable trade-off between **schema-locked frameworks** (which restrict custom models, losses, and multi-stage pipelines) and **raw distributed plumbing** (which forces teams to rewrite GPU isolation, data caching, and checkpoint cleanup for every project).
 
-The distributed machine learning ecosystem often forces engineering teams to choose between two structural extremes:
-*   **Raw Infrastructure Primitives:** Low-level clustering utilities provide infinite flexibility but burden developers with massive boilerplate, fragile orchestration logic, and intricate network serialization traps.
-*   **Opaque No-Code Engines:** Monolithic configuration engines abstract away infrastructure but hide the underlying machine learning logic behind rigid schemas, making it difficult for research teams to inject custom modeling techniques, losses, or experimental architectures.
+`distrops` bridges both worlds on top of **Ray**:
 
-**`distrops` bridges this gap natively by acting as a programmatic, guardrailed platform layer.** 
+* **Leverage (`L`):** Compose existing PyTorch, Hugging Face, Optuna, Scikit-Learn and other ML ecosystem objects directly from YAML via `_target_`, `_partial_`, and namespace-isolated registries.
+* **Experiment (`E`):** Drop in custom `.py` scripts, `@registry.register` components, or installable wheels with zero framework lock-in.
+* **Scale (`S`):** Execute multi-stage pipelines across fractional GPUs with compile-time `TypedDict` validation, idempotent dataset caching, and global checkpoint pruning.
 
-`distrops` lets engineers write pure, uninhibited PyTorch, Hugging Face, or traditional statistical learning code in addition to providing direct access to those provided by existing frameworks. By simply attaching a `@REGISTRY` decorator or inheriting from a baseline blueprint, developers instantly gain access to robust distributed orchestration, hyperparameter tuning, and automated early stopping - leaving `distrops` to assemble them and orchestrate them with distributed computing engineering under the hood.
-
-
-
-## Core Package Architecture & State Flow
-
-`distrops` isolates the orchestration control layer from remote data streaming and execution worker threads. This guarantees that your main process remains lightweight and eliminates runtime function closure capture bottlenecks entirely. You declare the data and model to use (in case it is Open source) and they are access wi
-
-```text
- 1. DECLARATIVE ENTRYPOINT           2. UNIFIED ORCHESTRATION ENGINE (Driver State)
-┌─────────────────────────┐         ┌────────────────────────────────────────────────┐
-│  distrops CLI / YAML    │────────►│  • Parses Unified Context State Manifest       │
-│  Context Manifest       │         │  • Computes Dynamic Multi-Tenant Resource Map  │
-└─────────────────────────┘         │  • Drives Non-Blocking Optimization Strategies  │
-                                    └───────────────────────┬────────────────────────┘
-                                                            │
-                                        ┌───────────────────┴───────────────────┐
-                                        ▼ (Asynchronous Node Serialization)      ▼
-                                ┌────────────────────────┐              ┌────────────────────────┐
-                                │ WORKER NODE 00001      │              │ WORKER NODE 00002      │
-                                ├────────────────────────┤              ├────────────────────────┤
-                                │ • Lazy Module Imports  │              │ • Lazy Module Imports  │
-                                │ • Stream Data Pipeline │              │ • Stream Data Pipeline │
-                                │ • Gradient Update Loop │              │ • Gradient Update Loop │
-                                │ • Direct I/O Telemetry │              │ • Direct I/O Telemetry │
-                                └────────────────────────┘              └────────────────────────┘
-```
-
-*   **The Orchestration Engine (Driver):** Acts as the centralized cluster control tower. It ingests your declaration manifests, provisions multi-tenant system resource boundaries, schedules execution waves, and applies automated early-stopping heuristics based on historical trial performance.
-*   **The Isolated Worker Engines:** Spin up dynamically within isolated hardware contexts. Workers execute lazy importing to initialize completely self-contained training graphs, native optimization routines, and direct, asynchronous telemetry event streaming.
-
-
-
-## Key Capabilities & Framework Features
-
-*   **Model-Agnostic Interface:** Standardized runtime execution loops capable of scaling deep NLP sequence networks, convolutional vision layers, or tabular tree models without modifying core orchestration source files.
-*   **Multi-Tenant Fractional Resourcing:** Provisions explicit, fractional physical or virtual hardware slices (e.g., `0.50 GPU` blocks) to run parallel high-density optimization waves concurrently without triggering memory allocation collisions.
-*   **Streaming Data Backpressure Mitigation:** Implements asynchronous, object-oriented collation data-loaders that stream raw data partitions lazily via zero-copy structures, enforcing hard system memory boundaries.
-*   **Storage Boundary Hardening:** Enforces strict execution checkpoint limits to prune sub-optimal intermediate models in real-time, automatically tracking the absolute top-performing parameters while protecting drive space.
-*   **Uniform Metric Telemetry Contracts:** Standardizes evaluation tracking flags across all distributed worker nodes, providing robust, non-blocking telemetry streaming that pipes logs straight to shared external visualization drives.
-
+---
 
 
 ## Getting Started
 
 ### Installation
+
+```bash
+pip install distrops
+```
+
+You can install development version from github following the instructions below
+
+
 ```bash
 # Clone the core framework
 git clone https://github.com/agbleze/distrops.git
@@ -91,145 +66,148 @@ pip install -e ".[all]"
 *Note: The outer quotation marks are required in advanced shells like Zsh to prevent character-globbing evaluation errors.*
 
 
+# Usage 
 
-# Usage
+## 60-Second Quickstart
 
-## Command-Line Interface (CLI) Specification
+### 1. Declare a Deterministic Workflow (`config/train.yml`)
 
-`distrops` exposes a unified, brand-encapsulated CLI tool namespace. Trailing subcommands route execution dynamically to decoupled backend engines via an abstract subparsers routing layer.
+[Sample config to train a model](https://github.com/agbleze/distrops/blob/main/config/train_config.yml)
 
-### 1. Execute an Asynchronous Hyperparameter Sweep
-Orchestrates a comprehensive distributed hyperparameter search sweep, evaluating parameter bounds and applying early-stopping rules based on a declarative YAML config manifest:
-```bash
-distrops hpo --config_filepath config/config.yml
+Snapshot of the example config structure
+
+```yaml
+plugins:
+  - "./my_plugin.py"
+
+workflows:
+  - name: "prepare_huggingface_data"
+    _registry_: "tasks"
+    resources: { cpu: 4, gpu: 0 }
+    params:
+      dataset_name: "legacy-datasets/banking77"
+      pretrained_model_name_or_path: "bert-base-uncased"
+      output_dir: "/tmp/shared/processed"
+
+  - name: "gradient_descent"
+    _registry_: "tasks"
+    resources: { cpu: 2, gpu: 0.5 }
+    params:
+      # train_data_path & test_data_path auto-wired from Stage 0's TypedDict output
+      epochs: 5
+      model:
+        _target_: "my_plugin.BespokeClassifier"
+        num_classes: 77
+      optimizer:
+        _target_: "torch.optim.AdamW"
+        _partial_: true
+        lr: 1.0e-3
 ```
 
-### 2. Run a Single Baseline Trial
-Trains a single model checkpoint against fixed, explicit parameters to establish baseline performance metrics:
-```bash
-distrops train --config_filepath config/config.yml
-```
+### Run Model Training
 
-### 3. Trigger Post-Training Performance Optimizations
-Traces, quantizes, or packages trained model artifacts to produce highly optimized, production-ready inference outputs:
 ```bash
-distrops optimize --config_filepath config/config.yml
+# 1. Validate & run a deterministic single baseline
+distrops train --config_path config/train.yml
 ```
 
 
-## Observability & Performance Monitoring
+### Run a distributed HPO sweep
 
-All `distrops` workflows natively output non-blocking scalar event files to a decoupled storage mount, enabling comprehensive experiment tracing without adding overhead inside the active model training loops.
+Asynchronous Hyperparameter Sweep requires annotating the config yaml with `hpo_bounds` & `_search_space_: true`.
+
+[Sample config for distributed hyperparameter search sweep](https://github.com/agbleze/distrops/blob/main/config/hpo_config.yml)
+
+
+```
+distrops hpo --config_path config/hpo.yml
+```
+
+### Observability & Performance Monitoring
+
+`distrops` model training and hyperparameter tuning workflows natively output non-blocking scalar event files to a decoupled storage mount, enabling comprehensive experiment tracing without adding overhead inside the active model training loops.
 
 1. Launch your visual telemetry background server pointing to your shared results path:
+
 ```bash
-tensorboard --logdir_spec=experiment:/mnt/d/distributed_work/cluster_storage/ray-results/ --host 0.0.0.0 --reload_interval 5
+tensorboard --logdir /tmp/ray_results --host 0.0.0.0 --port 6006 --reload_interval 5
 ```
+
 2. Open your web browser and navigate to `http://localhost:6006/` to monitor model training performance metrics 
 
 
+> **Next:** See the [**Getting Started Tutorial**](https://agbleze.github.io/distrops/dev/tutorials/getting_started/) for the complete guide which include manifest, plugins, execution and TensorBoard monitoring.
 
-## Repository Structure
 
-```text
-distrops/
-├── config/
-│   └── config.yml              # Configuration for model training, resource and workflow configuration 
-├── src/
-│   └── distrops/               # package namespace
-│       ├── __init__.py         # Package initialiazation & version flags
-│       ├── runner.py           # CLI Subcommand traffic controller
-│       ├── train_worker.py     # Self-contained worker execution engine
-│       ├── data_loader.py      # Automated data streaming & collation layer
-│       └── utils.py            # Package-wide YAML and system utilities
-├── tests/
-│   └── test_distrops.py        # Automated validation & unit testing pipelines
-├── pyproject.toml              # Package build configuration & dependency matrix
-├── monitor.sh                  # Bash script to launch tensorboard
-├── run.sh                      # Bash script to run package
-└── README.md
+
+## Execution & Isolation Architecture
+
+`distrops` audits YAML manifests statically on the driver before claiming a single GPU, then isolates trial coordination (`0.0 GPU`) from stateless stage workers (`<= trial_gpu`):
+
+
+```mermaid
+flowchart TB
+    subgraph Driver["A. Driver & Ray Tune Control Plane"]
+        direction TB
+        CFG["YAML Manifest\n(_target_, _partial_, _registry_)"]:::control
+        VAL["Pre-Flight Static Validator\n(Signature & TypedDict Audit)"]:::control
+        TUNE["Orchestrator / Ray Tune\n(Optuna + ASHA + Best-Trial Pruner)"]:::control
+        CFG --> VAL --> TUNE
+    end
+
+    subgraph PG["B. Isolated Per-Trial Placement Group (trial_cpu, trial_gpu)"]
+        direction TB
+        COORD["Trial Coordinator Actor\n(_run_hpo_trial | 1 CPU, 0 GPU)"]:::actor
+        S0["Stage 0: Data Prep Worker\n(Stateless CPU Worker | 0 GPU)"]:::worker
+        S1["Stage 1: Training Worker\n(Isolated GPU Worker | <= trial_gpu)"]:::worker
+
+        COORD -->|"1. Dispatch"| S0
+        S0 -->|"3. TypedDict Output"| COORD
+        COORD -->|"4. Pipe State + Dispatch"| S1
+        S1 -.->|"5. Live Metrics (RayQueue)"| COORD
+    end
+
+    subgraph Singleton["C. Cluster-Wide Detached Singleton & Storage"]
+        direction TB
+        PREP["_DatasetPrepCoordinator\n(MD5 Named Actor | Single-Writer Lock)"]:::actor
+        FS[("PyArrow FileSystem (Local / S3 / GCS)\nAtomic Parquet + Global Best Checkpoint")]:::storage
+        PREP <--> FS
+    end
+
+    TUNE -->|"Spawn Trial PG"| COORD
+    S0 <-->|"2. Cache Hit / Atomic Write"| PREP
+    COORD -->|"6. tune.report(metrics + checkpoint)"| TUNE
+
+    classDef control fill:#eff6ff,stroke:#3b82f6,stroke-width:1.5px,color:#0f172a;
+    classDef actor fill:#fffbeb,stroke:#f59e0b,stroke-width:1.8px,color:#0f172a;
+    classDef worker fill:#f0fdfa,stroke:#0d9488,stroke-width:1.5px,color:#0f172a;
+    classDef storage fill:#f8fafc,stroke:#475569,stroke-width:1.5px,color:#0f172a;
 ```
 
 
+See the [System Architecture & Internals](https://agbleze.github.io/distrops/dev/developer_notes/architecture/) guide for placement group mechanics, `TypedDict` graph compilation, and storage lifecycle details.
+
+---
+
+## Documentation
+
+* [**Overview & Philosophy**](https://agbleze.github.io/distrops/dev/) — Architectural and core design commitments.
+* [**Building & Distributing Plugins**](https://agbleze.github.io/distrops/dev/how_to/how_to_register_plugin/) — Standalone scripts, `@registry.register`, and `.whl` packages.
+* [**Stage Interface Contracts**](https://agbleze.github.io/distrops/dev/how_to/define_interface_contracts/) — Wiring multi-stage DAGs with `TypedDict` annotations.
+* [**Pre-Flight Validation & Internals**](https://agbleze.github.io/distrops/dev/concepts/preflight_validation/) — Static DAG compilation and distributed runtime guarantees.
+* [**Composing Multi-Stage Workflow from Tasks**](https://agbleze.github.io/distrops/dev/how_to/compose_workflow_from_tasks/) - Author workflows
+---
+
 ## Contributing
 
-Interested in contributing? Check out the contributing guidelines. Please note that this project is released with a Code of Conduct. By contributing to this project, you agree to abide by its terms.
+Contributions are welcome—please review the [Contributing Guide](CONTRIBUTING.md) and [Code of Conduct](CONDUCT.md).  [Follow the guide for fast and easy contribution](https://agbleze.github.io/distrops/dev/developer_notes/contributing/)
+
 
 ## License
 
-`distrops` was created by Linus Agbleze. It is licensed under the terms of the MIT license.
+Licensed under the [MIT License](LICENSE). Created by Linus Agbleze.
+
 
 ## Credits
 
 `distrops` was created with [`cookiecutter`](https://cookiecutter.readthedocs.io/en/latest/) and the `py-pkgs-cookiecutter` [template](https://github.com/py-pkgs/py-pkgs-cookiecutter).
-
-
-
-
-
-
-## Distributed Execution & Process Isolation Architecture
-
-`distrops` separates **lightweight orchestration** from **compute-heavy stage execution** using Ray's Placement Groups, Named Actors, and Stateless Task Worker Pools. This eliminates GPU deadlocks, prevents CUDA memory leaks between stages, and avoids redundant dataset downloads across parallel HPO trials.
-
-```mermaid
-flowchart TB
-    subgraph Driver["Driver Node (CLI: distrops train / hpo)"]
-        YAML["config.yml<br/>(_target_, _partial_, _search_space_)"]
-        VAL["Dry-Run Validator<br/>(TypedDict & Signature Checks)"]
-        TUNE["Ray Tune Controller<br/>(Optuna / HyperOpt / ASHA)"]
-        YAML --> VAL --> TUNE
-    end
-
-    subgraph Singleton["Cluster-Wide Detached Singleton"]
-        PREP["_DatasetPrepCoordinator<br/>(Named Detached Actor)<br/>Deterministic MD5 Lock + Atomic Parquet"]
-    end
-
-    subgraph PG1["Trial 1 Placement Group (0.5 GPU, 5 CPU)"]
-        direction TB
-        T1_COORD["Trial 1 Coordinator Actor<br/>(_run_hpo_trial | 1 CPU, 0 GPU)"]
-        T1_S1["Stage 1: Data Prep Task<br/>(Stateless Worker | 4 CPU, 0 GPU)"]
-        T1_S2["Stage 2: Gradient Descent Task<br/>(GPU Worker | 2 CPU, 0.5 GPU)"]
-        
-        T1_COORD -- "1. Dispatch" --> T1_S1
-        T1_S1 -- "2. Ensure Cached" --> PREP
-        PREP -- "3. Parquet Paths" --> T1_S1
-        T1_S1 -- "4. TypedDict Output" --> T1_COORD
-        T1_COORD -- "5. Dispatch + Pipe State" --> T1_S2
-        T1_S2 -- "6. eval_loss / metrics" --> T1_COORD
-    end
-
-    subgraph PG2["Trial 2 Placement Group (0.5 GPU, 5 CPU — Concurrent)"]
-        direction TB
-        T2_COORD["Trial 2 Coordinator Actor<br/>(_run_hpo_trial | 1 CPU, 0 GPU)"]
-        T2_S1["Stage 1: Data Prep Task<br/>(Stateless Worker | 4 CPU, 0 GPU)"]
-        T2_S2["Stage 2: Gradient Descent Task<br/>(GPU Worker | 2 CPU, 0.5 GPU)"]
-
-        T2_COORD -- "1. Dispatch" --> T2_S1
-        T2_S1 -- "2. Fast-Path Cache Hit" --> PREP
-        T2_S1 -- "3. Parquet Paths" --> T2_COORD
-        T2_COORD -- "4. Dispatch + Pipe State" --> T2_S2
-    end
-
-    TUNE -- "Spawn Trial PG" --> T1_COORD
-    TUNE -- "Spawn Trial PG" --> T2_COORD
-    T1_COORD -- "tune.report(metrics)" --> TUNE
-    T2_COORD -- "tune.report(metrics)" --> TUNE
-
-    classDef driver fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;
-    classDef singleton fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#f8fafc;
-    classDef coord fill:#0f172a,stroke:#94a3b8,stroke-width:1.5px,color:#f8fafc;
-    classDef worker fill:#064e3b,stroke:#34d399,stroke-width:1.5px,color:#f8fafc;
-
-    class YAML,VAL,TUNE driver;
-    class PREP singleton;
-    class T1_COORD,T2_COORD coord;
-    class T1_S1,T1_S2,T2_S1,T2_S2 worker;
-```
-
-### How Process Isolation & Worker Reuse Work
-
-1. **Driver & Dry-Run Gatekeeper:** Before allocating cluster resources, `validate_pipeline_dag()` audits all `_target_` callables, `_partial_` bindings, and `TypedDict` stage contracts on the driver.
-2. **Trial Coordinator Actors (`0.0 GPU`):** Each active HPO trial runs inside a dedicated Placement Group with a lightweight `0.0 GPU` coordinator actor (`_run_hpo_trial`) that pipes outputs sequentially from stage to stage.
-3. **Cluster-Wide Detached Singleton (`_DatasetPrepCoordinator`):** Named deterministically via `MD5(output_dir)` with `lifetime="detached"`, this actor serializes dataset tokenization across all nodes so parallel trials share pre-built Parquet files without race conditions.
-4. **Stateless Task Worker Pool (Warm Reuse):** Compute stages execute inside isolated `@ray.remote` worker processes (`_execute_isolated_stage`) with strict CPU/GPU fractional bounds (e.g., `0.5 GPU` per trial). Once a stage completes, its worker returns to Ray's warm pool for reuse by subsequent trials while freeing VRAM cleanly.
