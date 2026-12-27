@@ -112,7 +112,7 @@ nav:
       - "How to use LLM Data Preprocess Task": tutorials/hf_llm_data_preprocess.md
       - "How to use Gradient Descent Task": tutorials/gradient_descent.md
       - "LLM Model training workflow": tutorials/train_deberta.md
-      - "Asynchronouous Hyperparameter Optimization": tutorials/hpo_deberta.md
+      - "Asynchronous Hyperparameter Optimization": tutorials/hpo_deberta.md
     - How to: 
       - Build and distribute Plugins: how_to/how_to_register_plugin.md
       - Compose Workflow from Tasks: how_to/compose_workflow_from_tasks.md
