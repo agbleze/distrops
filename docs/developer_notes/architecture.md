@@ -4,35 +4,21 @@ This document details the internal runtime architecture, process boundaries, con
 
 ---
 
-## 1. Repository Layout & Module Boundaries
 
-`distrops` enforces strict separation between CLI entrypoints, static validation/resolution, orchestration planes, and stateless execution tasks:
+## 1. Architectural Layer & Module Boundaries
 
-```text
-src/distrops/
-├── driver/
-│   └── cli.py                           # CLI parser (`distrops train`, `distrops hpo`)
-├── orchestrator/
-│   ├── train_orchestrator.py            # Single-run driver + TensorBoard SummaryWriter sync
-│   ├── hpo_orchestrator.py              # Ray Tune Tuner setup, `_run_hpo_trial` trainable, live queue bridge
-│   └── engine.py                        # `PipelineOrchestrator` & `_execute_isolated_stage` Ray remote task
-├── validation/
-│   └── dag_validator.py                 # `validate_pipeline_dag` static TypedDict & signature audit
-├── utils/
-│   ├── config_utils.py                  # Recursive `_target_`/`_partial_` resolver & `_search_space_` AST tools
-│   └── uri_utils.py                     # Filesystem-agnostic PyArrow `FileSystem` helpers (local + S3/GCS)
-├── plugin/
-│   └── plugin.py                        # `load_plugins` + `cloudpickle.register_pickle_by_value`
-├── registry/
-│   └── registry.py                      # Namespace-isolated `Registry` singleton (`tasks`, `models`, etc.)
-├── callbacks/
-│   └── callback_utils.py                # `BestTrialOnlyCheckpointCallback` global Tune checkpoint pruner
-└── task/
-    ├── hugging_face_llm_data_preprocess.py # `HuggingFaceDataWorkflow` + `_DatasetPrepCoordinator` actor
-    └── gradient_descent_task.py         # `GradientDescentTask` PyTorch training & validation loop
-```
+`distrops` enforces strict separation and one-way dependency boundaries between CLI entrypoints, static compile-time validation and resolution, distributed orchestration planes, and stateless execution tasks:
+
+| Layer (`src/distrops/*`) | Core Responsibility | Isolation & Dependency Invariant |
+| :--- | :--- | :--- |
+| **`driver/`** | CLI parsing (`distrops train`, `distrops hpo`) and manifest loading. | Thin entrypoint only; delegates immediately to validation and orchestration. |
+| **`validation/` & `utils/`** | Static `TypedDict` DAG auditing, AST `_search_space_` extraction, recursive `_target_`/`_partial_` resolution, and PyArrow URI I/O. | Pure static analysis and stateless helpers; never claims Ray GPUs or executes model code. |
+| **`plugin/` & `registry/`** | Dynamic module/file hydration (`cloudpickle` by value) and namespace-isolated symbol lookup (`tasks`, `workflows`, `models`, `data_loaders`). | Runs identically on both the driver and remote workers to guarantee consistent symbol resolution. |
+| **`orchestrator/`** | Driver runners (`train_orchestrator`, `hpo_orchestrator`), `PipelineOrchestrator`, Ray Placement Group sizing, and live `RayQueue` IPC polling. | Coordinates execution and telemetry; holds `0.0 GPU` on trial coordinators to prevent CUDA contention. |
+| **`task/` & `callbacks/`** | Built-in stage callables (`HuggingFaceDataWorkflow`, `GradientDescentTask`), detached data-prep synchronization, and global checkpoint pruning. | Stateless stage workers (`__call__(...) -> TypedDict`) with zero coupling to CLI or Ray Tune setup. |
 
 ---
+
 
 ## 2. Distributed Execution Topology
 
