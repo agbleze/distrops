@@ -61,7 +61,7 @@ Rather than executing stage logic during validation, `distrops` performs static 
             _registry_: "tasks"
             params:
             dataset_name: "legacy-datasets/banking77"
-            output_dir: "/mnt/shared/processed"
+            output_dir: "/tmp/shared/processed"
 
         - name: "gradient_descent"
             _registry_: "tasks"
