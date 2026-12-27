@@ -80,7 +80,7 @@ flowchart TB
 ### Per-Trial Coordinator (`_run_hpo_trial`)
 In `src/distrops/orchestrator/hpo_orchestrator.py`, `tune.with_resources` wraps `_run_hpo_trial` inside a `PlacementGroupFactory` requesting `[{"CPU": trial_cpu, "GPU": trial_gpu}]` while restricting the coordinator trainable itself to `{"CPU": 1, "GPU": 0}`.
 
-* **Why `0.0 GPU` on Coordinator:** Keeps the entire `trial_gpu` budget available for child stage tasks spawned inside that trial's Placement Group without deadlocking or fragmenting CUDA contexts. The coordinator only schedule the task on a child process hence should not GPU process.
+* **Why `0.0 GPU` on the Coordinator:** Keeps the entire `trial_gpu` budget available for child stage tasks spawned inside that trial's Placement Group without deadlocking or fragmenting CUDA contexts. Because the coordinator only schedules tasks onto child worker processes, it should never allocate GPU resources to itself.
 
 ### Stateless Stage Workers (`_execute_isolated_stage`)
 In `src/distrops/orchestrator/engine.py`, `PipelineOrchestrator.run()` dispatches every stage as a stateless `@ray.remote` function (`_execute_isolated_stage.options(num_cpus=..., num_gpus=...).remote(...)`):
@@ -122,9 +122,9 @@ flowchart TB
 
 3. **Single-Writer Serialization:** Inside `_DatasetPrepCoordinator.prepare(...)`:
 
-    * Checks `uri_exists(train_path)` and `uri_exists(test_path)`. On a cache hit, returns paths immediately.
+    * Checks `uri_exists(train_path)` and `uri_exists(test_path)`. On a cache hit, it returns the paths immediately.
     
-    * On a cache miss, tokenizes splits to unique temporary files and promotes them atomically via `move_uri(...)`, preventing concurrent readers from observing partial files.
+    * On a cache miss, it tokenizes splits into unique temporary files and promotes them atomically via `move_uri(...)`, preventing concurrent readers from observing partial files.
 
 ---
 
