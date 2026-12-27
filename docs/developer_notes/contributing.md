@@ -40,7 +40,7 @@ poetry run ruff check .
 
 ### Key Engineering Conventions
 
-* **Filesystem Agnosticism:** Location agnostic file operation is preferred to location bound operations such as local file operations that use raw `os.makedirs`, `os.path.exists`, `os.replace`, or `shutil.rmtree` on user-configured data or checkpoint paths. Therefore, route storage operations through `distrops.utils.uri_utils` (`normalize_uri`, `join_uri`, `uri_exists`, `move_uri`, `save_torch_state_dict`, `delete_uri_dir`) so both local disks and Cloud object stores (`s3://`/`gs://`) work identically.
+* **Filesystem Agnosticism:** Prefer location-agnostic file operations over local-only calls (such as raw os.makedirs, os.path.exists, os.replace, or shutil.rmtree) on user-configured data or checkpoint paths. Therefore, route storage operations through `distrops.utils.uri_utils` (`normalize_uri`, `join_uri`, `uri_exists`, `move_uri`, `save_torch_state_dict`, `delete_uri_dir`) so both local disks and Cloud object stores (`s3://`/`gs://`) work identically.
 
 * **Narrow Exception Handling:** Avoid bare `except Exception: pass` (`BLE001` / `S110`). Catch explicit exceptions (such as `OSError`) and log actionable warnings via `logging.getLogger(__name__)`.
 
@@ -81,9 +81,34 @@ poetry run mkdocs serve
 ```bash
 poetry run mkdocs build --strict
 ```
+
+
 ---
 
 ## 5. Automated CI/CD & Semantic Versioning
+
+```mermaid
+flowchart TB
+    subgraph Local["1. Contributor Pre-Push Verification"]
+        direction TB
+        LINT["poetry run ruff format --check . && ruff check ."]:::control
+        TEST["poetry run pytest -v\n(tmp_path + Ray lifecycle hygiene)"]:::worker
+        DOCS["poetry run mkdocs build --strict"]:::storage
+        LINT --> TEST --> DOCS
+    end
+
+    subgraph CI["2. GitHub Actions Automation (Push to main)"]
+        direction TB
+        SEM{"Conventional Commit\nPrefix?"}:::control
+        REL["feat: / fix: / BREAKING CHANGE:\npython-semantic-release -> Tag, Changelog & PyPI Wheel"]:::actor
+        SITE["docs: / chore: / test:\nDeploy MkDocs Material -> GitHub Pages"]:::worker
+        SEM -->|"Release Commit"| REL
+        SEM -->|"Non-Release Commit"| SITE
+    end
+
+    DOCS -->|"git push origin main"| SEM
+```
+
 
 `distrops` uses **Conventional Commits** and **`python-semantic-release`** in GitHub Actions to automate versioning, `CHANGELOG.md` generation, PyPI wheel publishing, and GitHub Pages documentation deployment on every push to `main`:
 
@@ -100,6 +125,11 @@ Before pushing a `fix:` or `feat:` commit to `main`:
 1. Verify all runtime imports in `src/distrops/` are declared under `[tool.poetry.dependencies]` in `pyproject.toml`.
 
 2. Run:
- `poetry run ruff format --check .`, `poetry run ruff check .`, `poetry run pytest -v`, and `poetry run mkdocs build --strict`.
+ ```bash
+ poetry run ruff format --check 
+ poetry run ruff check 
+ poetry run pytest -v 
+ poetry run mkdocs build --strict
+ ```
 
 3. (Optional) Build the wheel (`poetry build`) and verify `distrops --help` in a clean virtual environment.
