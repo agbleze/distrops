@@ -29,7 +29,7 @@ workflows:      # Required: Ordered list of tasks for execution stages (DAG)
 
 ## 1. `plugins` (Optional)
 
-A list of your own external Python file paths or importable module dot-paths. Your callable objects in the file maybe be 
+A list of your own external Python file paths or importable module dot-paths. Your callable objects in the file may be be 
 registered into distrops registry with `@registry.register(...)` definitions or left as plain python object. `distrops` loads these modules on both the driver and remote Ray workers for distributed execution before validating or running the pipeline.
 
 ```yaml
@@ -114,7 +114,7 @@ hpo_bounds:
 An ordered list of tasks run in execution stages. Stages run sequentially within an experiment, with previous tasks allowed to pass their output as input to the next task as may be required by the specific task.  
 
 !!! warning "Single-Run `distrops train` Enforcement"
-    `distrops train` requires concrete parameter values and rejects configs containing `_search_space_: true` with a `PipelineValidationError`. `_search_space_: true` is for hyperparamter tasks to indicate values are to sampled instead of providing a concrete one. For single deterministic training experiment or workflow, exclude `_search_space_` blocks from yaml.
+    `distrops train` requires concrete parameter values and rejects configs containing `_search_space_: true` with a `PipelineValidationError`. `_search_space_: true` is for hyperparameter tasks to indicate values are to sampled instead of providing a concrete one. For single deterministic training experiment or workflow, exclude `_search_space_` blocks from yaml.
 
 This is an example workflow 
 ```yaml
@@ -129,7 +129,7 @@ workflows:
       pretrained_model_name_or_path: "microsoft/deberta-v3-small"
       max_length: 128
       output_dir: "/tmp/shared/processed_data"
-      max_samples: 10
+      max_samples: 1000
 
   - name: "gradient_descent"
     _registry_: "tasks"
@@ -154,7 +154,7 @@ workflows:
 | Key | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `name` | `str` | Yes | — | Registered name of the task (e.g., `"gradient_descent"`) or a valid Python import dot-path. |
-| `_registry_` | `str` | No | - | Registry namespace to resolve `name` typically `"tasks"`, or other regsitered custom object. |
+| `_registry_` | `str` | No | - | Registry namespace to resolve `name` typically `"tasks"`, or another registered custom object. |
 | `resources` | `dict` | No | `{"cpu": 1, "gpu": 0.0}` | Ray worker resource allocation (`cpu`, `gpu`) for this isolated stage process. |
 | `params` | `dict` | Yes | - | Used to specify arguments to pass to the task's `__call__` method. Supports nested `_target_`, `_partial_`, and `_search_space_` references. |
 
