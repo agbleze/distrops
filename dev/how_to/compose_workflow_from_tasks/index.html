@@ -2273,7 +2273,7 @@
 <p>To wire plugins into a multi-stage configuration, declare their paths under <code>plugins:</code> at the top of your YAML manifest.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Notice that Stage 1 (<code>gradient_descent</code>) <strong>omits</strong> <code>train_data_path</code> and <code>test_data_path</code> from its <code>params:</code> block. <code>PipelineOrchestrator</code> automatically injects them from Stage 0's <code>FeatureStageOutput</code> as input parameters to Stage 1 (<code>gradient_descent</code>). More importantly, stage's param takes precedence over the exact same one injected hence declaring <code>train_data_path</code> and <code>test_data_path</code> in <code>params</code> block of <code>gradient_descent</code> would have override those inject from <code>StandardizeTabularTask</code>.</p>
+<p>Notice that Stage 1 (<code>gradient_descent</code>) <strong>omits</strong> <code>train_data_path</code> and <code>test_data_path</code> from its <code>params:</code> block. <code>PipelineOrchestrator</code> automatically injects them from Stage 0's <code>FeatureStageOutput</code> as input parameters to Stage 1 (<code>gradient_descent</code>). More importantly, stage's param takes precedence over the exact same one injected hence declaring <code>train_data_path</code> and <code>test_data_path</code> in <code>params</code> block of <code>gradient_descent</code> would have overridden those injected from <code>StandardizeTabularTask</code>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -2326,7 +2326,7 @@
 <p><strong>Produces vs. Requires:</strong> Tracks all keys produced by upstream <code>TypedDict</code> return annotations (<code>DataPrepOutput</code>, <code>FeatureStageOutput</code>, etc.).</p>
 </li>
 <li>
-<p><strong>Fail-Fast Guarantee:</strong> is attain through <strong>Preflight Graph Verification</strong>. If a downstream stage such as <code>gradient_descent</code> task requires an argument (like <code>train_data_path</code>) that is neither declared in its YAML <code>params:</code> nor emitted by any upstream stage's output such as <code>StandardizeTabularTask</code>, <code>distrops</code> raises a <code>PipelineValidationError</code> immediately before starting Ray workers.</p>
+<p><strong>Fail-Fast Guarantee:</strong> is attained through <strong>Preflight Graph Verification</strong>. If a downstream stage such as <code>gradient_descent</code> task requires an argument (like <code>train_data_path</code>) that is neither declared in its YAML <code>params:</code> nor emitted by any upstream stage's output such as <code>StandardizeTabularTask</code>, <code>distrops</code> raises a <code>PipelineValidationError</code> immediately before starting Ray workers.</p>
 </li>
 <li>
 <p><strong>Explicit Override Precedence:</strong> Any parameter explicitly declared in a downstream stage's <code>params:</code> block overrides <code>pipeline_state</code> values of the same name.</p>

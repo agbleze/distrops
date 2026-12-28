@@ -2389,7 +2389,7 @@
 <p>In distributed computing frameworks built on Ray, custom user code commonly fails due to <strong>serialization drift</strong> (<code>cloudpickle</code> capturing local closure state) or <strong><code>ModuleNotFoundError</code></strong> when remote worker processes deserialize task definitions on separate nodes.</p>
 <p><code>distrops</code> solves this through a three-phase lifecycle:</p>
 <ol>
-<li><strong>Deterministic Driver Registration (<code>@registry.register</code>):</strong> Components register themselves into isolated namespaces (<code>tasks</code>, <code>workflows</code>, <code>models</code>, <code>data_loaders</code>) define by user.</li>
+<li><strong>Deterministic Driver Registration (<code>@registry.register</code>):</strong> Components register themselves into isolated namespaces (<code>tasks</code>, <code>workflows</code>, <code>models</code>, <code>data_loaders</code>) define by the user.</li>
 <li><strong>Driver Pre-Flight Resolution:</strong> Before allocating cluster resources, <code>PipelineOrchestrator</code> runs <code>load_plugins()</code> and invokes <code>validate_pipeline_dag()</code> to verify all <code>_registry_</code> entries, <code>_target_</code> dot-paths, and task signatures.</li>
 <li><strong>Idempotent Worker Hydration:</strong> Inside every isolated <code>@ray.remote</code> worker process (<code>_execute_isolated_stage</code>), <code>distrops</code> executes <code>load_plugins()</code> prior to symbol resolution. Because every worker hydrates the exact same module paths independently, objects remain stateless, lightweight, and immune to closure-capture bottlenecks.</li>
 </ol>
@@ -2488,7 +2488,7 @@
 <p class="admonition-title">Tip</p>
 <p>Note how the full path to the file containing the custom code ("/tmp/shared/plugins/custom_blocks.py") 
 defining the objects we want to use is passed to 
-<code>plugins</code>, then the registered object is refered to using <code>_target_: "gated_residual_mlp"</code> and the registry to 
+<code>plugins</code>, then the registered object is referred to using <code>_target_: "gated_residual_mlp"</code> and the registry to 
 access it from is defined with <code>_registry_: "models"</code>. The references made in the configuration file directly corresponds 
 to what is define in the plugins (python module files).</p>
 </div>

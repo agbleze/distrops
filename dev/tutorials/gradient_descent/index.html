@@ -2254,14 +2254,14 @@ The data ingested to <code>gradient_descent</code> task can be of the format whe
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;">Absolute local path or cloud URI (<code>s3://...</code>, <code>gs://...</code>) to the training data. Can be omitted in YAML and automatically injected from upstream task such as <code>prepare_huggingface_data</code> task.</td>
+<td style="text-align: left;">Absolute local path or cloud URI (<code>s3://...</code>, <code>gs://...</code>) to the test data. Can be omitted in YAML and automatically injected from upstream task such as <code>prepare_huggingface_data</code> task.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>model</code></td>
 <td style="text-align: left;"><code>torch.nn.Module</code></td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;">Model to train. Can be declared and access in yaml following the docs on Declaraing configuration object (declared via <code>_target_</code>).</td>
+<td style="text-align: left;">Model to train. Can be declared and access in yaml following the docs on Declaring configuration object (declared via <code>_target_</code>).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>optimizer</code></td>
@@ -2275,14 +2275,14 @@ The data ingested to <code>gradient_descent</code> task can be of the format whe
 <td style="text-align: left;"><code>torch.nn.Module \| None</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Criterion module accepting <code>(logits, targets)</code>. Required for tensor-input models (<code>inputs</code>/<code>x</code>); optional for Hugging Face models that return <code>.loss</code> when <code>labels</code> are passed. It can be declared and access in yaml following the docs on Declaraing configuration object</td>
+<td style="text-align: left;">Criterion module accepting <code>(logits, targets)</code>. Required for tensor-input models (<code>inputs</code>/<code>x</code>); optional for Hugging Face models that return <code>.loss</code> when <code>labels</code> are passed. It can be declared and access in yaml following the docs on Declaring configuration object</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>scheduler</code></td>
 <td style="text-align: left;"><code>Callable \| None</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;"><code>_partial_: true</code> learning rate scheduler factory. It can be declared and access in yaml following the docs on Declaraing configuration object</td>
+<td style="text-align: left;"><code>_partial_: true</code> learning rate scheduler factory. It can be declared and access in yaml following the docs on Declaring configuration object</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>checkpoint_dir</code></td>

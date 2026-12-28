@@ -2214,6 +2214,9 @@ We simply define the output schema and annotate the callable magic method of the
 <li>
 <p><strong>Missing Return Annotation:</strong> If a custom task omits a return annotation, downstream stages cannot rely on implicit output keys from it and must declare their inputs explicitly in YAML <code>params:</code>.</p>
 </li>
+<li>
+<p><strong>Required vs. Optional <code>TypedDict</code> Keys:</strong> Only guaranteed keys (<code>__required_keys__</code>) in an upstream task's <code>TypedDict</code> return annotation satisfy required (no-default) parameters in downstream stages. If an upstream task defines optional keys, any downstream stage consuming them must declare a default value.</p>
+</li>
 </ul>
 
 
