@@ -48,7 +48,7 @@ When moving machine learning workflows from a single-GPU prototype to distribute
 | :--- | :--- | :--- | :--- |
 | **Model & Loop Freedom** | Constrained to framework's internal ECD / trainer schema | Unlimited (manual plumbing) | **Unlimited** — compose native `transformers`, `torch`, or bespoke Python classes directly |
 | **Zero-Coupling Custom Modules** | Must implement framework encoder/decoder interfaces | Yes (manual serialization) | **Yes** — standalone `.py` files & wheels run on workers with zero framework imports |
-| **Multi-Stage DAG Composition** | Fixed preprocessing → model pipeline | Manual task chaining | **Custom DAG Composition** — sequential stages define by user with compile-time `TypedDict` interface contracts |
+| **Multi-Stage DAG Composition** | Fixed preprocessing → model pipeline | Manual task chaining | **Custom DAG Composition** — sequential stages defined by user with compile-time `TypedDict` interface contracts |
 | **Cross-Stage Hyperparameter Search** | Limited to schema-exposed hyperparameters | Custom `param_space` wiring | **Universal** — mark any argument at any stage or `_partial_` factory depth with `_search_space_` |
 | **Cluster & Storage Hygiene** | Built-in Ray execution | Custom actors & callbacks required | **Built-in** — fractional GPU packing, idempotent data caching, and global checkpoint pruning |
 
