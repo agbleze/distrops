@@ -121,7 +121,7 @@ flowchart TB
 
 ---
 
-## 5. Static `TypedDict` DAG Validator (`src/distrops/validation/dag_validator.py`)
+## 5. Static `TypedDict` DAG Validator (`src/distrops/utils/validator.py`)
 
 `validate_pipeline_dag(config)` verifies pipeline integrity without executing task bodies:
 
@@ -140,7 +140,7 @@ flowchart TB
 
         * Dry-runs `_target_` / `_partial_` signature compatibility for all nested parameter dictionaries (`_validate_nested_targets`).
         
-        * Reads `typing.get_type_hints(callable_obj.__call__).get("return")`—if it is a `TypedDict` (`hasattr(ret_type, "__required_keys__")`), adds `ret_type.__required_keys__ | ret_type.__optional_keys__` into `available_keys` for downstream stages.
+        * Reads `typing.get_type_hints(callable_obj.__call__).get("return")`—if it is a `TypedDict` (`hasattr(ret_type, "__required_keys__")`), adds only `return_type.__required_keys__` into `available_keys` for downstream stages. Optional keys (stage output) are excluded so downstream stages cannot treat potentially absent keys as guaranteed inputs unless they declare a default value.
 
 
 ```mermaid

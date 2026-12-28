@@ -60,6 +60,8 @@ Test suites live under `tests/` (`tests/test_distrops.py` and `tests/test_uri_ut
 
 * **Mocking Cloud Object Stores (`s3://`, `gs://`):** Because `pyarrow.fs.FileSystem` is a Cython extension type, patch the module-level class reference (`unittest.mock.patch("distrops.utils.uri_utils.FileSystem")`) rather than patching `.from_uri` directly on the Cython class.
 
+* **Python 3.10 `TypedDict` Compatibility:** When writing unit tests for optional `TypedDict` outputs, define a base `TypedDict` and subclass it with `total=False` (`class ChildOut(BaseOut, total=False): ...`) rather than importing `typing.NotRequired` (which was introduced in Python 3.11).
+
 Run the full suite:
 ```bash
 poetry run pytest -v

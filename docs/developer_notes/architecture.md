@@ -99,7 +99,7 @@ In `src/distrops/task/hugging_face_llm_data_preprocess.py`, concurrent HPO trial
 
 1. **Deterministic Actor Naming:** `normalize_uri(output_dir)` and `max_samples` are hashed (`MD5[:12]`) to construct `actor_name = f"prep_coordinator_{dir_hash}"`.
 
-2. **Atomic Get-or-Create:** `HuggingFaceDataWorkflow` instantiates `_DatasetPrepCoordinator.options(name=actor_name, get_if_exists=True, lifetime="detached").remote(...)`.
+2. **Atomic Get-or-Create:** `HuggingFaceDataWorkflow` instantiates `_DatasetPrepCoordinator.options(name=actor_name, namespace="distrops", get_if_exists=True, lifetime="detached").remote(...)`.
 
 
 ```mermaid
@@ -120,11 +120,11 @@ flowchart TB
 
 
 
-3. **Single-Writer Serialization:** Inside `_DatasetPrepCoordinator.prepare(...)`:
+3. **Single-Writer Serialization & Orphan Cleanup:** Inside `_DatasetPrepCoordinator.ensure_prepared(...)`:
 
     * Checks `uri_exists(train_path)` and `uri_exists(test_path)`. On a cache hit, it returns the paths immediately.
     
-    * On a cache miss, it tokenizes splits into unique temporary files and promotes them atomically via `move_uri(...)`, preventing concurrent readers from observing partial files.
+    * On a cache miss, it runs `cleanup_stale_tmp_files(normalized_output_dir)` to remove any orphaned `*.tmp` files left by crashed workers, tokenizes splits into unique temporary files and promotes them atomically via `move_uri(...)`, preventing concurrent readers from observing partial files.
 
 ---
 
@@ -134,7 +134,7 @@ flowchart TB
 
 * **Inside `GradientDescentTask`:** At the end of each epoch, the worker pushes `{"training_iteration", "eval_loss", "eval_accuracy", "checkpoint_point"}` onto `metrics_queue`.
 
-* **Polling Loop (`engine.py`):** While awaiting `ray.wait([stage_ref], timeout=0.5)`, the orchestrator drains `metrics_queue` and invokes `report_fn(payload)`:
+* **Polling Loop (`engine.py`):** While awaiting `ray.wait([stage_ref], timeout=0.5)`, the orchestrator drains `metrics_queue` and invokes `report_fn(payload)`. Immediately after `ray.wait` returns `ready`, a final `while not metrics_queue.empty():` pass drains any remaining items so the final epoch's `checkpoint_point` is never dropped when a worker pushes and exits within the same polling interval:
 
   * **In `distrops hpo` (`hpo_orchestrator.py`):** `report_fn` packages `checkpoint_point` via `Checkpoint.from_directory(...)` and calls `tune.report(metrics, checkpoint=tune_ckpt)`, feeding live metrics to `ASHAScheduler` mid-run.
 
