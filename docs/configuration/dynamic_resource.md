@@ -40,8 +40,8 @@ workflows:
       cpu: 2
       gpu: 0.5     # Claims the trial's 0.5 GPU slice during training
     params:
-      train_data_path: "${stages.0.train_data_path}"
-      test_data_path: "${stages.0.test_data_path}"
+      train_data_path: "/tmp/shared/processed_data/train_data_path.parquet"
+      test_data_path: "/tmp/shared/processed_data/test_data_path.parquet"
       epochs: 3
 ~~~
 
