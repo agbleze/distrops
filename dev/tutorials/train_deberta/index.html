@@ -889,9 +889,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-4-load-the-fine-tuned-checkpoint-for-inference" class="md-nav__link">
+  <a href="#step-5-load-the-fine-tuned-checkpoint-for-inference" class="md-nav__link">
     <span class="md-ellipsis">
-      Step 4: Load the Fine-Tuned Checkpoint for Inference
+      Step 5: Load the Fine-Tuned Checkpoint for Inference
     </span>
   </a>
   
@@ -2153,9 +2153,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-4-load-the-fine-tuned-checkpoint-for-inference" class="md-nav__link">
+  <a href="#step-5-load-the-fine-tuned-checkpoint-for-inference" class="md-nav__link">
     <span class="md-ellipsis">
-      Step 4: Load the Fine-Tuned Checkpoint for Inference
+      Step 5: Load the Fine-Tuned Checkpoint for Inference
     </span>
   </a>
   
@@ -2196,7 +2196,7 @@
 <p>You will configure:</p>
 <ol>
 <li>
-<p><strong><code>prepare_huggingface_data</code> task in Stage 0:</strong> Is a data access and preprocessing task with CPU-bound tokenization that will be use to downloads <code>legacy-datasets/banking77</code>, tokenizes text with <code>microsoft/deberta-v3-small</code>, and atomically writes <code>train.parquet</code> and <code>test.parquet</code> to storage via a deterministic idempotent singleton coordinator. </p>
+<p><strong><code>prepare_huggingface_data</code> task in Stage 0:</strong> Is a data access and preprocessing task with CPU-bound tokenization that will be used to downloads <code>legacy-datasets/banking77</code>, tokenizes text with <code>microsoft/deberta-v3-small</code>, and atomically writes <code>train.parquet</code> and <code>test.parquet</code> to storage via a deterministic idempotent singleton coordinator. </p>
 </li>
 <li>
 <p><strong><code>gradient_descent</code> task in Stage 1:</strong> runs a machine learning training based on deep learning gradient descent. It handles the composition of the building blocks to produce the right mechanism for successful training internally. Using GPU-accelerated training, this stage automatically receives <code>train_data_path</code> and <code>test_data_path</code> from Stage 0 <code>prepare_huggingface_data</code> task, streams batches, train, optimize and save best model. We will fine-tune <code>DeBERTa-v3-small</code> with <code>AdamW</code> and a linear warmup learning rate schedule and persists <code>best_model.pt</code>.</p>
@@ -2217,8 +2217,8 @@
 </ul>
 <hr />
 <h2 id="step-1-understand-the-two-stage-pipeline-architecture">Step 1: Understand the Two-Stage Pipeline Architecture<a class="headerlink" href="#step-1-understand-the-two-stage-pipeline-architecture" title="Permanent link">&para;</a></h2>
-<p><code>distrops</code> allows and encorages isolating workflows into individual tasks based on logic boundary and resource types.</p>
-<p>In this workflow, data access and preprocessing is separated from training and other stages as the logic boundary, as well as resource type with CPU based process isolated from GPU dominante task. Rather than running tokenization inside the GPU training loop—which leaves expensive GPU cores idle during CPU-bound text processing — we use <code>distrops</code> to separate the workflow into two resource-isolated stages, each into its own Ray worker process.</p>
+<p><code>distrops</code> allows and encourages isolating workflows into individual tasks based on logic boundary and resource types.</p>
+<p>In this workflow, data access and preprocessing is separated from training and other stages as the logic boundary, as well as resource type with CPU based process isolated from GPU dominant task. Rather than running tokenization inside the GPU training loop—which leaves expensive GPU cores idle during CPU-bound text processing — we use <code>distrops</code> to separate the workflow into two resource-isolated stages, each into its own Ray worker process.</p>
 <ul>
 <li>
 <p><strong>CPU-Bound Tokenization (<code>cpu: 4, gpu: 0.0</code>):</strong> Runs without holding expensive GPU memory idle during training to preprocess and tokenizes batches. Preprocess data is readily available for continuous GPU usage for training.</p>
@@ -2316,12 +2316,12 @@
 <pre><code>tensorboard --logdir /tmp/deberta_tutorial/ray_results --host 0.0.0.0 --port 6006
 </code></pre>
 <p>Open <strong><code>http://localhost:6006</code></strong> to inspect validation loss and accuracy across epochs.</p>
-<h2 id="step-4-load-the-fine-tuned-checkpoint-for-inference">Step 4: Load the Fine-Tuned Checkpoint for Inference<a class="headerlink" href="#step-4-load-the-fine-tuned-checkpoint-for-inference" title="Permanent link">&para;</a></h2>
-<p>Once training completes, load the saved checkpoint for inference. This can be done using the standard inference pipeline with the example below for demonstration purpose</p>
+<h2 id="step-5-load-the-fine-tuned-checkpoint-for-inference">Step 5: Load the Fine-Tuned Checkpoint for Inference<a class="headerlink" href="#step-5-load-the-fine-tuned-checkpoint-for-inference" title="Permanent link">&para;</a></h2>
+<p>Once training completes, load the saved checkpoint for inference. This can be done using the standard inference pipeline with the example below for demonstration purposes</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModelForSequenceClassification</span><span class="p">,</span> <span class="n">AutoTokenizer</span>
 
-<span class="n">ckpt_path</span> <span class="o">=</span> <span class="s2">"/tmp/deberta_banking77/ray_results/deberta_v3_banking77_baseline/checkpoints/_&lt;run_id&gt;/best_model.pt"</span>
+<span class="n">ckpt_path</span> <span class="o">=</span> <span class="s2">"/tmp/deberta_tutorial/ray_results/deberta_banking77_baseline/checkpoints/_&lt;run_id&gt;/best_model.pt"</span>
 
 <span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"microsoft/deberta-v3-small"</span><span class="p">)</span>
 <span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForSequenceClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>

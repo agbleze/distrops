@@ -2317,7 +2317,7 @@ Best Checkpoint Path: /tmp/deberta_tutorial/ray_results/deberta_banking77_hpo/_r
 </code></pre>
 <hr />
 <h2 id="compare-trials-on-tensorboard">Compare Trials on TensorBoard<a class="headerlink" href="#compare-trials-on-tensorboard" title="Permanent link">&para;</a></h2>
-<p>Launch TensorBoard against <code>storage_path</code> to inspect parallel coordinate plots, hyperparameter sensitivity, and per-epoch validation curves across all 6 trials:</p>
+<p>Launch TensorBoard against <code>storage_path</code> to inspect parallel coordinate plots, hyperparameter sensitivity, and per-epoch validation curves across all 8 trials:</p>
 <pre><code>tensorboard --logdir /tmp/deberta_tutorial/ray_results --host 0.0.0.0 --port 6006
 </code></pre>
 <p>Open <code>http://localhost:6006</code> and switch to the <strong>HPARAMS</strong> tab to compare <code>(batch_size, lr, weight_decay)</code> against <code>ray/tune/eval_loss</code> and <code>ray/tune/eval_accuracy</code>.</p>
