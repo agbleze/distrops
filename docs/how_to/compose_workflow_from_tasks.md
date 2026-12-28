@@ -88,7 +88,7 @@ When building a custom execution stage (such as feature engineering, dataset spl
 To wire plugins into a multi-stage configuration, declare their paths under `plugins:` at the top of your YAML manifest.
 
 !!! tip
-    Notice that Stage 1 (`gradient_descent`) **omits** `train_data_path` and `test_data_path` from its `params:` block. `PipelineOrchestrator` automatically injects them from Stage 0's `FeatureStageOutput` as input parameters to Stage 1 (`gradient_descent`). More importantly, stage's param takes precedence over the exact same one injected hence declaring `train_data_path` and `test_data_path` in `params` block of `gradient_descent` would have override those inject from `StandardizeTabularTask`.
+    Notice that Stage 1 (`gradient_descent`) **omits** `train_data_path` and `test_data_path` from its `params:` block. `PipelineOrchestrator` automatically injects them from Stage 0's `FeatureStageOutput` as input parameters to Stage 1 (`gradient_descent`). More importantly, stage's param takes precedence over the exact same one injected hence declaring `train_data_path` and `test_data_path` in `params` block of `gradient_descent` would have overridden those injected from `StandardizeTabularTask`.
 
 !!! example
     ```yaml
@@ -140,7 +140,7 @@ Before claiming cluster resources, `validate_pipeline_dag()` simulates the entir
 
 * **Produces vs. Requires:** Tracks all keys produced by upstream `TypedDict` return annotations (`DataPrepOutput`, `FeatureStageOutput`, etc.).
 
-* **Fail-Fast Guarantee:** is attain through **Preflight Graph Verification**. If a downstream stage such as `gradient_descent` task requires an argument (like `train_data_path`) that is neither declared in its YAML `params:` nor emitted by any upstream stage's output such as `StandardizeTabularTask`, `distrops` raises a `PipelineValidationError` immediately before starting Ray workers.
+* **Fail-Fast Guarantee:** is attained through **Preflight Graph Verification**. If a downstream stage such as `gradient_descent` task requires an argument (like `train_data_path`) that is neither declared in its YAML `params:` nor emitted by any upstream stage's output such as `StandardizeTabularTask`, `distrops` raises a `PipelineValidationError` immediately before starting Ray workers.
 
 * **Explicit Override Precedence:** Any parameter explicitly declared in a downstream stage's `params:` block overrides `pipeline_state` values of the same name.
 
