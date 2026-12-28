@@ -123,3 +123,18 @@ def sync_dir_to_remote(local_dir: str, remote_dir_uri: str) -> None:
                 fs.open_output_stream(remote_file) as dst,
             ):
                 dst.write(src.read())
+
+
+def cleanup_stale_tmp_files(dir_uri: str) -> None:
+    """Removes orphaned *.tmp files left behind"""
+    normalized = normalize_uri(dir_uri)
+    fs, fs_path = FileSystem.from_uri(normalized)
+    try:
+        info = fs.get_file_info(fs_path)
+        if info.type != FileType.Directory:
+            return
+        for entry in fs.get_file_info(FileSelector(fs_path)):
+            if entry.type == FileType.File and entry.base_name.endswith(".tmp"):
+                fs.delete_file(entry.path)
+    except OSError:
+        pass
