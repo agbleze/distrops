@@ -224,4 +224,4 @@ Now that your environment is verified, explore the core workflows and extension 
 
 * [**Build Your First Plugin**](../how_to/how_to_register_plugin.md) — Register custom PyTorch models, loss functions, and multi-stage tasks with `@registry.register`.
 * [**Configuration Reference**](../configuration/config_schema_and_reference.md) — Deep dive into configuration keys / fields for structuring manifest.
-* [**Train DeBERTa with distrops**](../tutorials/train_deberta.md) — Run an end-to-end Hugging Face NLP preprocessing and fine-tuning pipeline.
+* [**LLM Model training workflow**](../tutorials/train_deberta.md) — Run an end-to-end Hugging Face NLP preprocessing and fine-tuning pipeline.
