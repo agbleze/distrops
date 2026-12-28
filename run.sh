@@ -1,3 +1,13 @@
+### testing tutorials
 
+python3.10 -m venv prod_distrops_venv310
 
-python src/runner.py --config_path config/config.yml
+pip install distrops
+
+distrops train --config_path config/train_config.yml
+
+## build documentation
+mkdocs build --strict
+
+## serve documentaion
+mkdocs serve
