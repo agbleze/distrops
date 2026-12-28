@@ -12,7 +12,7 @@ In distributed computing frameworks built on Ray, custom user code commonly fail
 
 `distrops` solves this through a three-phase lifecycle:
 
-1. **Deterministic Driver Registration (`@registry.register`):** Components register themselves into isolated namespaces (`tasks`, `workflows`, `models`, `data_loaders`) define by user.
+1. **Deterministic Driver Registration (`@registry.register`):** Components register themselves into isolated namespaces (`tasks`, `workflows`, `models`, `data_loaders`) define by the user.
 2. **Driver Pre-Flight Resolution:** Before allocating cluster resources, `PipelineOrchestrator` runs `load_plugins()` and invokes `validate_pipeline_dag()` to verify all `_registry_` entries, `_target_` dot-paths, and task signatures.
 3. **Idempotent Worker Hydration:** Inside every isolated `@ray.remote` worker process (`_execute_isolated_stage`), `distrops` executes `load_plugins()` prior to symbol resolution. Because every worker hydrates the exact same module paths independently, objects remain stateless, lightweight, and immune to closure-capture bottlenecks.
 
@@ -96,7 +96,7 @@ class FocalCrossEntropyLoss(nn.Module):
 !!!tip 
     Note how the full path to the file containing the custom code ("/tmp/shared/plugins/custom_blocks.py") 
     defining the objects we want to use is passed to 
-    `plugins`, then the registered object is refered to using `_target_: "gated_residual_mlp"` and the registry to 
+    `plugins`, then the registered object is referred to using `_target_: "gated_residual_mlp"` and the registry to 
     access it from is defined with `_registry_: "models"`. The references made in the configuration file directly corresponds 
     to what is define in the plugins (python module files).
 

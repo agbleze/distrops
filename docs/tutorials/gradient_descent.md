@@ -21,11 +21,11 @@ The data ingested to `gradient_descent` task can be of the format where batches 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `train_data_path` | `str` | Yes | — | Absolute local path or cloud URI (`s3://...`, `gs://...`) to the training data. Can be omitted in YAML and automatically injected from upstream task such as `prepare_huggingface_data` task. |
-| `test_data_path` | `str` | Yes | — | Absolute local path or cloud URI (`s3://...`, `gs://...`) to the training data. Can be omitted in YAML and automatically injected from upstream task such as `prepare_huggingface_data` task. |
-| `model` | `torch.nn.Module` | Yes | — | Model to train. Can be declared and access in yaml following the docs on Declaraing configuration object (declared via `_target_`). |
+| `test_data_path` | `str` | Yes | — | Absolute local path or cloud URI (`s3://...`, `gs://...`) to the test data. Can be omitted in YAML and automatically injected from upstream task such as `prepare_huggingface_data` task. |
+| `model` | `torch.nn.Module` | Yes | — | Model to train. Can be declared and access in yaml following the docs on Declaring configuration object (declared via `_target_`). |
 | `optimizer` | `Callable` | Yes | — | `_partial_: true` optimizer factory (e.g., `torch.optim.AdamW`) invoked at runtime as `optimizer(model.parameters())`. |
-| `loss` | `torch.nn.Module \| None` | No | `None` | Criterion module accepting `(logits, targets)`. Required for tensor-input models (`inputs`/`x`); optional for Hugging Face models that return `.loss` when `labels` are passed. It can be declared and access in yaml following the docs on Declaraing configuration object |
-| `scheduler` | `Callable \| None` | No | `None` | `_partial_: true` learning rate scheduler factory. It can be declared and access in yaml following the docs on Declaraing configuration object |
+| `loss` | `torch.nn.Module \| None` | No | `None` | Criterion module accepting `(logits, targets)`. Required for tensor-input models (`inputs`/`x`); optional for Hugging Face models that return `.loss` when `labels` are passed. It can be declared and access in yaml following the docs on Declaring configuration object |
+| `scheduler` | `Callable \| None` | No | `None` | `_partial_: true` learning rate scheduler factory. It can be declared and access in yaml following the docs on Declaring configuration object |
 | `checkpoint_dir` | `str` | No | `"./checkpoints"` | Target directory or cloud URI for saving `best_model.pt`. When omitted in YAML, `PipelineOrchestrator` defaults it to `<storage_path>/<experiment_name>/checkpoints` (or `.staging_checkpoints` during `distrops hpo`). |
 | `epochs` | `int` | No | `3` | Total number full dataset is pass through the model. |
 | `batch_size` | `int` | No | `16` | Number of data samples out of full data that is pass through model at a time. |
