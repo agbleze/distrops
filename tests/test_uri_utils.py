@@ -4,6 +4,7 @@ import torch
 from pyarrow.fs import FileType
 
 from distrops.utils.uri_utils import (
+    cleanup_stale_tmp_files,
     is_remote_uri,
     join_uri,
     move_uri,
@@ -79,3 +80,19 @@ def test_s3_uri_operations_delegate_to_pyarrow_fs():
         assert saved == "s3://my-bucket/ckpts/best_model.pt"
         mock_fs.create_dir.assert_called_once_with("my-bucket/ckpts", recursive=True)
         assert mock_stream.write.called
+
+
+def test_cleanup_stale_tmp_files_removes_only_tmp(tmp_path):
+    valid_parquet = tmp_path / "train.parquet"
+    stale_tmp_1 = tmp_path / "train.parquet.a1b2c3d4.tmp"
+    stale_tmp_2 = tmp_path / "test.parquet.e5f6g7h8.tmp"
+
+    valid_parquet.write_bytes(b"parquet-data")
+    stale_tmp_1.write_bytes(b"partial-1")
+    stale_tmp_2.write_bytes(b"partial-2")
+
+    cleanup_stale_tmp_files(str(tmp_path))
+
+    assert valid_parquet.exists() is True
+    assert stale_tmp_1.exists() is False
+    assert stale_tmp_2.exists() is False
