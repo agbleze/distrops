@@ -139,13 +139,13 @@ def validate_pipeline_dag(global_config: dict, registry_name="workflows") -> boo
 
     for idx, step in enumerate(workflows):
         step_name = step.get("name")
-        registry_name = step.get("_registry_", registry_name)
+        step_registry = step.get("_registry_", registry_name)
         step_params = step.get("params", {})
         stage_label = f"Stage {idx + 1} ('{step_name}')"
 
         try:
             workflow_cls = registry.get(
-                name_or_path=step_name, registry_name=registry_name
+                name_or_path=step_name, registry_name=step_registry
             )
         except (KeyError, ImportError, AttributeError) as e:
             raise PipelineValidationError(
@@ -167,9 +167,8 @@ def validate_pipeline_dag(global_config: dict, registry_name="workflows") -> boo
         type_hints = get_type_hints(call_target)
         return_type = type_hints.get("return")
 
-        if hasattr(return_type, "__annotations__"):
-            produced_keys = set(return_type.__annotations__.keys())
-            available_keys.update(produced_keys)
+        if hasattr(return_type, "__required_keys__"):
+            available_keys.update(return_type.__required_keys__)
         elif return_type is dict or return_type is None:
             strict_validation = False
 
