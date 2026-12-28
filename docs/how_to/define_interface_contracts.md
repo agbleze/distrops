@@ -81,3 +81,5 @@ class CustomDataSplitTask:
 * **Default Arguments Are Optional:** Parameters with default values in the callable object pass pre-flight validation even when omitted from both YAML and upstream outputs.
 
 * **Missing Return Annotation:** If a custom task omits a return annotation, downstream stages cannot rely on implicit output keys from it and must declare their inputs explicitly in YAML `params:`.
+
+* **Required vs. Optional `TypedDict` Keys:** Only guaranteed keys (`__required_keys__`) in an upstream task's `TypedDict` return annotation satisfy required (no-default) parameters in downstream stages. If an upstream task defines optional keys, any downstream stage consuming them must declare a default value.
