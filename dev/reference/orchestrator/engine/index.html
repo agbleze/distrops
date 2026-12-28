@@ -2604,7 +2604,9 @@
 <span class="normal">130</span>
 <span class="normal">131</span>
 <span class="normal">132</span>
-<span class="normal">133</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">metrics_queue</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">report_fn</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">metrics_queue</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">report_fn</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="n">validate_pipeline_dag</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">global_config</span><span class="p">)</span>
 
     <span class="n">infra_cfg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"infrastructure"</span><span class="p">,</span> <span class="p">{})</span>
@@ -2655,6 +2657,8 @@
                     <span class="n">report_fn</span><span class="p">(</span><span class="n">metrics_queue</span><span class="o">.</span><span class="n">get_nowait</span><span class="p">())</span>
                 <span class="k">if</span> <span class="n">ready</span><span class="p">:</span>
                     <span class="k">break</span>
+            <span class="k">while</span> <span class="ow">not</span> <span class="n">metrics_queue</span><span class="o">.</span><span class="n">empty</span><span class="p">():</span>
+                <span class="n">report_fn</span><span class="p">(</span><span class="n">metrics_queue</span><span class="o">.</span><span class="n">get_nowait</span><span class="p">())</span>
         <span class="n">stage_output</span> <span class="o">=</span> <span class="n">ray</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">stage_ref</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">pipeline_state</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">stage_output</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">pipeline_state</span><span class="p">[</span><span class="sa">f</span><span class="s2">"stage_</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">stage_output</span>

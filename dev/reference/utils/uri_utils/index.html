@@ -1877,6 +1877,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#distrops.utils.uri_utils.cleanup_stale_tmp_files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;cleanup_stale_tmp_files
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2180,6 +2189,15 @@
   <a href="#distrops.utils.uri_utils.sync_dir_to_remote" class="md-nav__link">
     <span class="md-ellipsis">
       <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;sync_dir_to_remote
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#distrops.utils.uri_utils.cleanup_stale_tmp_files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;cleanup_stale_tmp_files
     </span>
   </a>
   
@@ -2624,6 +2642,55 @@ removes its immediate parent directory if it becomes completely empty.</p>
                 <span class="n">fs</span><span class="o">.</span><span class="n">open_output_stream</span><span class="p">(</span><span class="n">remote_file</span><span class="p">)</span> <span class="k">as</span> <span class="n">dst</span><span class="p">,</span>
             <span class="p">):</span>
                 <span class="n">dst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="distrops.utils.uri_utils.cleanup_stale_tmp_files" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">cleanup_stale_tmp_files</span>
+
+
+<a href="#distrops.utils.uri_utils.cleanup_stale_tmp_files" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">cleanup_stale_tmp_files</span><span class="p">(</span><span class="n">dir_uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Removes orphaned *.tmp files left behind</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/distrops/utils/uri_utils.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">cleanup_stale_tmp_files</span><span class="p">(</span><span class="n">dir_uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Removes orphaned *.tmp files left behind"""</span>
+    <span class="n">normalized</span> <span class="o">=</span> <span class="n">normalize_uri</span><span class="p">(</span><span class="n">dir_uri</span><span class="p">)</span>
+    <span class="n">fs</span><span class="p">,</span> <span class="n">fs_path</span> <span class="o">=</span> <span class="n">FileSystem</span><span class="o">.</span><span class="n">from_uri</span><span class="p">(</span><span class="n">normalized</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">info</span> <span class="o">=</span> <span class="n">fs</span><span class="o">.</span><span class="n">get_file_info</span><span class="p">(</span><span class="n">fs_path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">type</span> <span class="o">!=</span> <span class="n">FileType</span><span class="o">.</span><span class="n">Directory</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">fs</span><span class="o">.</span><span class="n">get_file_info</span><span class="p">(</span><span class="n">FileSelector</span><span class="p">(</span><span class="n">fs_path</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">FileType</span><span class="o">.</span><span class="n">File</span> <span class="ow">and</span> <span class="n">entry</span><span class="o">.</span><span class="n">base_name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".tmp"</span><span class="p">):</span>
+                <span class="n">fs</span><span class="o">.</span><span class="n">delete_file</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+        <span class="k">pass</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
