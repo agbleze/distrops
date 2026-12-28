@@ -1170,3 +1170,31 @@ def test_gradient_descent_task_scheduler_num_training_steps_injection(tmp_path):
         batch_size=4,
     )
     assert received_steps[-1] == (2, 99)
+
+
+def test_optional_typeddict_key_does_not_satisfy_required_downstream_param():
+    class BaseStageOutput(TypedDict):
+        train_data_path: str
+
+    class Stage0Output(BaseStageOutput, total=False):
+        optional_meta: str
+
+    @registry.register(name="test_opt_producer", registry_name="tasks")
+    class ProducerTask:
+        def __call__(self) -> Stage0Output:
+            return {"train_data_path": "/tmp/train.parquet"}
+
+    @registry.register(name="test_opt_consumer", registry_name="tasks")
+    class ConsumerTask:
+        def __call__(self, train_data_path: str, optional_meta: str) -> dict:
+            return {}
+
+    config = {
+        "workflows": [
+            {"name": "test_opt_producer", "_registry_": "tasks", "params": {}},
+            {"name": "test_opt_consumer", "_registry_": "tasks", "params": {}},
+        ]
+    }
+
+    with pytest.raises(PipelineValidationError, match="optional_meta"):
+        validate_pipeline_dag(config)
