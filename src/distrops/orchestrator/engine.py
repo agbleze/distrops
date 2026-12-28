@@ -126,6 +126,8 @@ class PipelineOrchestrator:
                         report_fn(metrics_queue.get_nowait())
                     if ready:
                         break
+                while not metrics_queue.empty():
+                    report_fn(metrics_queue.get_nowait())
             stage_output = ray.get(stage_ref)
             self.pipeline_state.update(stage_output)
             self.pipeline_state[f"stage_{idx}_{name}"] = stage_output
