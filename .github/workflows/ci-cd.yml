@@ -139,5 +139,5 @@ jobs:
       is_prerelease: ${{ needs.cd.outputs.is_prerelease == 'true' }}
     permissions:
       contents: write
-      pages: write
-      id-token: write
+      #pages: write
+      #id-token: write
