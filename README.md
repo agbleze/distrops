@@ -94,7 +94,7 @@ workflows:
       # train_data_path & test_data_path auto-wired from Stage 0's TypedDict output
       epochs: 5
       model:
-        _target_: "my_plugin.BespokeClassifier"
+        _target_: "distrops_plugin_my_plugin.BespokeClassifier"
         num_classes: 77
       optimizer:
         _target_: "torch.optim.AdamW"
