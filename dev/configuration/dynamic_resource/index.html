@@ -2189,8 +2189,8 @@ Example a preprocessing tasks may not require GPU but CPU of amounts different f
 <span class="w">      </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
 <span class="w">      </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span><span class="w">     </span><span class="c1"># Claims the trial's 0.5 GPU slice during training</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">train_data_path</span><span class="p">:</span><span class="w"> </span><span class="s">"${stages.0.train_data_path}"</span>
-<span class="w">      </span><span class="nt">test_data_path</span><span class="p">:</span><span class="w"> </span><span class="s">"${stages.0.test_data_path}"</span>
+<span class="w">      </span><span class="nt">train_data_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/tmp/shared/processed_data/train_data_path.parquet"</span>
+<span class="w">      </span><span class="nt">test_data_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/tmp/shared/processed_data/test_data_path.parquet"</span>
 <span class="w">      </span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 </code></pre></div>
 <div class="admonition info">

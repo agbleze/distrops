@@ -2336,7 +2336,7 @@
 
 
 <h1 id="declaring-entities-meta-keys">Declaring Entities &amp; Meta-Keys<a class="headerlink" href="#declaring-entities-meta-keys" title="Permanent link">&para;</a></h1>
-<p>Rather than restricting you to a rigid set of framework-specific wrappers, <code>distrops</code> lets you declare <strong>any Python class, function, factory, or hyperparameter distribution</strong> as well as how they should be treated directly inside YAML using four reserved meta-keys (<code>_target_</code>, <code>_partial_</code>, <code>_search_space_</code>, <code>_registry_</code>) and cross-stage interpolation (<code>${stages.*}</code>).</p>
+<p>Rather than restricting you to a rigid set of framework-specific wrappers, <code>distrops</code> lets you declare <strong>any Python class, function, factory, or hyperparameter distribution</strong> as well as how they should be treated directly inside YAML using four reserved meta-keys (<code>_target_</code>, <code>_partial_</code>, <code>_search_space_</code>, <code>_registry_</code>).</p>
 <hr />
 <h2 id="summary-of-reserved-meta-keys">Summary of Reserved Meta-Keys<a class="headerlink" href="#summary-of-reserved-meta-keys" title="Permanent link">&para;</a></h2>
 <table>
@@ -2372,8 +2372,8 @@
 </table>
 <hr />
 <h2 id="1-declaring-referencing-standard-objects-from-existing-framework-ecosystem-_target_">1. Declaring / Referencing Standard Objects from existing framework ecosystem (<code>_target_</code>)<a class="headerlink" href="#1-declaring-referencing-standard-objects-from-existing-framework-ecosystem-_target_" title="Permanent link">&para;</a></h2>
-<p>In scenarious where you want to leverage an existing package (already installed in your environment) to build an object,
-<em>target</em> is use to refer to the existing package, module, class, or function you want to use.</p>
+<p>In scenarios where you want to leverage an existing package (already installed in your environment) to build an object,
+<em>target</em> is used to refer to the existing package, module, class, or function you want to use.</p>
 <p>Any configuration block containing <strong><code>_target_</code></strong> is recursively resolved bottom-up: nested <code>_target_</code> blocks are instantiated first and passed as keyword arguments into their parent <code>_target_</code>.</p>
 <h3 id="example-hugging-face-pretrained-model-cross-entropy-loss">Example: Hugging Face Pretrained Model &amp; Cross-Entropy Loss<a class="headerlink" href="#example-hugging-face-pretrained-model-cross-entropy-loss" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="nt">params</span><span class="p">:</span>
@@ -2393,7 +2393,7 @@
 <p>Some callable Python objects <strong>cannot be instantiated purely from static YAML</strong> because they depend on some arguments that are runtime objects created inside the task. </p>
 <div class="admonition note">
 <p class="admonition-title">Example cases of using <code>_partial_: true</code></p>
-<p>PyTorch optimizer object requires argument which is not available in initial stage for configuration declaration but later during the execution of train task as <code>model.parameters()</code>. Hence optimizer is declare as partial in the configuration with <code>_partial_: true</code> </p>
+<p>PyTorch optimizer object requires argument which is not available in initial stage for configuration declaration but later during the execution of train task as <code>model.parameters()</code>. Hence, optimizer is declared as partial in the configuration with <code>_partial_: true</code> </p>
 <p>learning rate scheduler: requires optimizer argument which is not available at the time of declaration hence needs to be declared with <code>_partial_: true</code>.</p>
 </div>
 <p>Adding <strong><code>_partial_: true</code></strong> instructs <code>distrops</code> to return a <code>functools.partial</code> callable instead of invoking <code>_target_</code> immediately.</p>

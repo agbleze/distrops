@@ -2263,6 +2263,9 @@ poetry<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </
 <li>
 <p><strong>Mocking Cloud Object Stores (<code>s3://</code>, <code>gs://</code>):</strong> Because <code>pyarrow.fs.FileSystem</code> is a Cython extension type, patch the module-level class reference (<code>unittest.mock.patch("distrops.utils.uri_utils.FileSystem")</code>) rather than patching <code>.from_uri</code> directly on the Cython class.</p>
 </li>
+<li>
+<p><strong>Python 3.10 <code>TypedDict</code> Compatibility:</strong> When writing unit tests for optional <code>TypedDict</code> outputs, define a base <code>TypedDict</code> and subclass it with <code>total=False</code> (<code>class ChildOut(BaseOut, total=False): ...</code>) rather than importing <code>typing.NotRequired</code> (which was introduced in Python 3.11).</p>
+</li>
 </ul>
 <p>Run the full suite:
 <div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-v

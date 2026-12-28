@@ -2303,7 +2303,7 @@
 <p><strong>Deterministic Actor Naming:</strong> <code>normalize_uri(output_dir)</code> and <code>max_samples</code> are hashed (<code>MD5[:12]</code>) to construct <code>actor_name = f"prep_coordinator_{dir_hash}"</code>.</p>
 </li>
 <li>
-<p><strong>Atomic Get-or-Create:</strong> <code>HuggingFaceDataWorkflow</code> instantiates <code>_DatasetPrepCoordinator.options(name=actor_name, get_if_exists=True, lifetime="detached").remote(...)</code>.</p>
+<p><strong>Atomic Get-or-Create:</strong> <code>HuggingFaceDataWorkflow</code> instantiates <code>_DatasetPrepCoordinator.options(name=actor_name, namespace="distrops", get_if_exists=True, lifetime="detached").remote(...)</code>.</p>
 </li>
 </ol>
 <pre class="mermaid-custom"><code>flowchart TB
@@ -2321,13 +2321,13 @@
 </code></pre>
 <ol>
 <li>
-<p><strong>Single-Writer Serialization:</strong> Inside <code>_DatasetPrepCoordinator.prepare(...)</code>:</p>
+<p><strong>Single-Writer Serialization &amp; Orphan Cleanup:</strong> Inside <code>_DatasetPrepCoordinator.ensure_prepared(...)</code>:</p>
 <ul>
 <li>
 <p>Checks <code>uri_exists(train_path)</code> and <code>uri_exists(test_path)</code>. On a cache hit, it returns the paths immediately.</p>
 </li>
 <li>
-<p>On a cache miss, it tokenizes splits into unique temporary files and promotes them atomically via <code>move_uri(...)</code>, preventing concurrent readers from observing partial files.</p>
+<p>On a cache miss, it runs <code>cleanup_stale_tmp_files(normalized_output_dir)</code> to remove any orphaned <code>*.tmp</code> files left by crashed workers, tokenizes splits into unique temporary files and promotes them atomically via <code>move_uri(...)</code>, preventing concurrent readers from observing partial files.</p>
 </li>
 </ul>
 </li>
@@ -2340,7 +2340,7 @@
 <p><strong>Inside <code>GradientDescentTask</code>:</strong> At the end of each epoch, the worker pushes <code>{"training_iteration", "eval_loss", "eval_accuracy", "checkpoint_point"}</code> onto <code>metrics_queue</code>.</p>
 </li>
 <li>
-<p><strong>Polling Loop (<code>engine.py</code>):</strong> While awaiting <code>ray.wait([stage_ref], timeout=0.5)</code>, the orchestrator drains <code>metrics_queue</code> and invokes <code>report_fn(payload)</code>:</p>
+<p><strong>Polling Loop (<code>engine.py</code>):</strong> While awaiting <code>ray.wait([stage_ref], timeout=0.5)</code>, the orchestrator drains <code>metrics_queue</code> and invokes <code>report_fn(payload)</code>. Immediately after <code>ray.wait</code> returns <code>ready</code>, a final <code>while not metrics_queue.empty():</code> pass drains any remaining items so the final epoch's <code>checkpoint_point</code> is never dropped when a worker pushes and exits within the same polling interval:</p>
 </li>
 <li>
 <p><strong>In <code>distrops hpo</code> (<code>hpo_orchestrator.py</code>):</strong> <code>report_fn</code> packages <code>checkpoint_point</code> via <code>Checkpoint.from_directory(...)</code> and calls <code>tune.report(metrics, checkpoint=tune_ckpt)</code>, feeding live metrics to <code>ASHAScheduler</code> mid-run.</p>

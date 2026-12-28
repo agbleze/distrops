@@ -2181,7 +2181,7 @@
 </code></pre></div>
 <hr />
 <h2 id="1-plugins-optional">1. <code>plugins</code> (Optional)<a class="headerlink" href="#1-plugins-optional" title="Permanent link">&para;</a></h2>
-<p>A list of your own external Python file paths or importable module dot-paths. Your callable objects in the file maybe be 
+<p>A list of your own external Python file paths or importable module dot-paths. Your callable objects in the file may be be 
 registered into distrops registry with <code>@registry.register(...)</code> definitions or left as plain python object. <code>distrops</code> loads these modules on both the driver and remote Ray workers for distributed execution before validating or running the pipeline.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">plugins</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"/tmp/shared/my_project/custom_losses.py"</span>
@@ -2351,7 +2351,7 @@ done at the task level creating the benefit of multi-stage hyperparameter optimi
 <p>An ordered list of tasks run in execution stages. Stages run sequentially within an experiment, with previous tasks allowed to pass their output as input to the next task as may be required by the specific task.  </p>
 <div class="admonition warning">
 <p class="admonition-title">Single-Run <code>distrops train</code> Enforcement</p>
-<p><code>distrops train</code> requires concrete parameter values and rejects configs containing <code>_search_space_: true</code> with a <code>PipelineValidationError</code>. <code>_search_space_: true</code> is for hyperparamter tasks to indicate values are to sampled instead of providing a concrete one. For single deterministic training experiment or workflow, exclude <code>_search_space_</code> blocks from yaml.</p>
+<p><code>distrops train</code> requires concrete parameter values and rejects configs containing <code>_search_space_: true</code> with a <code>PipelineValidationError</code>. <code>_search_space_: true</code> is for hyperparameter tasks to indicate values are to sampled instead of providing a concrete one. For single deterministic training experiment or workflow, exclude <code>_search_space_</code> blocks from yaml.</p>
 </div>
 <p>This is an example workflow 
 <div class="highlight"><pre><span></span><code><span class="nt">workflows</span><span class="p">:</span>
@@ -2365,7 +2365,7 @@ done at the task level creating the benefit of multi-stage hyperparameter optimi
 <span class="w">      </span><span class="nt">pretrained_model_name_or_path</span><span class="p">:</span><span class="w"> </span><span class="s">"microsoft/deberta-v3-small"</span>
 <span class="w">      </span><span class="nt">max_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">128</span>
 <span class="w">      </span><span class="nt">output_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/tmp/shared/processed_data"</span>
-<span class="w">      </span><span class="nt">max_samples</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">      </span><span class="nt">max_samples</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"gradient_descent"</span>
 <span class="w">    </span><span class="nt">_registry_</span><span class="p">:</span><span class="w"> </span><span class="s">"tasks"</span>
@@ -2409,7 +2409,7 @@ done at the task level creating the benefit of multi-stage hyperparameter optimi
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;">-</td>
-<td style="text-align: left;">Registry namespace to resolve <code>name</code> typically <code>"tasks"</code>, or other regsitered custom object.</td>
+<td style="text-align: left;">Registry namespace to resolve <code>name</code> typically <code>"tasks"</code>, or another registered custom object.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>resources</code></td>

@@ -2134,26 +2134,74 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/distrops/orchestrator/train_orchestrator.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run_single_train</span><span class="p">(</span><span class="n">config_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run_single_train</span><span class="p">(</span><span class="n">config_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
     <span class="n">config</span> <span class="o">=</span> <span class="n">load_config_file</span><span class="p">(</span><span class="n">config_path</span><span class="o">=</span><span class="n">config_path</span><span class="p">)</span>
-    <span class="n">infra_config</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"infrastructure"</span><span class="p">,</span> <span class="p">{})</span>
-
     <span class="n">assert_no_search_spaces</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+    <span class="n">infra_config</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"infrastructure"</span><span class="p">,</span> <span class="p">{})</span>
+    <span class="n">storage_path</span> <span class="o">=</span> <span class="n">normalize_uri</span><span class="p">(</span><span class="n">infra_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"storage_path"</span><span class="p">,</span> <span class="s2">"./ray_results"</span><span class="p">))</span>
+    <span class="n">exp_name</span> <span class="o">=</span> <span class="n">infra_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"experiment_name"</span><span class="p">,</span> <span class="s2">"distrops_experiment"</span><span class="p">)</span>
+    <span class="n">run_dir</span> <span class="o">=</span> <span class="n">join_uri</span><span class="p">(</span><span class="n">storage_path</span><span class="p">,</span> <span class="n">exp_name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"train_run_</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">remote</span> <span class="o">=</span> <span class="n">is_remote_uri</span><span class="p">(</span><span class="n">run_dir</span><span class="p">)</span>
+    <span class="n">local_log_dir</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"distrops_tb_"</span><span class="p">)</span> <span class="k">if</span> <span class="n">remote</span> <span class="k">else</span> <span class="n">run_dir</span>
+    <span class="n">writer</span> <span class="o">=</span> <span class="n">SummaryWriter</span><span class="p">(</span><span class="n">logdir</span><span class="o">=</span><span class="n">local_log_dir</span><span class="p">)</span>
+    <span class="n">metrics_queue</span> <span class="o">=</span> <span class="n">RayQueue</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_log_train_metrics</span><span class="p">(</span><span class="n">metrics</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">step</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"training_iteration"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">metrics</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="ow">and</span> <span class="n">key</span> <span class="o">!=</span> <span class="s2">"training_iteration"</span><span class="p">:</span>
+                <span class="n">writer</span><span class="o">.</span><span class="n">add_scalar</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ray/tune/</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">global_step</span><span class="o">=</span><span class="n">step</span><span class="p">)</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">remote</span><span class="p">:</span>
+            <span class="n">sync_dir_to_remote</span><span class="p">(</span><span class="n">local_dir</span><span class="o">=</span><span class="n">local_log_dir</span><span class="p">,</span> <span class="n">remote_dir_uri</span><span class="o">=</span><span class="n">run_dir</span><span class="p">)</span>
 
     <span class="n">init_ray_cluster</span><span class="p">(</span><span class="n">infra_config</span><span class="p">)</span>
     <span class="n">orchestrator</span> <span class="o">=</span> <span class="n">PipelineOrchestrator</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
-    <span class="n">final_metrics</span> <span class="o">=</span> <span class="n">orchestrator</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">final_metrics</span> <span class="o">=</span> <span class="n">orchestrator</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+            <span class="n">metrics_queue</span><span class="o">=</span><span class="n">metrics_queue</span><span class="p">,</span> <span class="n">report_fn</span><span class="o">=</span><span class="n">_log_train_metrics</span>
+        <span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">remote</span><span class="p">:</span>
+            <span class="n">sync_dir_to_remote</span><span class="p">(</span><span class="n">local_dir</span><span class="o">=</span><span class="n">local_log_dir</span><span class="p">,</span> <span class="n">remote_dir_uri</span><span class="o">=</span><span class="n">run_dir</span><span class="p">)</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">local_log_dir</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Pipeline execution complete. Final metrics: </span><span class="si">{</span><span class="n">final_metrics</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">final_metrics</span>

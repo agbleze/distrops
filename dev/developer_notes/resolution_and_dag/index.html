@@ -2008,9 +2008,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-static-typeddict-dag-validator-srcdistropsvalidationdag_validatorpy" class="md-nav__link">
+  <a href="#5-static-typeddict-dag-validator-srcdistropsutilsvalidatorpy" class="md-nav__link">
     <span class="md-ellipsis">
-      5. Static TypedDict DAG Validator (src/distrops/validation/dag_validator.py)
+      5. Static TypedDict DAG Validator (src/distrops/utils/validator.py)
     </span>
   </a>
   
@@ -2142,9 +2142,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-static-typeddict-dag-validator-srcdistropsvalidationdag_validatorpy" class="md-nav__link">
+  <a href="#5-static-typeddict-dag-validator-srcdistropsutilsvalidatorpy" class="md-nav__link">
     <span class="md-ellipsis">
-      5. Static TypedDict DAG Validator (src/distrops/validation/dag_validator.py)
+      5. Static TypedDict DAG Validator (src/distrops/utils/validator.py)
     </span>
   </a>
   
@@ -2298,7 +2298,7 @@
 
     DOT --&gt;|"Tune Search Space"| SAMP</code></pre>
 <hr />
-<h2 id="5-static-typeddict-dag-validator-srcdistropsvalidationdag_validatorpy">5. Static <code>TypedDict</code> DAG Validator (<code>src/distrops/validation/dag_validator.py</code>)<a class="headerlink" href="#5-static-typeddict-dag-validator-srcdistropsvalidationdag_validatorpy" title="Permanent link">&para;</a></h2>
+<h2 id="5-static-typeddict-dag-validator-srcdistropsutilsvalidatorpy">5. Static <code>TypedDict</code> DAG Validator (<code>src/distrops/utils/validator.py</code>)<a class="headerlink" href="#5-static-typeddict-dag-validator-srcdistropsutilsvalidatorpy" title="Permanent link">&para;</a></h2>
 <p><code>validate_pipeline_dag(config)</code> verifies pipeline integrity without executing task bodies:</p>
 <ol>
 <li>
@@ -2326,7 +2326,7 @@
 <p>Dry-runs <code>_target_</code> / <code>_partial_</code> signature compatibility for all nested parameter dictionaries (<code>_validate_nested_targets</code>).</p>
 </li>
 <li>
-<p>Reads <code>typing.get_type_hints(callable_obj.__call__).get("return")</code>—if it is a <code>TypedDict</code> (<code>hasattr(ret_type, "__required_keys__")</code>), adds <code>ret_type.__required_keys__ | ret_type.__optional_keys__</code> into <code>available_keys</code> for downstream stages.</p>
+<p>Reads <code>typing.get_type_hints(callable_obj.__call__).get("return")</code>—if it is a <code>TypedDict</code> (<code>hasattr(ret_type, "__required_keys__")</code>), adds only <code>return_type.__required_keys__</code> into <code>available_keys</code> for downstream stages. Optional keys (stage output) are excluded so downstream stages cannot treat potentially absent keys as guaranteed inputs unless they declare a default value.</p>
 </li>
 </ul>
 </li>
