@@ -159,7 +159,7 @@ Upon completion, `distrops` prints the winning trial's scalar summary and exact 
 
 ## Compare Trials on TensorBoard
 
-Launch TensorBoard against `storage_path` to inspect parallel coordinate plots, hyperparameter sensitivity, and per-epoch validation curves across all 6 trials:
+Launch TensorBoard against `storage_path` to inspect parallel coordinate plots, hyperparameter sensitivity, and per-epoch validation curves across all 8 trials:
 
     tensorboard --logdir /tmp/deberta_tutorial/ray_results --host 0.0.0.0 --port 6006
 

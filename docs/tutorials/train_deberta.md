@@ -8,7 +8,7 @@ The workflow will be composed using only standard builtin tasks in distrops with
 
 You will configure:
 
-1. **`prepare_huggingface_data` task in Stage 0:** Is a data access and preprocessing task with CPU-bound tokenization that will be use to downloads `legacy-datasets/banking77`, tokenizes text with `microsoft/deberta-v3-small`, and atomically writes `train.parquet` and `test.parquet` to storage via a deterministic idempotent singleton coordinator. 
+1. **`prepare_huggingface_data` task in Stage 0:** Is a data access and preprocessing task with CPU-bound tokenization that will be used to downloads `legacy-datasets/banking77`, tokenizes text with `microsoft/deberta-v3-small`, and atomically writes `train.parquet` and `test.parquet` to storage via a deterministic idempotent singleton coordinator. 
 
 2. **`gradient_descent` task in Stage 1:** runs a machine learning training based on deep learning gradient descent. It handles the composition of the building blocks to produce the right mechanism for successful training internally. Using GPU-accelerated training, this stage automatically receives `train_data_path` and `test_data_path` from Stage 0 `prepare_huggingface_data` task, streams batches, train, optimize and save best model. We will fine-tune `DeBERTa-v3-small` with `AdamW` and a linear warmup learning rate schedule and persists `best_model.pt`.
 
@@ -26,9 +26,9 @@ You will configure:
 
 ## Step 1: Understand the Two-Stage Pipeline Architecture
 
-`distrops` allows and encorages isolating workflows into individual tasks based on logic boundary and resource types.
+`distrops` allows and encourages isolating workflows into individual tasks based on logic boundary and resource types.
 
-In this workflow, data access and preprocessing is separated from training and other stages as the logic boundary, as well as resource type with CPU based process isolated from GPU dominante task. Rather than running tokenization inside the GPU training loop—which leaves expensive GPU cores idle during CPU-bound text processing — we use `distrops` to separate the workflow into two resource-isolated stages, each into its own Ray worker process.
+In this workflow, data access and preprocessing is separated from training and other stages as the logic boundary, as well as resource type with CPU based process isolated from GPU dominant task. Rather than running tokenization inside the GPU training loop—which leaves expensive GPU cores idle during CPU-bound text processing — we use `distrops` to separate the workflow into two resource-isolated stages, each into its own Ray worker process.
 
 
 * **CPU-Bound Tokenization (`cpu: 4, gpu: 0.0`):** Runs without holding expensive GPU memory idle during training to preprocess and tokenizes batches. Preprocess data is readily available for continuous GPU usage for training.
@@ -128,15 +128,15 @@ Launch TensorBoard pointing at your `storage_path` to inspect validation loss an
 Open **`http://localhost:6006`** to inspect validation loss and accuracy across epochs.
 
 
-## Step 4: Load the Fine-Tuned Checkpoint for Inference
+## Step 5: Load the Fine-Tuned Checkpoint for Inference
 
-Once training completes, load the saved checkpoint for inference. This can be done using the standard inference pipeline with the example below for demonstration purpose
+Once training completes, load the saved checkpoint for inference. This can be done using the standard inference pipeline with the example below for demonstration purposes
 
 ```python
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-ckpt_path = "/tmp/deberta_banking77/ray_results/deberta_v3_banking77_baseline/checkpoints/_<run_id>/best_model.pt"
+ckpt_path = "/tmp/deberta_tutorial/ray_results/deberta_banking77_baseline/checkpoints/_<run_id>/best_model.pt"
 
 tokenizer = AutoTokenizer.from_pretrained("microsoft/deberta-v3-small")
 model = AutoModelForSequenceClassification.from_pretrained(
