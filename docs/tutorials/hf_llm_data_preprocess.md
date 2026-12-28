@@ -48,7 +48,7 @@ Because `distrops hpo` evaluates multiple hyperparameter configurations against 
 
 ## Declaring `prepare_huggingface_data` task in configuration for use
 
-`prepare_huggingface_data` task can be use as upstream task preceeding an LLM training, hyperparamter optimization or related workflows that matches it data and preprocessing. An example configuration is below
+`prepare_huggingface_data` task can be use as upstream task preceding an LLM training, hyperparameter optimization or related workflows that matches it data and preprocessing. An example configuration is below
 
 
 
