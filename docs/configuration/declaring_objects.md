@@ -1,6 +1,6 @@
 # Declaring Entities & Meta-Keys
 
-Rather than restricting you to a rigid set of framework-specific wrappers, `distrops` lets you declare **any Python class, function, factory, or hyperparameter distribution** as well as how they should be treated directly inside YAML using four reserved meta-keys (`_target_`, `_partial_`, `_search_space_`, `_registry_`) and cross-stage interpolation (`${stages.*}`).
+Rather than restricting you to a rigid set of framework-specific wrappers, `distrops` lets you declare **any Python class, function, factory, or hyperparameter distribution** as well as how they should be treated directly inside YAML using four reserved meta-keys (`_target_`, `_partial_`, `_search_space_`, `_registry_`).
 
 ---
 
@@ -17,8 +17,8 @@ Rather than restricting you to a rigid set of framework-specific wrappers, `dist
 
 ## 1. Declaring / Referencing Standard Objects from existing framework ecosystem (`_target_`)
 
-In scenarious where you want to leverage an existing package (already installed in your environment) to build an object,
-_target_ is use to refer to the existing package, module, class, or function you want to use.
+In scenarios where you want to leverage an existing package (already installed in your environment) to build an object,
+_target_ is used to refer to the existing package, module, class, or function you want to use.
 
 Any configuration block containing **`_target_`** is recursively resolved bottom-up: nested `_target_` blocks are instantiated first and passed as keyword arguments into their parent `_target_`.
 
@@ -46,7 +46,7 @@ params:
 Some callable Python objects **cannot be instantiated purely from static YAML** because they depend on some arguments that are runtime objects created inside the task. 
 
 !!! note "Example cases of using `_partial_: true`"
-    PyTorch optimizer object requires argument which is not available in initial stage for configuration declaration but later during the execution of train task as `model.parameters()`. Hence optimizer is declare as partial in the configuration with `_partial_: true` 
+    PyTorch optimizer object requires argument which is not available in initial stage for configuration declaration but later during the execution of train task as `model.parameters()`. Hence, optimizer is declared as partial in the configuration with `_partial_: true` 
     
 
     learning rate scheduler: requires optimizer argument which is not available at the time of declaration hence needs to be declared with `_partial_: true`.
