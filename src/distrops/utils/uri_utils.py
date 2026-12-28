@@ -108,3 +108,18 @@ def delete_uri_dir(dir_uri: str, prune_empty_parent: bool = True) -> None:
                 fs.delete_dir(parent_dir)
         except OSError:
             pass
+
+
+def sync_dir_to_remote(local_dir: str, remote_dir_uri: str) -> None:
+    """Uploads all TensorBoard event files from `local_dir` to `remote_dir_uri` via PyArrow FS."""
+    fs, remote_base = FileSystem.from_uri(remote_dir_uri)
+    fs.create_dir(remote_base, recursive=True)
+    for fname in os.listdir(local_dir):
+        local_file = os.path.join(local_dir, fname)
+        if os.path.isfile(local_file):
+            remote_file = f"{remote_base.rstrip('/')}/{fname}"
+            with (
+                open(local_file, "rb") as src,
+                fs.open_output_stream(remote_file) as dst,
+            ):
+                dst.write(src.read())
