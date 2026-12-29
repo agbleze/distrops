@@ -11,3 +11,6 @@ mkdocs build --strict
 
 ## serve documentaion
 mkdocs serve
+
+## dry run of version bumping
+semantic-release -vv --noop version --print
