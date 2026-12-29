@@ -43,6 +43,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref }}
           fetch-depth: 0
 
       - name: Set up Python 3.10
@@ -77,11 +78,15 @@ jobs:
       - name: Deploy versioned docs with mike
         run: |
           if [ "${{ github.event_name }}" = "workflow_call" ]; then
-            VER=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['tool']['poetry']['version'])" 2>/dev/null || poetry version -s)
-            if [[ "$VER" == *-* || "$VER" == *alpha* || "$VER" == *beta* || "$VER" == *rc* ]]; then
-              poetry run mike deploy --push --update-aliases "$VER" dev
+            TAG="${{ inputs.version }}"
+            TAG="${TAG#v}"
+            if [ -z "$TAG" ]; then
+              TAG=$(poetry version -s)
+            fi
+            if [ "${{ inputs.is_prerelease }}" = "true" ] || [[ "$TAG" == *-* ]]; then
+              poetry run mike deploy --push --update-aliases "$TAG" dev
             else
-              poetry run mike deploy --push --update-aliases "$VER" latest
+              poetry run mike deploy --push --update-aliases "$TAG" latest
               poetry run mike set-default --push latest
             fi
 
