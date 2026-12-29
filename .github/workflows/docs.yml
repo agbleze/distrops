@@ -72,8 +72,9 @@ jobs:
       - name: Configure Git for mike
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
-          git fetch origin gh-pages:gh-pages || true
+          git config user.email "actions@github.com"
+          git fetch origin gh-pages --force
+          git branch -f gh-pages origin/gh-pages || true
 
       - name: Deploy versioned docs with mike
         run: |
