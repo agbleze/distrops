@@ -143,45 +143,9 @@ tensorboard --logdir /tmp/ray_results --host 0.0.0.0 --port 6006 --reload_interv
 `distrops` audits YAML manifests statically on the driver before claiming a single GPU, then isolates trial coordination (`0.0 GPU`) from stateless stage workers (`<= trial_gpu`):
 
 
-```mermaid
-flowchart TB
-    subgraph Driver["A. Driver & Ray Tune Control Plane"]
-        direction TB
-        CFG["YAML Manifest\n(_target_, _partial_, _registry_)"]:::control
-        VAL["Pre-Flight Static Validator\n(Signature & TypedDict Audit)"]:::control
-        TUNE["Orchestrator / Ray Tune\n(Optuna + ASHA + Best-Trial Pruner)"]:::control
-        CFG --> VAL --> TUNE
-    end
-
-    subgraph PG["B. Isolated Per-Trial Placement Group (trial_cpu, trial_gpu)"]
-        direction TB
-        COORD["Trial Coordinator Actor\n(_run_hpo_trial | 1 CPU, 0 GPU)"]:::actor
-        S0["Stage 0: Data Prep Worker\n(Stateless CPU Worker | 0 GPU)"]:::worker
-        S1["Stage 1: Training Worker\n(Isolated GPU Worker | <= trial_gpu)"]:::worker
-
-        COORD -->|"1. Dispatch"| S0
-        S0 -->|"3. TypedDict Output"| COORD
-        COORD -->|"4. Pipe State + Dispatch"| S1
-        S1 -.->|"5. Live Metrics (RayQueue)"| COORD
-    end
-
-    subgraph Singleton["C. Cluster-Wide Detached Singleton & Storage"]
-        direction TB
-        PREP["_DatasetPrepCoordinator\n(MD5 Named Actor | Single-Writer Lock)"]:::actor
-        FS[("PyArrow FileSystem (Local / S3 / GCS)\nAtomic Parquet + Global Best Checkpoint")]:::storage
-        PREP <--> FS
-    end
-
-    TUNE -->|"Spawn Trial PG"| COORD
-    S0 <-->|"2. Cache Hit / Atomic Write"| PREP
-    COORD -->|"6. tune.report(metrics + checkpoint)"| TUNE
-
-    classDef control fill:#eff6ff,stroke:#3b82f6,stroke-width:1.5px,color:#0f172a;
-    classDef actor fill:#fffbeb,stroke:#f59e0b,stroke-width:1.8px,color:#0f172a;
-    classDef worker fill:#f0fdfa,stroke:#0d9488,stroke-width:1.5px,color:#0f172a;
-    classDef storage fill:#f8fafc,stroke:#475569,stroke-width:1.5px,color:#0f172a;
-```
-
+<p align="center">
+  <img src="https://raw.githubusercontent.com/agbleze/distrops/main/docs/assets/framework_architecture_v0.1.3.svg" alt="distrops Execution and Isolation Architecture" width="800" />
+</p>
 
 See the [System Architecture & Internals](https://agbleze.github.io/distrops/dev/developer_notes/architecture/) guide for placement group mechanics, `TypedDict` graph compilation, and storage lifecycle details.
 
